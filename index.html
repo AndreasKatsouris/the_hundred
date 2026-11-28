@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DRhDAxGgcXPh8vV59uJzGWQaTBxBNEvDKqGNjDhoVz4=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-abwKoU8K4qZw3A+fK0OkRvx5tdFIQjAPKxcBWiM/RK4=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -129,11 +129,12 @@ input[aria-invalid=true]{border-color:var(--crit)}
 .code{font:600 1.3rem var(--mono);letter-spacing:3px;background:var(--sand);border:1px solid var(--line2);border-radius:var(--r3);padding:8px 14px}
 button.lb{width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;min-height:44px;font:inherit}
 button.lb:hover{background:var(--sand)}
-#sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center}
-#sheet[hidden]{display:none}
-#sheet .shbk{position:absolute;inset:0;background:rgb(26 24 18 / .45);border:0;padding:0;cursor:pointer}
-#sheet .shp{position:relative;width:100%;max-width:560px;max-height:88dvh;overflow-y:auto;background:var(--bone);border-radius:var(--r4) var(--r4) 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--line2)}
-#sheet .shh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}#sheet h2{font-size:1.7rem}
+#sheet,#wit{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center}
+#sheet[hidden],#wit[hidden]{display:none}
+#sheet .shbk,#wit .shbk{position:absolute;inset:0;background:rgb(26 24 18 / .45);border:0;padding:0;cursor:pointer}
+#sheet .shp,#wit .shp{position:relative;width:100%;max-width:560px;max-height:88dvh;overflow-y:auto;background:var(--bone);border-radius:var(--r4) var(--r4) 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--line2)}
+#sheet .shh,#wit .shh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}#sheet h2,#wit h2{font-size:1.7rem}
+.wbd{display:inline-flex;align-items:center;gap:4px;margin:4px 0;padding:2px 10px;border-radius:var(--r4);border:1px solid;font-size:.8rem;font-weight:600;color:var(--ink)}.wbd.g{background:rgb(200 154 58 / .22);border-color:var(--amber-p)}.wbd.n{background:rgb(92 122 74 / .14);border-color:var(--good)}
 .sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .sgrid div{background:var(--cream);border:1px solid var(--line);border-radius:var(--r3);padding:10px;text-align:center}
 .sgrid b{display:block;font:600 1.3rem var(--mono)}.sgrid span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
@@ -199,7 +200,7 @@ input[type=text],input[type=number],input[type=date]{max-width:100%}
 [data-pcs][aria-pressed=true]{background:var(--ink);color:var(--cream)}
 #shMine input[type=text],#shMine input[type=number]{width:100%;min-height:44px;padding:10px 12px;background:var(--cream);border:1px solid var(--line2);border-radius:var(--r3);font-size:16px}
 #auth input[type=text]{width:100%;min-height:44px;padding:10px 12px;background:var(--cream);border:1px solid var(--line2);border-radius:var(--r3);font-size:16px}
-#aInvite{margin-top:12px}
+#aInvite,#aWit{margin-top:12px}
 #aCode{letter-spacing:4px;font-family:var(--mono)}
 #auth .btn.link{width:auto;margin-top:8px}
 .rnd.redit{background:var(--sand);border-radius:var(--r3);padding:12px}
@@ -341,6 +342,7 @@ body.tourOpen #map{visibility:hidden}body.tourOpen #toast{z-index:2100}
  <div class="brandrow"><span style="font-family:var(--serif);font-size:1.6rem">The Hundred</span></div>
  <h2 id="aTitle">Sign in to The Hundred</h2><p class="lead" id="aLead">Track the SA Top 100 with your golf group.</p>
  <div id="aInvite" class="panel" style="display:none"><p class="about" style="margin:0">You have been invited to a league. Sign in and you will be added automatically.</p></div>
+ <div id="aWit" class="panel" style="display:none"></div>
  <div id="aTabs" role="group" aria-label="Account"><button type="button" class="btn" data-am="in" aria-pressed="false">Log in</button><button type="button" class="btn" data-am="up" aria-pressed="false">Create account</button></div>
  <form id="aForm" novalidate>
   <div id="aNameW" style="display:none"><label for="aName" id="aNameL">Your name</label><input id="aName" type="text" maxlength="40" autocomplete="name" placeholder="As your group knows you"></div>
@@ -353,6 +355,7 @@ body.tourOpen #map{visibility:hidden}body.tourOpen #toast{z-index:2100}
  <div style="display:flex;justify-content:center;flex-wrap:wrap"><button type="button" class="btn link" id="aLink" data-am="link" style="display:none">Email me a sign-in link instead</button><button type="button" class="btn link" id="aPwd" data-am="in">Use a password instead</button><button type="button" class="btn link" id="aForgot" data-am="forgot" style="display:none">Forgot your password?</button><button type="button" class="btn link" id="aBack" data-am="in" style="display:none">Back to log in</button></div>
 </div></div>
 <div id="lbx" role="dialog" aria-modal="true" aria-label="Photo" hidden><button class="shbk" data-lbc="" aria-label="Close photo"></button><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure><button class="btn" id="lbclose" data-lbc="">Close</button></div>
+<div id="wit" role="dialog" aria-modal="true" aria-labelledby="witT" hidden><button class="shbk" data-wx="1" aria-label="Close"></button><div class="shp"><div class="shh"><h2 id="witT"></h2></div><div id="witBody"></div></div></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName" hidden><button class="shbk" data-close="" aria-label="Close profile"></button><div class="shp"><div class="shh"><h2 id="shName"></h2><button class="btn" id="shClose" data-close="">Close</button></div><div id="shMine" hidden><div id="shCard"></div><details class="set" id="pcEdit"><summary>Edit your player card</summary><label class="lab" for="pcfile" style="margin-top:12px">Photo</label><input id="pcfile" type="file" accept="image/*"><div id="pcpick" hidden><img id="pcimg" class="pcprev" alt="Preview of your portrait" width="160" height="160"><div class="row" style="margin-top:8px"><button class="btn" type="button" data-pcs="highlands" aria-pressed="true">Highlands</button><button class="btn" type="button" data-pcs="plain" aria-pressed="false">Plain photo</button></div></div><button class="btn link" id="pcrm" type="button" hidden>Remove photo</button><label class="lab" for="pcnick" style="margin-top:12px">Nickname</label><input id="pcnick" type="text" maxlength="24" autocomplete="off"><label class="lab" for="pcdrink" style="margin-top:12px">Favourite drink</label><input id="pcdrink" type="text" maxlength="40" autocomplete="off"><label class="lab" for="pcfav" style="margin-top:12px">Favourite course</label><input id="pcfav" type="text" maxlength="80" list="cl" autocomplete="off"><div class="fmsg" id="pcmsg" role="alert"></div><button class="btn primary" id="pcsave" type="button" style="margin-top:12px;width:100%">Save player card</button><p class="about" style="margin:8px 0 0">League mates can see your card. Your one-line bio is written by your mates, not by you. The Highlands look is made on your phone, the original photo is never uploaded.</p></details><details class="set"><summary>Settings and account</summary><label class="lab" for="hcp" style="margin-top:12px">Your handicap index</label><div class="row"><input id="hcp" type="number" step="0.1" inputmode="decimal" placeholder="e.g. 14.2"><button class="btn" id="hsave">Save</button></div><div class="fmsg" id="hmsg" role="alert"></div><p class="about" style="margin:0">Optional. It shows next to your name and is saved with each round you log. League members can see it. Stableford points already account for it, so it does not change the rankings.</p><label class="lab" for="dn" style="margin-top:12px">Display name</label><div class="row"><input id="dn" type="text" maxlength="40" autocomplete="name"><button class="btn" id="dsave">Save</button></div><div class="fmsg" id="dmsg" role="alert"></div><div id="shLeague"></div><button class="btn" id="logout" style="margin-top:12px">Log out</button></details></div><div id="shBody"></div></div></div>
 <div id="tour" role="dialog" aria-modal="true" aria-labelledby="tourh" hidden><div class="tnp"><div class="thead"><h2 id="tourh">Plan a tour</h2><button class="btn tcl" id="tclose" type="button" data-tclose="">Close</button></div><div class="tbar2"><button class="btn primary" type="button" data-tprint="1">Save as PDF</button><button class="btn" type="button" data-tshare="1">Share text</button><button class="btn" type="button" data-tai="1">Trip brief (AI)</button></div><details class="tedit" id="tedit"><summary id="tsum">Edit plan</summary><div id="tform"></div></details></div><div id="tdoc"></div></div><div id="toast" role="status"><span id="tmsg"></span><button id="tact"></button></div>
 <nav class="nav" aria-label="Sections">
@@ -481,6 +484,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.cp){copyCode()}
  else if(d.sh){shareCode()}
  else if(d.close!==undefined){closeProfile()}
+ else if(d.wit){shareWitness(d.wit)}
+ else if(d.wo){S.wonly=!S.wonly;renderLeague()}
+ else if(d.wc){confirmWitness()}
+ else if(d.wx){witClose()}
+ else if(d.wlog){witClose();openLog()}
+ else if(d.wlg){witClose();showTab('L')}
 });
 $('q').addEventListener('input',e=>{S.q=e.target.value;render()});
 $('sort').addEventListener('change',e=>{S.sort=e.target.value;render()});
@@ -508,6 +517,11 @@ let pendingJ=null;
 try{const q=new URLSearchParams(location.search),j=q.get('join');
  if(j){pendingJ=cleanCode(j);if(pendingJ)localStorage.setItem('hundredPendingJoin',pendingJ);q.delete('join');const rest=q.toString();history.replaceState(null,'',location.pathname+(rest?'?'+rest:'')+location.hash)}
  else pendingJ=localStorage.getItem('hundredPendingJoin')||null}catch(e){}
+let pendingW=null;
+try{const q=new URLSearchParams(location.search),w=q.get('w');
+ if(w){pendingW=String(w).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,40)||null;if(pendingW)localStorage.setItem('hundredPendingW',pendingW);q.delete('w');const rest=q.toString();history.replaceState(null,'',location.pathname+(rest?'?'+rest:'')+location.hash)}
+ else pendingW=localStorage.getItem('hundredPendingW')||null}catch(e){}
+const authQ=()=>{const a=[];if(pendingJ)a.push('join='+encodeURIComponent(pendingJ));if(pendingW)a.push('w='+encodeURIComponent(pendingW));return a.length?'?'+a.join('&'):''};
 
 function apply(kind,n,on){const s=kind==='p'?played:fav;on?s.add(n):s.delete(n);render();if(map)map.closePopup()}
 async function togglePlayedOrFav(kind,n){
@@ -540,11 +554,11 @@ function renderAuth(){
  $('aHint').style.display=up||reset?'':'none';$('aForgot').style.display=authMode==='in'?'':'none';$('aBack').style.display=forgot?'':'none';
  $('aLink').style.display=pw?'':'none';$('aPwd').style.display=link?'':'none';
  $('aCodeW').style.display=link&&linkSent?'':'none';$('aGo').classList.toggle('primary',!(link&&linkSent));
- $('aInvite').style.display=pendingJ&&!reset?'':'none';
+ $('aInvite').style.display=pendingJ&&!reset?'':'none';renderWitBox();
  $('aPassL').textContent=reset?'New password':'Password';
  $('aGo').textContent=reset?'Save new password':up?'Create account':forgot?'Email me a reset link':link?(linkSent?'Send a new link':'Email me a sign-in link'):'Log in';
  $('aPass').autocomplete=up||reset?'new-password':'current-password';
- $('aTitle').textContent=reset?'Choose a new password':forgot?'Reset your password':up?'Create your account':link?(pendingJ?'Join your league':'Sign in to The Hundred'):'Welcome back';
+ $('aTitle').textContent=reset?'Choose a new password':forgot?'Reset your password':up?'Create your account':link?(pendingW?'Confirm a round':pendingJ?'Join your league':'Sign in to The Hundred'):'Welcome back';
  $('aLead').textContent=link?'No password needed. We email you a sign-in link and a code. New here? This creates your account.':'Track the SA Top 100 with your golf group.';
  authInfo('');['aName','aEmail','aPass','aCode'].forEach(i=>$(i).removeAttribute('aria-invalid'))}
 function fieldErr(id,msg){authInfo(msg,'err');const el=$(id);el.setAttribute('aria-invalid','true');el.focus()}
@@ -567,7 +581,7 @@ async function authSubmit(){
  if(!emailOK(email))return fieldErr('aEmail','That email address does not look right. Check it and try again.');
  if(authMode==='link'){
   const tok=$('aCode').value.replace(/\D/g,'');if(linkSent&&tok.length>=6)return verifyCode();
-  const opt={shouldCreateUser:true,emailRedirectTo:redirect()+(pendingJ?'?join='+encodeURIComponent(pendingJ):'')};if(name)opt.data={display_name:name};
+  const opt={shouldCreateUser:true,emailRedirectTo:redirect()+authQ()};if(name)opt.data={display_name:name};
   go.disabled=true;const r=await sb.auth.signInWithOtp({email,options:opt});go.disabled=false;
   if(r.error){const t=(r.error.message||'').toLowerCase();return authInfo(t.includes('rate')||t.includes('seconds')?'Too many emails sent just now. Wait a minute and try again.':'Could not send the email. Check the address and your signal, then try again.','err')}
   linkSent=true;renderAuth();authInfo('Check your inbox. Tap the link in the email, or type the code from it below.','ok');$('aCode').focus();return}
@@ -576,7 +590,7 @@ async function authSubmit(){
  if(authMode==='up'){
   if(!name)return fieldErr('aName','Add the name your group knows you by.');
   const m=passMsg();if(m)return fieldErr('aPass',m);
-  go.disabled=true;const r=await sb.auth.signUp({email,password:pass,options:{data:{display_name:name},emailRedirectTo:redirect()}});go.disabled=false;
+  go.disabled=true;const r=await sb.auth.signUp({email,password:pass,options:{data:{display_name:name},emailRedirectTo:redirect()+authQ()}});go.disabled=false;
   if(r.error){const t=(r.error.message||'').toLowerCase();
    return authInfo(t.includes('registered')?'That email already has an account. Tap Log in instead.':t.includes('rate')?'Too many emails sent just now. Wait a few minutes and try again.':'Could not create the account. Check your details and try again.','err')}
   if(r.data&&r.data.user&&r.data.user.identities&&r.data.user.identities.length===0)return authInfo('That email already has an account. Tap Log in instead.','err');
@@ -597,7 +611,7 @@ async function enter(user){
  prof=p.data;
  await loadMine();
  showAuth(false);document.body.classList.remove('gate');
- linkSent=false;$('aCode').value='';render();renderLeague();await consumePendingJoin();await openPendingBooking()}
+ linkSent=false;$('aCode').value='';render();renderLeague();await consumePendingJoin();await openPendingBooking();await handlePendingWitness()}
 async function loadMine(){
  const [pl,wl,ms]=await Promise.all([sb.from('played').select('course_rank,played_on').eq('user_id',me.id),sb.from('wishlist').select('course_rank').eq('user_id',me.id),sb.from('league_members').select('league_id,role').eq('user_id',me.id)]);
  played=new Set((pl.data||[]).map(r=>r.course_rank));playedOn={};(pl.data||[]).forEach(r=>{if(r.played_on)playedOn[r.course_rank]=r.played_on});
@@ -623,8 +637,8 @@ const yr=d=>String(d).slice(0,4);
 const inSeason=d=>S.season==='all'||yr(d)===S.season;
 const seasonLabel=()=>S.season==='all'?'All time':'Season '+S.season;
 function seasons(){const x=new Set([String(new Date().getFullYear())]);rounds.forEach(r=>x.add(yr(r.played_on)));matches.forEach(m=>x.add(yr(m.played_on)));return [...x].sort().reverse()}
-function stats(){
- const st={},rs=rounds.filter(r=>inSeason(r.played_on));members.forEach(m=>st[m.user_id]={n:0,tot:0,best:0,wins:0,low:null});
+function stats(wo){
+ const st={},rs=rounds.filter(r=>inSeason(r.played_on)&&(!wo||r.witness_id));members.forEach(m=>st[m.user_id]={n:0,tot:0,best:0,wins:0,low:null});
  const g={};rs.forEach(r=>{const k=r.played_on+'|'+r.course_name.toLowerCase();(g[k]=g[k]||[]).push(r)});
  rs.forEach(r=>{const a=st[r.user_id];if(!a)return;a.n++;a.tot+=r.points;a.best=Math.max(a.best,r.points);if(a.low==null||r.gross<a.low)a.low=r.gross;
   const grp=g[r.played_on+'|'+r.course_name.toLowerCase()],top=Math.max.apply(null,grp.map(x=>x.points));if(grp.length>1&&r.points===top&&top>0)a.wins++});
@@ -640,22 +654,24 @@ function pairs(){
  return Object.values(p)}
 const hcpTxt=uid=>{const h=hcpOf(uid);return h==null?'':' &middot; hcp '+h};
 function indRows(k0){
- k0=k0||S.lsort;const st=stats();
+ k0=k0||S.lsort;const st=stats(S.wonly);
  const rows=Object.entries(st).map(([id,a])=>({id,n:a.n,tot:a.tot,avg:a.n?a.tot/a.n:0,best:a.best,wins:a.wins,low:a.low}));
  const fb=k0==='avg'&&!rows.some(x=>x.n>=MINR),k=fb?'tot':k0;
  rows.forEach(x=>{x.q=k!=='avg'||x.n>=MINR});
  rows.sort((x,y)=>(y.q-x.q)||(k==='low'?((x.low==null)-(y.low==null)||x.low-y.low||y.tot-x.tot):(y[k]-x[k]||y.tot-x.tot)));
  return {rows,k,fb}}
 function rankInfo(uid,season){
- const s0=S.season;S.season=season||String(new Date().getFullYear());let r;try{r=indRows('avg').rows}finally{S.season=s0}if(!r.some(x=>x.n))return null;
+ const s0=S.season,w0=S.wonly;S.season=season||String(new Date().getFullYear());S.wonly=false;let r;try{r=indRows('avg').rows}finally{S.season=s0;S.wonly=w0}if(!r.some(x=>x.n))return null;
  let pos=0,mine=null;r.forEach(x=>{if(x.q)pos++;if(x.id===uid&&x.q&&x.n)mine=pos});
  return {pos:mine,of:r.filter(x=>x.q&&x.n).length}}
 function indBoard(){
  const {rows,k,fb}=indRows(),k0=S.lsort;
+ const wchip=witOn()?'<div class="row wrap2" style="margin:0 0 8px"><button class="chip" data-wo="1" aria-pressed="'+(S.wonly?'true':'false')+'">Witnessed only</button></div>':'';
+ if(S.wonly&&!rows.some(x=>x.n))return wchip+'<div class="empty"><p>No witnessed rounds '+(S.season==='all'?'yet':'in '+S.season+' yet')+'. Tap Get it witnessed on one of your rounds below and send the link to someone who played with you.</p></div>';
  if(!rows.some(x=>x.n))return '<div class="empty"><p>No rounds '+(S.season==='all'?'yet':'in '+S.season+' yet')+'. Log the first one and the table fills in. Invite your group so there is someone to beat.</p><button class="btn primary" data-lr="1">Log a round</button></div>';
  let pos=0;
- const note=k0==='avg'?(fb?'. Ranked by total points until someone has '+MINR+' rounds, then by average.':'. Ranked by average Stableford points. You need '+MINR+' rounds to be ranked.'):'';
- return '<p class="about" style="margin:0 0 8px">'+seasonLabel()+note+'</p><div class="lb h"><span>#</span><span>Golfer</span><span style="text-align:right">Avg</span><span style="text-align:right">Pts</span><span style="text-align:right">Wins</span></div>'+rows.map(x=>{
+ const note=(S.wonly?'. Witnessed rounds only':'')+(k0==='avg'?(fb?'. Ranked by total points until someone has '+MINR+' rounds, then by average.':'. Ranked by average Stableford points. You need '+MINR+' rounds to be ranked.'):'');
+ return wchip+'<p class="about" style="margin:0 0 8px">'+seasonLabel()+note+'</p><div class="lb h"><span>#</span><span>Golfer</span><span style="text-align:right">Avg</span><span style="text-align:right">Pts</span><span style="text-align:right">Wins</span></div>'+rows.map(x=>{
   const p=x.q?++pos:null,need=MINR-x.n;
   return '<button class="lb" data-gp="'+x.id+'" aria-label="View '+esc(nameOf(x.id))+' profile"><span class="pos'+(p===1&&x.n?' lead':'')+'">'+(p==null?'-':p)+'</span><span class="who"><b>'+esc(nameOf(x.id))+'</b><small>'+(x.q?x.n+' rd'+(x.n===1?'':'s')+' &middot; best '+x.best+' &middot; low '+(x.low==null?'-':x.low)+hcpTxt(x.id):x.n+' of '+MINR+' rounds &middot; '+need+' more to rank')+'</small></span><span class="num'+(k==='avg'?' k':'')+'">'+(x.n?x.avg.toFixed(1):'-')+'</span><span class="num'+(k==='tot'?' k':'')+'">'+x.tot+'</span><span class="num'+(k==='wins'?' k':'')+'">'+x.wins+'</span></button>'}).join('')}
 const whl=a=>a.w+'-'+a.h+'-'+a.l;
@@ -710,7 +726,7 @@ function renderLeague(){
  $('hist').innerHTML=rs.length?rs.map(r=>{
   if(redit===r.id)return '<div class="rnd redit">'+editRoundForm(r)+'</div>';
   const can=r.created_by===myId()||own;
-  return '<div class="rnd"><div class="d">'+dmy(r.played_on)+'</div><div class="c">'+esc(r.course_name)+'</div><div class="ln">'+esc(nameOf(r.user_id))+': '+r.gross+' gross, '+r.points+' pts'+(r.handicap!=null?' (hcp '+r.handicap+')':'')+'</div><div class="row wrap2" style="gap:0 16px">'+(r.user_id===myId()?'<button class="btn link" data-rsh="'+r.id+'" style="padding-left:0">Share</button>':'')+(can?'<button class="btn link" data-re="'+r.id+'" style="padding-left:0">Edit</button><button class="btn link" data-dr="'+r.id+'" style="padding-left:0">Delete round</button>':'')+'</div></div>'}).join(''):'<div class="empty"><p>Rounds you log will be listed here, newest first.</p><button class="btn" data-lr="1">Log a round</button></div>';
+  return '<div class="rnd"><div class="d">'+dmy(r.played_on)+'</div><div class="c">'+esc(r.course_name)+'</div><div class="ln">'+esc(nameOf(r.user_id))+': '+r.gross+' gross, '+r.points+' pts'+(r.handicap!=null?' (hcp '+r.handicap+')':'')+'</div>'+wbadge(r)+'<div class="row wrap2" style="gap:0 16px">'+(r.user_id===myId()?'<button class="btn link" data-rsh="'+r.id+'" style="padding-left:0">Share</button>':'')+(r.user_id===myId()&&witOn()&&!r.witness_id?'<button class="btn link" data-wit="'+r.id+'" style="padding-left:0">Get it witnessed</button>':'')+(can?'<button class="btn link" data-re="'+r.id+'" style="padding-left:0">Edit</button><button class="btn link" data-dr="'+r.id+'" style="padding-left:0">Delete round</button>':'')+'</div></div>'}).join(''):'<div class="empty"><p>Rounds you log will be listed here, newest first.</p><button class="btn" data-lr="1">Log a round</button></div>';
  $('mhist').innerHTML=ms.length?ms.map(m=>'<div class="rnd"><div class="d">'+dmy(m.played_on)+'</div>'+(m.course_name?'<div class="c">'+esc(m.course_name)+'</div>':'')+'<div class="ln">'+esc(matchLine(m))+'</div>'+(m.created_by===myId()||own?'<button class="btn link" data-dm="'+m.id+'" style="padding-left:0">Delete match</button>':'')+'</div>').join(''):'<div class="empty"><p>Matches you log will be listed here, newest first.</p><button class="btn" data-open="mpanel">Log a match</button></div>'}
 
 const inviteLink=L=>redirect()+'?join='+L.invite_code;
@@ -733,7 +749,7 @@ function editRoundForm(r){
   '<label class="lab" for="ered" style="margin-top:8px">Date</label><input type="date" id="ered" data-er="played_on" data-dh="eredh" value="'+v('played_on')+'"><div class="dh" id="eredh" aria-live="polite">'+esc(longDate(d.played_on))+'</div>'+
   '<label class="lab" for="erec" style="margin-top:8px">Course</label><input type="text" id="erec" list="cl" data-er="course_name" value="'+v('course_name')+'" autocomplete="off">'+
   '<div class="pgrid2"><div><label class="lab" for="ereg">Gross</label><input type="number" inputmode="numeric" id="ereg" data-er="gross" value="'+v('gross')+'"></div><div><label class="lab" for="eres">Points</label><input type="number" inputmode="numeric" id="eres" data-er="points" value="'+v('points')+'"></div><div><label class="lab" for="ereh">Handicap</label><input type="number" step="0.1" inputmode="decimal" id="ereh" data-er="handicap" value="'+v('handicap')+'"></div></div>'+
-  '<div class="fmsg" id="eremsg" role="alert"></div><div class="row wrap2" style="margin-top:8px"><button class="btn primary" data-res="'+r.id+'">Save changes</button><button class="btn" data-rec="1">Cancel</button></div>'}
+  (r.witness_id?'<p class="about" style="margin:8px 0 0">Changing the date, course, gross or points removes the witness mark.</p>':'')+'<div class="fmsg" id="eremsg" role="alert"></div><div class="row wrap2" style="margin-top:8px"><button class="btn primary" data-res="'+r.id+'">Save changes</button><button class="btn" data-rec="1">Cancel</button></div>'}
 document.addEventListener('input',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.er;if(k&&rdraft){rdraft[k]=e.target.value;if($('eremsg'))setMsg('eremsg','')}});
 function startRoundEdit(id){const r=rounds.find(x=>x.id===id);if(!r)return;redit=id;rdraft={played_on:r.played_on,course_name:r.course_name,gross:String(r.gross),points:String(r.points),handicap:r.handicap==null?'':String(r.handicap)};renderLeague();setTimeout(()=>{const e=$('ered');if(e)e.focus()},0)}
 function stopRoundEdit(){redit=null;rdraft=null;renderLeague()}
@@ -915,7 +931,7 @@ async function boot(){
   else if(ev==='SIGNED_OUT'){me=null;resetData();$('sheet').hidden=true;authMode='link';linkSent=false;$('aPass').value='';$('aCode').value='';showAuth(true);renderAuth()}});
  const s=await sb.auth.getSession();
  if(s.data&&s.data.session&&authMode!=='reset')await enter(s.data.session.user);
- else if(authMode!=='reset'){showAuth(true);renderAuth()}}
+else if(authMode!=='reset'){showAuth(true);renderAuth();peekPendingW()}}
 
 const wdate=d=>new Date(d+'T12:00:00').toLocaleDateString('en-ZA',{weekday:'short',day:'numeric',month:'short'});
 const hhmm=t=>String(t).slice(0,5);
@@ -1530,6 +1546,60 @@ async function toggleOther(idx,isP){
   if(r.error){set(had);again();toast(/other_played|other_wishlist|schema cache|404/i.test(r.error.message||'')?'Saving other courses is not switched on yet.':errMsg(r.error));return}
   toast((had?'Removed ':'Saved ')+o.n+(isP?(had?' from played.':' as played.'):(had?' from your wish list.':' to your wish list.'))+(bg?' Milestone unlocked: '+bg+'.':''),'Undo',()=>toggleOther(idx,isP));}
 
+
+// Round witnessing: player shares a single-use link, another signed-in member confirms.
+let witSeen=null,witBusy=false,witFocus=null,witPeek=null;
+const witOn=()=>rounds.length>0&&'witness_id' in rounds[0];
+const dropW=()=>{pendingW=null;try{localStorage.removeItem('hundredPendingW')}catch(e){}};
+const wbadge=r=>r.witness_id?'<div class="ln"><span class="wbd '+(r.witness_tier==='gold'?'g':'n')+'">'+(r.witness_tier==='gold'?'Gold':'Green')+' witness: '+esc(r.witness_name||'a member')+'</span></div>':'';
+const witReason=x=>x==='expired'?'This witness link has expired. Ask your friend to send a new one.':x==='used'?'This round has already been witnessed.':x==='error'?'Could not check this witness link. Check your signal and open it again.':'This witness link is not valid. Ask your friend to send a new one.';
+async function peekW(tok){
+ try{const r=await sb.rpc('peek_witness_link',{p_token:tok});
+  if(r.error||!r.data)return {ok:false,reason:'error'};
+  return typeof r.data==='string'?JSON.parse(r.data):r.data}catch(e){return {ok:false,reason:'error'}}}
+const witLine=p=>'<b>'+esc(p.player)+'</b> says they scored <b>'+esc(p.points)+' points</b> ('+esc(p.gross)+' gross) at '+esc(p.course)+' on '+dmy(p.played_on)+'.';
+function renderWitBox(){
+ const b=$('aWit');if(!b)return;
+ if(!pendingW||!witPeek||authMode==='reset'){b.style.display='none';return}
+ b.style.display='';
+ b.innerHTML='<p class="about" style="margin:0">'+(witPeek.ok?witLine(witPeek)+' Sign in or create a free account to confirm you played with them.':esc(witReason(witPeek.reason)))+'</p>'}
+async function peekPendingW(){
+ if(!pendingW||!sb||me)return;
+ witPeek=await peekW(pendingW);if(!me)renderAuth()}
+function witOpen(title,html){
+ if($('wit').hidden)witFocus=document.activeElement;
+ $('witT').textContent=title;$('witBody').innerHTML=html;$('wit').hidden=false;
+ const f=$('witBody').querySelector('button');if(f)f.focus()}
+function witClose(){$('wit').hidden=true;if(witSeen)dropW();witSeen=null;if(witFocus&&witFocus.focus)witFocus.focus()}
+function witNext(){
+ return '<p class="about">Played recently? Log your own round and ask someone from your group to witness it back.</p><div class="row wrap2">'+
+  (myLeagues.length?'<button class="btn primary" data-wlog="1">Log my round</button>':'<button class="btn primary" data-wlg="1">Join or create a league</button>')+
+  '<button class="btn" data-wx="1">Done</button></div>'}
+async function handlePendingWitness(){
+ if(!pendingW||!sb||!me)return;
+ const tok=pendingW,p=await peekW(tok);
+ if(!p.ok){dropW();witOpen('Witness link','<p class="about">'+esc(witReason(p.reason))+'</p><div class="row wrap2"><button class="btn" data-wx="1">Close</button></div>');return}
+ if(p.own){dropW();witOpen('Your own round','<p class="about">This is your own round. Send the link to someone who played with you. It cannot be witnessed from your account.</p><div class="row wrap2"><button class="btn" data-wx="1">Close</button></div>');return}
+ witSeen={tok,gross:p.gross,points:p.points,player:p.player};
+ witOpen('Confirm this round','<p class="about">'+witLine(p)+'</p><p class="about">Only confirm if you were playing in their group. Your name will show next to their round. It does not change their points or ranking.</p><div class="row wrap2"><button class="btn primary" id="witGo" data-wc="1">Yes, I was there</button><button class="btn" data-wx="1">Not now</button></div>')}
+async function confirmWitness(){
+ if(witBusy||!witSeen)return;witBusy=true;const b=$('witGo');if(b)b.disabled=true;
+ const s=witSeen,r=await sb.rpc('confirm_witness',{p_token:s.tok,p_gross:s.gross,p_points:s.points});witBusy=false;
+ if(r.error){const t=String(r.error.message||'').toLowerCase();
+  const m=/own round/.test(t)?'You cannot witness your own round.':/already used/.test(t)?'This round has already been witnessed.':/expired/.test(t)?'This link has expired. Ask your friend to send a new one.':/score changed/.test(t)?'The score changed after the link was sent. Ask your friend to send a new link.':errMsg(r.error);
+  dropW();witSeen=null;witOpen('Could not confirm','<p class="about">'+esc(m)+'</p><div class="row wrap2"><button class="btn" data-wx="1">Close</button></div>');return}
+ dropW();witSeen=null;
+ const gold=r.data==='gold';
+ witOpen('Round confirmed','<p class="about">You are now the <b>'+(gold?'gold':'green')+'</b> witness on '+esc(s.player)+'\'s round. '+(gold?'You play in the same league.':'You are a Hundred member outside their league.')+'</p>'+witNext());
+ if(gold){try{await loadLeague();renderLeague()}catch(e){}}}
+async function shareWitness(id){
+ const r=rounds.find(x=>x.id===id);if(!r||r.user_id!==myId()||witBusy)return;witBusy=true;
+ let w=null;try{w=window.open('about:blank','_blank');if(w)w.opener=null}catch(e){}
+ const res=await sb.rpc('create_witness_link',{p_round:id});witBusy=false;
+ if(res.error||!res.data){if(w)w.close();toast(/already witnessed/.test(String(res.error&&res.error.message).toLowerCase())?'That round is already witnessed.':errMsg(res.error));return}
+ const url='https://wa.me/?text='+encodeURIComponent('I scored '+r.points+' Stableford points at '+r.course_name+' on '+dmy(r.played_on)+'. Were you in my group? Confirm it on The Hundred: '+redirect()+'?w='+res.data+' (link works once, for 14 days)');
+ if(w)w.location.href=url;else toast('Witness link ready.','Send on WhatsApp',()=>window.open(url,'_blank','noopener'))}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('wit').hidden)witClose()});
 
 /* Tour planner: pick courses on the map, get a route, days and costing. Estimates only. */
 const TORIG=[['Pretoria',-25.7479,28.2293],['Johannesburg',-26.2041,28.0473],['Cape Town',-33.9249,18.4241],['Durban',-29.8587,31.0218],['Gqeberha',-33.9608,25.6022],['Bloemfontein',-29.0852,26.1596],['Polokwane',-23.9045,29.4689],['Mbombela',-25.4753,30.9694],['East London',-33.0153,27.9116]];
