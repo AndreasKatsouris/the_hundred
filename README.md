@@ -1,3 +1,102 @@
 # The Hundred
 
-South Africa Top 100 golf courses (Golf Digest 2026 list) with map and league scoring. Single-file web app.
+A private golf league app built around the South African Golf Digest 2026 Top 100 courses. Members map the courses, log the ones they have played, keep a wish list, score Stableford rounds and matchplay inside a league, book tee times together, post to a league photo board, and plan multi-day golf tours with an AI trip brief.
+
+It is a static web app (one `index.html`, no build step) backed by Supabase for auth, data, storage and realtime. It installs on a phone as a home-screen app via `manifest.json`.
+
+## Features
+
+**Course map and list.** All 100 ranked courses on a Leaflet map with filters for province, Top 10, wish list and played. A further ~390 "Other SA" courses sit on the same map, with town-level pins where the exact location is unknown, and members can up or down vote them.
+
+**Leagues.** Create a league or join one with an invite code or `?join=` link. The owner can regenerate the code. Each member logs their own rounds.
+
+**Scoring.** Stableford points drive the leaderboard. Handicap is recorded but does not change rankings. A golfer needs 3 rounds (`MINR`) to be ranked. The leaderboard sorts by average, total points, wins, best round or lowest gross, and has a separate Matchplay board. Rounds are grouped by date and course. The league view updates live through Supabase Realtime, and refreshes when the app comes back to the foreground after a minute away.
+
+**Round witnessing.** A player shares a single-use WhatsApp link (`?w=`) and another signed-in member confirms the round. Witnessed rounds get a badge and can be filtered.
+
+**Bookings.** Members create a tee-time booking at a course and others join it from a shared `?b=` link. New bookings show an unseen dot.
+
+**The 19th Hole.** A league feed of rounds and photos. Photos go to the `board` storage bucket.
+
+**Player cards.** Avatar (with a "Highlands" portrait treatment), nickname, favourites, a one-line bio written by league mates, milestones, head-to-head records, and a shareable "Hundred card" image. A "Beyond the Hundred" section tracks other SA courses played.
+
+**Course corrections.** Members suggest a pin move or name fix. App admins review suggestions, and approved pins go live for everyone. App admins are managed in the profile screen by picking members by name.
+
+**Tour planner.** Pick up to 12 courses on the map. The planner builds a route with travel days, spare days, tee times and a per-player cost estimate from member-reported green fees. The result can be saved as PDF or shared as text, and the "Trip brief (AI)" button calls the `tour-brief` edge function for a written itinerary.
+
+**Smaller touches.** Course of the month (the same for everyone, worked out from the calendar month), an add-to-home-screen nudge after the first logged round, and long-form date helpers under date inputs.
+
+## Repository layout
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | The whole app: CSS (about 28 KB), markup (about 17 KB), course data (`D` for the Top 100, `OTH` for other SA courses, about 44 KB) and application JavaScript (about 160 KB). |
+| `config.js` | Supabase project URL and publishable (anon) key, read as `window.HUNDRED_CONFIG`. |
+| `manifest.json`, `icon-*.png`, `apple-touch-icon.png` | Install-to-home-screen metadata and icons. |
+| `supabase/migrations/` | SQL for the schema, row-level security and RPCs. See the note on missing migrations below. |
+
+External libraries load from CDNs with subresource integrity: Leaflet 1.9.4 (unpkg) and supabase-js 2.45.4 (jsDelivr). Map tiles come from the public OpenStreetMap tile server.
+
+## Running it locally
+
+There is nothing to install or build. Serve the folder over HTTP (opening the file directly will break auth redirects):
+
+```sh
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+By default this talks to the live Supabase project in `config.js`, so anything you do locally is real data. To work against a separate project, point `config.js` at it (see below) and do not commit that change.
+
+## Supabase
+
+### What the app uses
+
+**Auth.** Email and password sign-up and log-in, magic-link sign-in, six-digit email code sign-in (`verifyOtp`), and password reset. In the Supabase dashboard, under Authentication, add the deployed site URL and `http://localhost:8000` to the allowed redirect URLs.
+
+**Tables.** `profiles`, `leagues`, `league_members`, `played`, `wishlist`, `rounds`, `matches`, `bookings`, `booking_players`, `board_photos`, `join_attempts`, `player_bios`, `other_played`, `other_wishlist`, `other_course_votes`, `course_fee_reports`, `course_suggestions`.
+
+**RPCs.** `create_league`, `join_league`, `regenerate_invite_code`, `create_booking`, `join_booking`, `update_booking`, `find_members`, `create_witness_link`, `peek_witness_link`, `confirm_witness`, `cast_course_vote`, `course_vote_totals`, `course_fee_summary`, `submit_course_suggestion`, `admin_course_suggestions`, `review_course_suggestion`, `approved_course_pins`, `is_app_admin`, `list_app_admins`, `add_app_admin_by_id`, `remove_app_admin`.
+
+**Storage buckets.** `board` (league photos) and `avatars` (player portraits).
+
+**Realtime.** A `league-<id>` channel listens for changes to `rounds`, `matches`, `bookings`, `board_photos` and `booking_players`, and refreshes the league view. Those tables must be in the `supabase_realtime` publication.
+
+**Edge function.** `tour-brief` takes the planned tour as JSON (players, start town, per-player base cost, and a day-by-day list of travel, golf and spare days) and returns `{ text }`, which the app trims to 2,500 characters. It calls the Anthropic API, so it needs an `ANTHROPIC_API_KEY` secret on the Supabase project. The app expects these status codes: 401 (not signed in), 404 (function not deployed), 429 (daily limit reached), 502 (Anthropic did not answer).
+
+### Known gaps
+
+The migrations in this repo stop at 23 November 2026. Everything added after that was created directly in the Supabase dashboard and is not yet in version control. That covers the `player_bios`, `other_*`, `course_fee_reports` and `course_suggestions` tables, the witnessing, voting, fee, suggestion and app-admin RPCs, the `avatars` bucket and its policies, and the `tour-brief` function source. A fresh Supabase project built from this repo will not run the current app until those are captured.
+
+To capture them, link the Supabase CLI to the live project and pull the schema:
+
+```sh
+supabase link --project-ref uqyseljsxwdeikmoapxu
+supabase db pull            # writes a new migration with the current remote schema
+supabase functions download tour-brief
+```
+
+Review the generated migration before committing it, because it will include storage and RLS policies.
+
+### Setting up a new Supabase project
+
+1. Create a project and note its URL and publishable key.
+2. Apply the migrations: `supabase link --project-ref <ref>` then `supabase db push`. Until the gap above is closed, this gives you an older schema.
+3. Create the `board` and `avatars` storage buckets if the migrations did not.
+4. Deploy the edge function and set its secret: `supabase functions deploy tour-brief` and `supabase secrets set ANTHROPIC_API_KEY=...`.
+5. Add your site URLs to Authentication redirect URLs.
+6. Put the URL and key in `config.js`.
+
+The key in `config.js` is the publishable key, which is meant to be public. Data is protected by row-level security, so every new table needs RLS enabled and policies written before it ships.
+
+## Deployment
+
+Any static host works, because the app is plain files with relative paths (`start_url` and `scope` in the manifest are `./`). GitHub Pages from the `main` branch is the simplest option: in the repository settings, under Pages, deploy from `main` at the root. Netlify, Vercel or Cloudflare Pages also work with no build command and the repository root as the output folder.
+
+After deploying to a new address, add it to the Supabase redirect URLs, or magic links and password resets will fail.
+
+There is no service worker, so phones pick up a new version on the next load. Browsers may still cache `config.js` for a while after a change.
+
+## Contributing
+
+The JavaScript is written densely, often several statements to a line, so keep changes in that style or reformat a whole section at once rather than mixing the two. Any database change should ship as a new file in `supabase/migrations/` in the same commit as the code that needs it.
