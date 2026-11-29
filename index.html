@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ccqV/xkhuUWGJ3gpa8LZb4hfnE3sbb5kwgrhzdyZdmE=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Qzo4FcwZzYopWqkEeOtWZOIuX0X8Zrj6hI4WKP2+pGo=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -266,37 +266,47 @@ body.tourOpen #map{visibility:hidden}body.tourOpen #toast{z-index:2100}
 #cpg{position:fixed;inset:0;z-index:45;background:var(--bone);overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #cpg[hidden]{display:none}
 body.cpg-on{overflow:hidden}body.cpg-on #toast{z-index:60}
-.cph{position:relative;height:min(62vw,320px);min-height:240px;background:var(--ink);color:var(--bone);overflow:hidden}
+.cph{--gut:max(16px,calc((100% - 760px) / 2 + 16px));position:relative;height:min(64vw,300px);min-height:236px;background:var(--ink);color:var(--bone);overflow:hidden}
 .cph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.cph .nop{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding-right:20px;font-family:var(--serif);font-size:min(52vw,260px);line-height:1;color:rgb(255 182 18 / .14);background:radial-gradient(120% 90% at 85% 20%,#24442f 0,var(--ink) 70%)}
-.cph .tb{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;z-index:2}
-.cph .tb .btn{min-width:44px;border-radius:22px;background:rgb(247 244 236 / .92);border-color:transparent;color:var(--ink)}
-.cph .tb .star{width:44px;height:44px;border-radius:22px;background:rgb(247 244 236 / .92);border:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cph .nop{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:flex-end;padding-right:var(--gut);font-family:var(--serif);font-size:min(56vw,240px);line-height:1;color:color-mix(in srgb,var(--gold) 14%,transparent);background:radial-gradient(120% 90% at 85% 20%,color-mix(in oklch,var(--bok) 45%,var(--ink)) 0,var(--ink) 70%);background:radial-gradient(120% 90% at 85% 20% in oklch,color-mix(in oklch,var(--bok) 45%,var(--ink)) 0,var(--ink) 70%)}
+.cph .tb{position:absolute;top:calc(10px + env(safe-area-inset-top));left:var(--gut);right:var(--gut);display:flex;justify-content:space-between;z-index:2}
+.cph .tb .btn{min-width:44px;border-radius:22px;background:color-mix(in srgb,var(--bone) 92%,transparent);border-color:transparent;color:var(--ink)}
+.cph .tb .star{width:44px;height:44px;border-radius:22px;background:color-mix(in srgb,var(--bone) 92%,transparent);border:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .cph .tb .star svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.6}.cph .tb .star[aria-pressed=true] svg{fill:var(--amber);stroke:var(--amber-p)}
-.cph .ttl{position:absolute;left:0;right:0;bottom:0;padding:56px 16px 14px;background:linear-gradient(transparent,rgb(10 12 8 / .82));z-index:1}
-.cph .rk{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.5px;text-transform:uppercase}
-.cph .rk b{background:var(--ink);color:var(--gold);font-family:var(--serif);font-weight:400;font-size:1.35rem;min-width:36px;height:36px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r3);border:1px solid rgb(255 182 18 / .35)}
-.cph h2{font-size:2.1rem;line-height:1.05;margin-top:8px;color:#fff}
-.cph .loc{opacity:.9;font-size:.9rem;margin-top:2px}
-.cph .cred{position:absolute;right:12px;top:calc(62px + env(safe-area-inset-top));z-index:2;font-size:.72rem;color:#fff;background:rgb(0 0 0 / .45);padding:2px 8px;border-radius:10px;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cph .ttl{position:absolute;left:0;right:0;bottom:0;padding:64px var(--gut) 12px;background:linear-gradient(transparent,color-mix(in srgb,var(--ink) 86%,transparent));z-index:1}
+.cph .rk{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.72rem;letter-spacing:.5px;text-transform:uppercase}
+.cph .rk b{background:var(--ink);color:var(--gold);font-family:var(--serif);font-weight:400;font-size:1.3rem;min-width:34px;height:34px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r3);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+.cph h2{font-size:2rem;line-height:1.05;margin-top:6px;color:var(--cream)}
+.cph .meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:2px;font-size:.88rem}
+.cph .loc{opacity:.92;min-width:0}.cph .cred{flex:none;font-size:.75rem;opacity:.85;white-space:nowrap}
 .cpb{max-width:760px;margin:0 auto;padding:0 16px}
-.cpa{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;margin-top:14px}.cpa .btn{padding:8px 6px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
-.cpme{margin-top:10px;font-size:.9rem;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
-.cpme .ok{color:var(--good-t);font-weight:600}
-.cps{margin-top:18px}.cps .lbl{font-family:var(--mono);font-size:.72rem;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
-.cpst{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r4);background:var(--cream)}
-.cpst div{padding:10px 10px 9px;border-left:1px solid var(--line);min-width:0}.cpst div:first-child{border-left:0}
-.cpst b{display:block;font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.1}
-.cpst span{display:block;font-size:.74rem;color:var(--muted);line-height:1.3}
-.cpwho{margin-top:10px;font-size:.88rem;color:var(--ink2)}
-.cpg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.cpg3 button{padding:0;border:0;border-radius:var(--r3);overflow:hidden;aspect-ratio:1;background:var(--sand);cursor:pointer}
-.cpg3 img{width:100%;height:100%;object-fit:cover;display:block}
-.cpg3 .add{border:1.5px dashed var(--line2);background:none;color:var(--muted);font-size:.8rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:6px}
-.cpg3 .add b{font-size:1.4rem;font-weight:400;color:var(--ink)}
-.cpnote{font-size:.85rem;color:var(--muted);margin:8px 0 0}
-.card .nm .cpl,.ltable .cpl{all:unset;cursor:pointer;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
-.card .nm .cpl:focus-visible,.ltable .cpl:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cpp{margin-top:14px}.cpp .btn{width:100%;font-size:1rem}
+.cpa{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.cpa .btn{flex-direction:column;gap:2px;min-height:56px;padding:6px 4px;font-size:.8rem;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}
+.cpa .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cpa .btn.done{color:var(--good-t);border-color:var(--good);background:color-mix(in srgb,var(--good) 8%,transparent);font-weight:600}
+.cps .lbl{font-family:var(--mono);font-size:.72rem;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.cplg{background:var(--cream);border:1px solid var(--line);border-radius:var(--r4);padding:12px}
+.cpwho{display:flex;align-items:center;gap:10px}
+.cpavs{display:flex;flex:none}.cpav{width:30px;height:30px;border-radius:50%;border:2px solid var(--cream);display:inline-flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:600;color:var(--cream);margin-left:-8px}.cpav:first-child{margin-left:0}
+.cpav.more{background:var(--sand);color:var(--muted);border:1.5px dashed var(--line2)}
+.cpwho p{margin:0;font-size:.9rem;line-height:1.35}.cpwho p span{color:var(--muted)}
+.cpfx{margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;font-size:.86rem}
+.cpfx div{display:flex;justify-content:space-between;gap:8px}.cpfx dt{color:var(--muted)}.cpfx dd{margin:0;font-weight:600;text-align:right}
+.cpnx{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.86rem;color:var(--ink2)}
+.cpnx .btn{white-space:nowrap;font-size:.86rem}
+.cpst{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.cpst::-webkit-scrollbar{display:none}
+.cpst button{flex:none;width:104px;height:104px;padding:0;border:0;border-radius:var(--r3);overflow:hidden;background:var(--sand);cursor:pointer}
+.cpst img{width:100%;height:100%;object-fit:cover;display:block}
+.cpst .add{border:1.5px dashed var(--line2);background:none;color:var(--muted);font-size:.8rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.cpst .add b{font-size:1.4rem;font-weight:400;color:var(--ink)}
+.cpnote{font-size:.86rem;color:var(--muted);margin:0}
+.cpft{margin-top:14px}
+.card .cpl{all:unset;grid-column:2;grid-row:1/3;display:flex;flex-direction:column;justify-content:center;min-height:44px;min-width:0;cursor:pointer}
+.card .cpl .nm{text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px;align-self:auto}
+.card .cpl .loc{grid-column:auto}
+.ltable .cpl{all:unset;display:block;min-height:44px;cursor:pointer}.ltable .cpl b{text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.card .cpl:focus-visible,.ltable .cpl:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 </style></head><body class="gate">
 <div id="splash" role="img" aria-label="The Hundred is loading"><canvas id="sc"></canvas><p class="sn">The Hundred</p><div class="st" id="sp">0%</div><div class="sb"><i id="sbar"></i></div><div class="sk">Tap to skip</div></div>
 <header class="top"><div class="wrap"><h1 class="brandrow"><canvas id="mark" width="72" height="72" aria-hidden="true"></canvas><span>The Hundred</span></h1>
@@ -330,8 +340,8 @@ body.cpg-on{overflow:hidden}body.cpg-on #toast{z-index:60}
 <section id="pH" class="pane">
  <div id="hMain">
   <div class="panel" id="cmpanel"></div>
-  <div class="panel" id="upc"><h2>The 19th Hole</h2><p class="about" style="margin:0 0 8px">Your league's notice board. Pin a round, leave a photo.</p><div class="chips" id="bfilter"></div><div id="blist"></div></div>
-  <details class="panel" id="bpanel"><summary>Pin a round</summary>
+  <div class="panel" id="upc"><h2>The 19th Hole</h2><p class="about" style="margin:0 0 8px">Your league's notice board. Plan a round, leave a photo.</p><div class="chips" id="bfilter"></div><div id="blist"></div></div>
+  <details class="panel" id="bpanel"><summary>Plan a round</summary>
    <label class="lab" for="bd" style="margin-top:12px">Date</label><input type="date" id="bd" data-dh="bdh"><div class="dh" id="bdh" aria-live="polite"></div>
    <label class="lab" for="bt" style="margin-top:12px">Tee time</label><input type="time" id="bt" value="07:30">
    <label class="lab" for="bc" style="margin-top:12px">Course</label><input type="text" id="bc" list="cl" placeholder="Start typing a course" autocomplete="off">
@@ -339,7 +349,7 @@ body.cpg-on{overflow:hidden}body.cpg-on #toast{z-index:60}
    <div class="lab" style="margin-top:12px">Already in with you</div><div class="chips" id="bpick"></div>
    <label class="ck"><input type="checkbox" id="bopen" checked> Let other league members join the free spots</label>
    <label class="lab" for="bnote" style="margin-top:12px">Note (optional)</label><input type="text" id="bnote" maxlength="140" placeholder="e.g. Meet at the halfway house">
-   <div class="fmsg" id="bmsg" role="alert"></div><button class="btn primary" id="saveB" style="margin-top:12px">Pin round</button>
+   <div class="fmsg" id="bmsg" role="alert"></div><button class="btn primary" id="saveB" style="margin-top:12px">Plan round</button>
   </details>
   <details class="panel" id="ppanel"><summary>Pin a photo</summary>
    <label class="lab" for="pf" style="margin-top:12px">Photos (up to 4)</label><input type="file" id="pf" accept="image/*" multiple>
@@ -465,7 +475,7 @@ function chipRow(el,items,cur,attr){el.innerHTML=items.map(i=>'<button class="ch
 function edges(el){const f=()=>{el.classList.toggle('fl',el.scrollLeft>8);el.classList.toggle('fr',el.scrollLeft+el.clientWidth<el.scrollWidth-8)};if(!el._e){el._e=1;el.addEventListener('scroll',f,{passive:true})}requestAnimationFrame(f)}
 const provs=[...new Set(D.map(c=>c.province))].sort((a,b)=>D.filter(c=>c.province===b).length-D.filter(c=>c.province===a).length);
 function card(c){const pl=played.has(c.rank),fv=fav.has(c.rank),n=esc(c.name);
- return '<article class="card'+(pl?' played':'')+'"><div class="rank'+(c.rank<=10?' t10':'')+'"><span class="vh">Rank </span>'+c.rank+'</div><div class="nm"><button class="cpl" data-cpg="'+c.rank+'">'+n+'</button></div><button class="star" data-f="'+c.rank+'" aria-pressed="'+fv+'" aria-label="Wish list: '+n+'">'+STAR+'</button><div class="loc">'+esc(c.town)+' &middot; '+esc(c.province)+'</div>'+(pl?'<div class="st">&#10003; Played'+(playedOn[c.rank]?' '+dmy(playedOn[c.rank]):'')+'</div>':'')+'<div class="act"><button class="btn'+(pl?' done':'')+'" data-p="'+c.rank+'" aria-pressed="'+pl+'" aria-label="Played: '+n+'">'+(pl?'Played':'Mark played')+'</button><button class="btn" data-m="'+c.rank+'" aria-label="Show '+n+' on map">Map</button><a class="btn" target="_blank" rel="noopener" href="'+maps(c)+'" aria-label="Directions to '+n+' (opens Google Maps)">Directions</a><button class="btn more" data-more="'+c.rank+'" aria-expanded="false" aria-controls="mr'+c.rank+'" aria-label="More for '+n+'">&#8943;</button></div><div class="mrow" id="mr'+c.rank+'" hidden><button class="btn link" data-sg="'+c.rank+'">Suggest a correction</button></div></article>'}
+ return '<article class="card'+(pl?' played':'')+'"><div class="rank'+(c.rank<=10?' t10':'')+'"><span class="vh">Rank </span>'+c.rank+'</div><button class="cpl" data-cpg="'+c.rank+'"><span class="nm">'+n+'</span><span class="loc">'+esc(c.town)+' &middot; '+esc(c.province)+'</span></button><button class="star" data-f="'+c.rank+'" aria-pressed="'+fv+'" aria-label="Wish list: '+n+'">'+STAR+'</button>'+(pl?'<div class="st">&#10003; Played'+(playedOn[c.rank]?' '+dmy(playedOn[c.rank]):'')+'</div>':'')+'<div class="act"><button class="btn'+(pl?' done':'')+'" data-p="'+c.rank+'" aria-pressed="'+pl+'" aria-label="Played: '+n+'">'+(pl?'Played':'Mark played')+'</button><button class="btn" data-m="'+c.rank+'" aria-label="Show '+n+' on map">Map</button><a class="btn" target="_blank" rel="noopener" href="'+maps(c)+'" aria-label="Directions to '+n+' (opens Google Maps)">Directions</a><button class="btn more" data-more="'+c.rank+'" aria-expanded="false" aria-controls="mr'+c.rank+'" aria-label="More for '+n+'">&#8943;</button></div><div class="mrow" id="mr'+c.rank+'" hidden><button class="btn link" data-sg="'+c.rank+'">Suggest a correction</button></div></article>'}
 function render(){
  const r=filtered();
  $('cnt').textContent=r.length;$('pc').textContent=played.size;$('pbar').style.width=played.size+'%';
@@ -476,7 +486,7 @@ function render(){
   const msg=S.show==='wish'&&!S.q&&!S.prov?'Nothing on your wish list yet. Tap the star on any course to add it.':S.show==='played'&&!S.q&&!S.prov?'No courses ticked as played yet. Tap Mark played on a course you have walked.':'No courses match these filters.';
   $('out').innerHTML='<div class="empty"><p>'+msg+'</p><button class="btn" data-clear="1">Show all 100 courses</button></div>';
  }else if(S.view==='cards')$('out').innerHTML='<div class="list">'+r.map(card).join('')+'</div>';
- else $('out').innerHTML='<table class="ltable">'+r.map(c=>'<tr><td class="r">'+c.rank+'</td><td class="nm"><b><button class="cpl" data-cpg="'+c.rank+'">'+esc(c.name)+'</button></b><span class="s">'+esc(c.town)+', '+c.province+'</span></td><td style="text-align:right"><button class="btn" data-p="'+c.rank+'" aria-pressed="'+played.has(c.rank)+'">'+(played.has(c.rank)?'Played':'Mark')+'</button></td></tr>').join('')+'</table>';
+ else $('out').innerHTML='<table class="ltable">'+r.map(c=>'<tr><td class="r">'+c.rank+'</td><td class="nm"><button class="cpl" data-cpg="'+c.rank+'"><b>'+esc(c.name)+'</b><span class="s">'+esc(c.town)+', '+c.province+'</span></button></td><td style="text-align:right"><button class="btn" data-p="'+c.rank+'" aria-pressed="'+played.has(c.rank)+'">'+(played.has(c.rank)?'Played':'Mark')+'</button></td></tr>').join('')+'</table>';
  if(map)drawMap()}
 function icon(c){const k=played.has(c.rank)?'pl':c.rank<=10?'top':'';return L.divIcon({className:'',html:'<div class="pin"><i class="'+k+'">'+c.rank+'</i></div>',iconSize:[44,44],iconAnchor:[22,22]})}
 function drawMap(){
@@ -1078,8 +1088,8 @@ $('saveB').onclick=async()=>{
  $('saveB').disabled=false;
  if(r.error)return setMsg('bmsg',errMsg(r.error));
  setMsg('bmsg','');$('bc').value='';$('bnote').value='';bpick=new Set();$('bpanel').open=false;
- await bAfter('Round pinned.');
- const b=bookings.find(x=>x.id===r.data);if(b&&b.is_open&&b.spots>bIds(b).length)toast('Round pinned. Share it with the group.','Share',()=>shareBooking(b.id))};
+ await bAfter('Round planned.');
+ const b=bookings.find(x=>x.id===r.data);if(b&&b.is_open&&b.spots>bIds(b).length)toast('Round planned. Share it with the group.','Share',()=>shareBooking(b.id))};
 $('bc').addEventListener('input',()=>setMsg('bmsg',''));
 async function joinBooking(id){const r=await sb.rpc('join_booking',{p_booking:id});if(r.error){await bAfter();toast(bookErr(r.error));return}await bAfter('You have joined this round.')}
 async function leaveBooking(id){const r=await sb.from('booking_players').delete().eq('booking_id',id).eq('user_id',myId());if(r.error)return toast(errMsg(r.error));await bAfter('You have left the round.')}
@@ -1139,9 +1149,9 @@ function renderBoard(){
  chipRow($('bfilter'),[['all','Everything'],['rounds','Rounds'],['photos','Photos']],bfilter,'data-bf');
  const up=upcoming(),past=recentPast(),showR=bfilter!=='photos',showP=bfilter!=='rounds';
  let h='';
- if(showR){const rs=up.concat(past);h+=rs.length?'<div class="npins">'+rs.map(bookingCard).join('')+'</div>':(bfilter==='rounds'?'<div class="empty"><p>No rounds pinned. Pin one and share it with the group.</p><button class="btn primary" data-open="bpanel">Pin a round</button></div>':'')}
+ if(showR){const rs=up.concat(past);h+=rs.length?'<div class="npins">'+rs.map(bookingCard).join('')+'</div>':(bfilter==='rounds'?'<div class="empty"><p>No rounds planned. Plan one and share it with the group.</p><button class="btn primary" data-open="bpanel">Plan a round</button></div>':'')}
  if(showP){h+=photos.length?'<div class="pgal">'+photos.map(photoPin).join('')+'</div>'+(bmore?'<button class="btn" data-pm="1" style="width:100%;margin-top:8px">Show older photos</button>':''):(bfilter==='photos'?'<div class="empty"><p>No photos yet. Pin the first one from your last round.</p><button class="btn primary" data-open="ppanel">Pin a photo</button></div>':'')}
- if(!h)h='<div class="empty"><p>The board is empty. Pin a round or a photo from your last game.</p><div class="row wrap2"><button class="btn primary" data-open="bpanel">Pin a round</button><button class="btn" data-open="ppanel">Pin a photo</button></div></div>';
+ if(!h)h='<div class="empty"><p>The board is empty. Plan a round or pin a photo from your last game.</p><div class="row wrap2"><button class="btn primary" data-open="bpanel">Plan a round</button><button class="btn" data-open="ppanel">Pin a photo</button></div></div>';
  $('blist').innerHTML=h}
 function openPhotoForm(course,date){const f=$('ppanel');f.open=true;if(course){$('pcourse').value=course;photoCourseHint()}if(date)$('pdt').value=date;f.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})}
 async function shrink(file,max,q){max=max||1280;q=q||.82;
@@ -1230,34 +1240,49 @@ async function cpgLoad(rank){const seq=++cpgSeq;if(!sb||!me){cpgPaint();return}
   if(need.length){try{const s=await sb.storage.from('board').createSignedUrls(need,3600);(s.data||[]).forEach(x=>{if(x.signedUrl)purls[x.path]=x.signedUrl})}catch(e){}}}
  if(seq===cpgSeq&&cpgRank===rank)cpgPaint()}
 const andList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const CPI={ok:'<path d="M5 12l5 5L20 7"/>',bk:'<path d="M12 3v18M12 3l7 4-7 4"/><path d="M5 21h14"/>',dir:'<path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'};
+const cpIco=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+CPI[k]+'</svg>';
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const shortDay=iso=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||'');if(!m)return '';return (+m[3])+' '+MON[+m[2]-1]+(m[1]===todayStr().slice(0,4)?'':' '+m[1])};
+const shortName=id=>{const p=String(nameOf(id)).trim().split(/\s+/);return p.length>1&&p[0].length>2?p[0]+' '+p[p.length-1][0]:p.join(' ')};
+const AVC=['var(--bok)','var(--amber-p)','var(--ink2)','var(--warn)','var(--good-t)'];
+const cpAv=id=>{let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))>>>0;const w=String(nameOf(id)).trim().split(/\s+/);
+ return '<span class="cpav" style="background:'+AVC[h%AVC.length]+'" aria-hidden="true">'+esc(((w[0]||'?')[0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase())+'</span>'};
 function cpgPaint(){const rank=cpgRank,c=D[rank-1];if(!c)return;const n=esc(c.name),pl=played.has(rank),fv=fav.has(rank),L=curLeague();
  const hp=cpgPhotos[0],hu=hp&&(purls[hp.path]||purls[thumbOf(hp)]);
  let h='<div class="cph">'+(hu?'<img src="'+esc(hu)+'" alt="'+esc(hp.caption||('Photo at '+c.name))+'">':'<div class="nop" aria-hidden="true">'+rank+'</div>')+
   '<div class="tb"><button class="btn" id="cpgX" data-cpgx="1" aria-label="Back to courses">&larr; Back</button><button class="star" data-f="'+rank+'" aria-pressed="'+fv+'" aria-label="Wish list: '+n+'">'+STAR+'</button></div>'+
-  (hu?'<span class="cred">Photo &middot; '+esc(nameOf(hp.user_id))+(hp.play_on?' &middot; '+dmy(hp.play_on):'')+'</span>':'')+
-  '<div class="ttl"><span class="rk"><b>'+rank+'</b>Golf Digest 2026'+(rank<=10?' &middot; Top 10':'')+'</span><h2 id="cpgName">'+n+'</h2><div class="loc">'+[c.town,c.region,c.province].filter(Boolean).map(esc).join(' &middot; ')+'</div></div></div>';
- h+='<div class="cpb"><div class="cpa"><button class="btn primary" data-cpglog="'+rank+'">Log a round</button><button class="btn" data-cpgbk="'+rank+'">Pin a round</button><a class="btn" target="_blank" rel="noopener" href="'+maps(c)+'" aria-label="Directions to '+n+' (opens Google Maps)">Directions</a></div>';
- h+='<div class="cpme">'+(pl?'<span class="ok">&#10003; You played it'+(playedOn[rank]?' on '+dmy(playedOn[rank]):'')+'</span><button class="btn link" data-p="'+rank+'">Undo</button>':'<span>Not played yet</span><button class="btn" data-p="'+rank+'">Mark played</button>')+'</div>';
+  '<div class="ttl"><span class="rk"><b>'+rank+'</b>Golf Digest 2026'+(rank<=10?' &middot; Top 10':'')+'</span><h2 id="cpgName">'+n+'</h2><div class="meta"><span class="loc">'+esc(c.town)+' &middot; '+esc(c.province)+'</span>'+
+  (hu?'<span class="cred">Photo &middot; '+esc(shortName(hp.user_id))+(hp.play_on?' &middot; '+shortDay(hp.play_on):'')+'</span>':'')+'</div></div></div>';
+ h+='<div class="cpb"><div class="cpp"><button class="btn primary" data-cpglog="'+rank+'">Log a round here</button></div>'+
+  '<div class="cpa"><button class="btn'+(pl?' done':'')+'" data-p="'+rank+'" aria-pressed="'+pl+'">'+cpIco('ok')+(pl?'Played'+(playedOn[rank]?' '+shortDay(playedOn[rank]):''):'Mark played')+'</button>'+
+  '<button class="btn" data-cpgbk="'+rank+'">'+cpIco('bk')+'Plan a round</button>'+
+  '<a class="btn" target="_blank" rel="noopener" href="'+maps(c)+'" aria-label="Directions to '+n+' (opens Google Maps)">'+cpIco('dir')+'Directions</a></div>';
  if(L){const rs=rounds.filter(r=>r.course_rank===rank),best=rs.reduce((b,r)=>!b||r.points>b.points?r:b,null);
   const who=cpgPlayers?cpgPlayers.map(p=>p.user_id):null,nm=members.length;
-  h+='<section class="cps"><p class="lbl">'+esc(L.name)+' here</p><div class="cpst">'+
-   '<div><b>'+(who?who.length:'&ndash;')+'</b><span>of '+nm+' played</span></div>'+
-   '<div><b>'+(best?best.points:'&ndash;')+'</b><span>'+(best?'best Stableford &middot; '+esc(nameOf(best.user_id)):'no rounds logged')+'</span></div>'+
-   '<div><b>'+(cpgFee?'R'+cpgFee.fee.toLocaleString('en-ZA'):'&ndash;')+'</b><span>'+(cpgFee?'green fee &middot; '+cpgFee.n+(cpgFee.n===1?' report':' reports'):'no green fee reported')+'</span></div></div>';
-  if(who&&who.length)h+='<p class="cpwho">'+andList(who.map(id=>esc(nameOf(id))))+(who.length===1?' has':' have')+' played it.'+(rs.length?' '+rs.length+(rs.length===1?' league round':' league rounds')+' logged.':'')+'</p>';
-  h+='</section>';
-  h+='<section class="cps"><p class="lbl">From the 19th Hole'+(cpgPhotos.length?' &middot; '+cpgPhotos.length+(cpgPhotos.length===12?'+':'')+(cpgPhotos.length===1?' photo':' photos'):'')+'</p><div class="cpg3">'+
-   cpgPhotos.map(p=>{const u=purls[thumbOf(p)];return '<button data-pv="'+p.id+'" aria-label="Open photo'+(p.caption?': '+esc(p.caption):'')+'">'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy">':'')+'</button>'}).join('')+
-   '<button class="add" data-cpgph="'+rank+'"><b>+</b>Pin a photo</button></div>'+
-   (cpgPhotos.length?'':'<p class="cpnote">No photos from '+esc(c.name)+' yet. Pin one from your round and it becomes the picture at the top of this page.</p>')+'</section>'}
- else h+='<section class="cps"><p class="cpnote">Join or start a league to see who has played here, your best scores and your mates\' photos.</p></section>';
- h+='<section class="cps"><button class="btn link" data-sg="'+rank+'">Suggest a correction</button></section></div>';
+  h+='<section class="cps"><p class="lbl">'+esc(L.name)+'</p><div class="cplg">';
+  if(!who)h+='<p class="cpnote">Loading who has played here&hellip;</p>';
+  else{const shown=who.slice(0,3),rest=nm-shown.length;
+   const nl=who.length?(who.length>3?esc(who.slice(0,2).map(id=>String(nameOf(id)).split(/\s+/)[0]).join(', '))+' and '+(who.length-2)+' others':andList(who.map(id=>esc(who.length>1?String(nameOf(id)).split(/\s+/)[0]:nameOf(id))))):'';
+   h+='<div class="cpwho"><div class="cpavs">'+shown.map(cpAv).join('')+(rest>0?'<span class="cpav more" aria-hidden="true">+'+rest+'</span>':'')+'</div><p>'+
+    (who.length?nl+(who.length===1?' has':' have')+' played it':'Nobody here has played it yet')+'<br><span>'+who.length+' of '+nm+(nm===1?' member':' members')+'</span></p></div>'}
+  const fx=[];if(best)fx.push(['Best Stableford',best.points+' &middot; '+esc(shortName(best.user_id))+(best.played_on?', '+shortDay(best.played_on):'')]);
+  if(cpgFee)fx.push(['Green fee ('+cpgFee.n+(cpgFee.n===1?' report':' reports')+')','R'+cpgFee.fee.toLocaleString('en-ZA')]);
+  if(fx.length)h+='<dl class="cpfx">'+fx.map(x=>'<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>').join('')+'</dl>';
+  if(!rs.length)h+='<div class="cpnx"><span>No league rounds here yet.</span><button class="btn" data-cpglog="'+rank+'">Log the first</button></div>';
+  h+='</div></section>';
+  h+='<section class="cps"><p class="lbl">Photos'+(cpgPhotos.length?' &middot; '+cpgPhotos.length+(cpgPhotos.length===12?'+':''):'')+'</p><div class="cpst">'+
+   cpgPhotos.map(p=>{const u=purls[thumbOf(p)];return '<button data-pv="'+p.id+'" aria-label="Open photo by '+esc(nameOf(p.user_id))+(p.caption?': '+esc(p.caption):'')+'">'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy">':'')+'</button>'}).join('')+
+   '<button class="add" data-cpgph="'+rank+'"><b>+</b>Add photo</button></div></section>'}
+ else h+='<section class="cps"><div class="cpnx" style="border:0"><span>Join a league to see who has played here and share photos.</span><button class="btn" data-cpgjoin="1">Leagues</button></div></section>';
+ h+='<div class="cpft"><button class="btn link" data-sg="'+rank+'">Suggest a correction</button></div></div>';
  $('cpg').innerHTML=h}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.cpg){e.preventDefault();cpgOpen(+d.cpg)}
  else if(d.cpgx){cpgClose()}
  else if(d.cpglog){const r=+d.cpglog;cpgClose();logAt(r)}
  else if(d.cpgbk){const c=D[+d.cpgbk-1];cpgClose();if(c){openPanel('bpanel');$('bc').value=c.name}}
+ else if(d.cpgjoin){cpgClose();showTab('L');const j=$('lJoin');if(j)j.open=true}
  else if(d.cpgph){const c=D[+d.cpgph-1];cpgClose();if(c){showTab('H');openPhotoForm(c.name)}}
  else if(cpgRank&&(d.f||d.p))setTimeout(()=>{if(cpgRank)cpgPaint()},400)});
 function closePhoto(){$('lbx').hidden=true;$('lbimg').removeAttribute('src');if(lbFocus&&lbFocus.focus)lbFocus.focus()}
@@ -1364,7 +1389,7 @@ function cotmHtml(){
  return '<h2>Course of the month</h2><div class="lab" style="margin-top:4px">'+esc(mlabel)+'</div><div class="cmc">'+c.rank+'. '+esc(c.name)+'</div><div class="ln">'+esc(c.town)+', '+c.province+'</div>'+
   '<p class="about" style="margin:8px 0">Play it this month and log the round. '+done.size+' of '+members.length+' golfer'+(members.length===1?' has':'s have')+' played it so far.</p>'+
   (done.size?'<div class="chips" style="margin-bottom:8px">'+members.filter(m=>done.has(m.user_id)).map(m=>'<span class="chip" style="cursor:default">'+esc(nameOf(m.user_id))+' &#10003;</span>').join('')+'</div>':'')+
-  '<div class="row wrap2"><button class="btn'+(mine?'':' primary')+'" data-cm="'+c.rank+'">Pin a round here</button><button class="btn" data-cl="'+c.rank+'">Log a round here</button></div>'}
+  '<div class="row wrap2"><button class="btn'+(mine?'':' primary')+'" data-cm="'+c.rank+'">Plan a round here</button><button class="btn" data-cl="'+c.rank+'">Log a round here</button></div>'}
 function pinAt(rank){const c=D[rank-1];if(!c)return;$('bc').value=c.name;openPanel('bpanel')}
 function logAt(rank){const c=D[rank-1];if(!c)return;showTab('L');$('rcc').value=c.name;setMsg('cmsg','',$('rcc'));const p=$('rpanel');p.open=true;p.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})}
 
