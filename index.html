@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-7mH1JzUpbCjcUBEpknAdnZAt3YxSICi/IlKHd8aN7zs=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1CUklk6ppHKy9df0M6SwX50hbU/fRS4b8XudbTJoBgw=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -11,13 +11,13 @@
 --ink:#1a1812;--ink2:#3a362d;--muted:#6b6657;
 --line:rgb(26 24 18 / .12);--line2:rgb(26 24 18 / .22);
 --amber:#c89a3a;--amber-p:#a8772a;
---good:#5c7a4a;--warn:#b0553a;--crit:#8a2e1f;
+--good:#5c7a4a;--good-t:#3f5a30;--warn:#b0553a;--crit:#8a2e1f;
 --r1:3px;--r2:4px;--r3:6px;--r4:8px;
 --ease:cubic-bezier(0.2,0.7,0.3,1);--t:150ms;
 --serif:'Instrument Serif',Georgia,'Times New Roman',serif;--sans:'Geist',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
 --nav:64px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;max-width:100%;overflow-x:hidden}
+html,body{margin:0;max-width:100%;overflow-x:hidden;overflow-x:clip}
 body{background:var(--bone);color:var(--ink);font:400 15px/1.45 var(--sans);min-height:100dvh;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 16px)}
 h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:.1px}
 button,input,select,textarea{font:inherit;color:var(--ink)}
@@ -47,21 +47,30 @@ input[aria-invalid=true]{border-color:var(--crit)}
 .chip[aria-pressed=true]{background:var(--amber);border-color:var(--amber);font-weight:600}
 .chip .n{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin-left:6px}.chip[aria-pressed=true] .n{color:var(--ink)}
 .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0 4px;min-height:48px}
-.meta .big{font-family:var(--mono);font-size:.85rem;color:var(--ink2)}
+.meta .big{font-family:var(--mono);font-size:.8rem;white-space:nowrap;color:var(--ink2)}
 .meta b{font-weight:600}
 .prog{height:4px;background:var(--sand);border-radius:var(--r1);overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--ink);transition:width var(--t) var(--ease)}
 .list{display:grid;gap:12px;padding:12px 0 8px}
-.card{position:relative;background:var(--cream);border:1px solid var(--line);border-radius:var(--r4);padding:16px;min-height:132px}
-.card.played{border-left:3px solid var(--good)}
-.card .rank{font-family:var(--serif);font-size:2.2rem;line-height:1}
-.card .nm{font-weight:600;font-size:1.05rem;margin-top:6px;padding-right:48px}
-.card .loc{color:var(--muted);font-size:.9rem}
+.card{position:relative;display:grid;grid-template-columns:44px 1fr 44px;column-gap:12px;align-content:start;background:var(--cream);border:1px solid var(--line);border-radius:var(--r4);padding:14px 12px 12px 14px}
+.card.played{box-shadow:inset 3px 0 0 var(--good)}
+.card .rank{grid-row:1/3;width:44px;height:44px;border-radius:var(--r3);background:var(--sand);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.6rem;line-height:1}
+.card .rank.t10{background:var(--ink);color:var(--bone)}
+.card .nm{font-weight:600;font-size:1.05rem;line-height:1.25;align-self:end;min-width:0}
+.card .loc{grid-column:2;color:var(--muted);font-size:.88rem}
+.card .star{grid-column:3;grid-row:1/3;align-self:start;margin:-6px -6px 0 0}
+.card .st{grid-column:2/4;margin-top:6px;font-size:.82rem;color:var(--good-t);font-weight:600}
+.card .act{grid-column:1/4;margin-top:10px;display:grid;grid-template-columns:1.35fr 1fr 1.15fr 44px;gap:8px}
+.card .act .btn{padding:8px 6px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.card .act .btn.done{color:var(--good-t);border-color:var(--good);background:rgb(92 122 74 / .08)}
+.card .act .more{font-size:1.2rem;line-height:1;padding:0}
+.card .mrow{grid-column:1/4;margin-top:4px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .tag{font-size:.78rem;padding:2px 8px;border-radius:var(--r1);background:var(--sand);color:var(--ink2)}
-.tag.good{color:var(--good);background:rgb(92 122 74 / .12);font-weight:600}
+.tag.good{color:var(--good-t);background:rgb(92 122 74 / .12);font-weight:600}
 .tag.top{background:var(--ink);color:var(--bone);font-weight:600;letter-spacing:.3px}
 .act{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.act .btn{border-radius:var(--r1)}
-.star{position:absolute;right:4px;top:4px;width:44px;height:44px;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.star{width:44px;height:44px;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .star svg{width:24px;height:24px;fill:none;stroke:var(--ink2);stroke-width:1.5}.star[aria-pressed=true] svg{fill:var(--amber);stroke:var(--amber-p)}
 .ltable{width:100%;border-collapse:collapse}.ltable td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:middle}
 .ltable .r{font-family:var(--mono);width:44px;color:var(--muted)}.ltable .nm b{font-weight:600}.ltable .s{display:block;color:var(--muted);font-size:.85rem}
@@ -256,7 +265,7 @@ body.tourOpen #map{visibility:hidden}body.tourOpen #toast{z-index:2100}
   <div class="scroll" id="fl1" role="group" aria-label="Show"></div>
   <div class="scroll" id="fl2" role="group" aria-label="Province"></div>
  </div>
- <div class="meta"><span class="big"><b id="cnt">100</b> shown &middot; played <b id="pc">0</b>/100</span>
+ <div class="meta"><span class="big"><b id="cnt">100</b> shown &middot; <b id="pc">0</b> played</span>
   <span class="row"><select id="sort" aria-label="Sort" style="width:auto"><option value="rank">Rank</option><option value="name">Name A-Z</option><option value="town">Town A-Z</option></select>
   <button class="btn" id="bView" aria-pressed="false">List</button></span></div>
  <div class="prog" aria-hidden="true"><i id="pbar"></i></div>
@@ -410,8 +419,8 @@ function filtered(){
 function chipRow(el,items,cur,attr){el.innerHTML=items.map(i=>'<button class="chip" '+attr+'="'+esc(i[0])+'" aria-pressed="'+(cur===i[0])+'">'+esc(i[1])+(i[2]!=null?'<span class="n">'+i[2]+'</span>':'')+'</button>').join('');edges(el)}
 function edges(el){const f=()=>{el.classList.toggle('fl',el.scrollLeft>8);el.classList.toggle('fr',el.scrollLeft+el.clientWidth<el.scrollWidth-8)};if(!el._e){el._e=1;el.addEventListener('scroll',f,{passive:true})}requestAnimationFrame(f)}
 const provs=[...new Set(D.map(c=>c.province))].sort((a,b)=>D.filter(c=>c.province===b).length-D.filter(c=>c.province===a).length);
-function card(c){const pl=played.has(c.rank),fv=fav.has(c.rank);
- return '<article class="card'+(pl?' played':'')+'"><button class="star" data-f="'+c.rank+'" aria-pressed="'+fv+'" aria-label="'+(fv?'Remove from':'Add to')+' wish list: '+esc(c.name)+'">'+STAR+'</button><div class="rank">'+c.rank+'</div><div class="nm">'+esc(c.name)+'</div><div class="loc">'+esc(c.town)+(c.region?', '+esc(c.region):'')+'</div><div class="tags"><span class="tag">'+c.province+(c.inferred?' (inferred)':'')+'</span>'+(c.rank<=10?'<span class="tag top">TOP 10</span>':'')+(pl?'<span class="tag good">Played</span>':'')+'</div><div class="act"><button class="btn" data-p="'+c.rank+'" aria-pressed="'+pl+'">'+(pl?'Undo played':'Mark played')+'</button><button class="btn" data-m="'+c.rank+'">On map</button><a class="btn" style="display:inline-flex;align-items:center" target="_blank" rel="noopener" href="'+maps(c)+'">Directions</a><button class="btn link" data-sg="'+c.rank+'">Suggest edit</button></div></article>'}
+function card(c){const pl=played.has(c.rank),fv=fav.has(c.rank),n=esc(c.name);
+ return '<article class="card'+(pl?' played':'')+'"><div class="rank'+(c.rank<=10?' t10':'')+'"><span class="vh">Rank </span>'+c.rank+'</div><div class="nm">'+n+'</div><button class="star" data-f="'+c.rank+'" aria-pressed="'+fv+'" aria-label="Wish list: '+n+'">'+STAR+'</button><div class="loc">'+esc(c.town)+' &middot; '+esc(c.province)+'</div>'+(pl?'<div class="st">&#10003; Played'+(playedOn[c.rank]?' '+dmy(playedOn[c.rank]):'')+'</div>':'')+'<div class="act"><button class="btn'+(pl?' done':'')+'" data-p="'+c.rank+'" aria-pressed="'+pl+'" aria-label="Played: '+n+'">'+(pl?'Played':'Mark played')+'</button><button class="btn" data-m="'+c.rank+'" aria-label="Show '+n+' on map">Map</button><a class="btn" target="_blank" rel="noopener" href="'+maps(c)+'" aria-label="Directions to '+n+' (opens Google Maps)">Directions</a><button class="btn more" data-more="'+c.rank+'" aria-expanded="false" aria-controls="mr'+c.rank+'" aria-label="More for '+n+'">&#8943;</button></div><div class="mrow" id="mr'+c.rank+'" hidden><button class="btn link" data-sg="'+c.rank+'">Suggest a correction</button></div></article>'}
 function render(){
  const r=filtered();
  $('cnt').textContent=r.length;$('pc').textContent=played.size;$('pbar').style.width=played.size+'%';
@@ -447,6 +456,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.f){togglePlayedOrFav('f',+d.f)}
  else if(d.p){togglePlayedOrFav('p',+d.p)}
  else if(d.m){const c=D[+d.m-1];mapFocus={ll:[c.lat,c.lng],t:Date.now()+1500};showTab('M');if(map)map.setView([c.lat,c.lng],12,{animate:false})}
+ else if(d.more){const m=$('mr'+d.more),o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o);if(o)m.querySelector('button').focus()}
  else if(d.show!==undefined){S.show=d.show;render()}
  else if(d.prov!==undefined){S.prov=d.prov;render()}
  else if(d.clear){S.q='';$('q').value='';S.prov='';S.show='all';render()}
