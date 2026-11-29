@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pKEQOnV/t3KZ+Kv+UD+ZDoY9ri2abm+Sw2febhBANy4=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-OfN45jDkbacMtt40E5Jfw3oInHODiggu+iMNEw/7QAI=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -498,7 +498,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.osg!==undefined){const o=OTH[+d.osg];if(o)sgOpen('other',o.k)}
  else if(d.sgx!==undefined){sgClose()}
  else if(d.sgs){sgSubmit()}
- else if(d.sgq){sgQueue()}else if(d.sgad){sgAdmins()}else if(d.sgadd){sgAdminAdd()}else if(d.sgrm){sgAdminRemove(d.sgrm)}
+ else if(d.sgq){sgQueue()}else if(d.sgad){sgAdmins()}else if(d.sgadd){sgAdminAdd(d.sgadd)}else if(d.sgrm){sgAdminRemove(d.sgrm)}
  else if(d.sga){sgReview(d.sga,true)}
  else if(d.sgr){sgReview(d.sgr,false)}
  else if(d.close!==undefined){closeProfile()}
@@ -1730,16 +1730,23 @@ async function sgAdmins(note){
  if(!sgIsAdmin)return;
  const r=await sb.rpc('list_app_admins');
  if(r.error)return toast(/does not exist|could not find/.test(String(r.error.message).toLowerCase())?'Admin tools are not switched on yet.':errMsg(r.error));
- sgOpenModal('Admins','<p class="about">Admins can approve course corrections and add other admins. The person needs an account first.</p>'+
-  (r.data||[]).map(a=>'<div class="row wrap2" style="align-items:center;margin:6px 0"><div style="flex:1"><b>'+esc(a.name)+'</b><div class="s">'+esc(a.email||'')+'</div></div>'+(a.is_me?'<span class="s">You</span>':'<button class="btn" data-sgrm="'+a.user_id+'">Remove</button>')+'</div>').join('')+
-  '<label class="lab" for="sgem" style="margin-top:10px">Add an admin by their sign-in email</label><input id="sgem" type="email" autocomplete="off" maxlength="120"><div class="row wrap2" style="margin-top:10px"><button class="btn primary" data-sgadd="1">Add admin</button><button class="btn" data-sgx="1">Close</button></div>'+(note?'<p class="about" style="margin-top:8px">'+esc(note)+'</p>':''));
- const f=$('sgem');if(f)f.focus()}
-async function sgAdminAdd(){
- if(sgBusy||!sgIsAdmin)return;const e=($('sgem').value||'').trim();
- if(!/^\S+@\S+\.\S+$/.test(e))return toast('Type a valid email.');
- sgBusy=true;const r=await sb.rpc('add_app_admin',{p_email:e});sgBusy=false;
- if(r.error)return toast(/no account/.test(String(r.error.message))?'No account with that email. They need to sign in to the app once first.':errMsg(r.error));
- sgAdmins('Added '+e+'.')}
+ sgOpenModal('Admins','<p class="about">Admins can approve course corrections and add other admins.</p>'+
+  (r.data||[]).map(a=>'<div class="row wrap2" style="align-items:center;margin:6px 0"><div style="flex:1"><b>'+esc(a.name)+'</b></div>'+(a.is_me?'<span class="s">You</span>':'<button class="btn" data-sgrm="'+a.user_id+'">Remove</button>')+'</div>').join('')+
+  '<label class="lab" for="sgem" style="margin-top:12px">Make someone an admin</label><input id="sgem" type="search" placeholder="Search members by name" autocomplete="off" maxlength="60"><div id="sgmem"></div><div class="row wrap2" style="margin-top:10px"><button class="btn" data-sgx="1">Close</button></div>'+(note?'<p class="about" style="margin-top:8px">'+esc(note)+'</p>':''));
+ const f=$('sgem');if(f){f.oninput=()=>{clearTimeout(sgT);sgT=setTimeout(sgFind,250)};sgFind()}}
+let sgT=0,sgSeq=0;
+async function sgFind(){
+ const f=$('sgem');if(!f)return;const q=f.value.trim(),n=++sgSeq;
+ const r=await sb.rpc('find_members',{p_q:q});
+ if(n!==sgSeq||!$('sgmem'))return;
+ if(r.error){$('sgmem').innerHTML='<p class="about">Member search is not switched on yet.</p>';return}
+ const d=r.data||[];
+ $('sgmem').innerHTML=d.length?d.map(m=>'<div class="row wrap2" style="align-items:center;margin:6px 0"><div style="flex:1">'+esc(m.name)+' <span class="s">joined '+esc(String(m.joined||'').slice(0,10))+'</span></div><button class="btn" data-sgadd="'+m.user_id+'">Make admin</button></div>').join(''):'<p class="about">No members found.</p>'}
+async function sgAdminAdd(id){
+ if(sgBusy||!sgIsAdmin||!id)return;
+ sgBusy=true;const r=await sb.rpc('add_app_admin_by_id',{p_user:id});sgBusy=false;
+ if(r.error)return toast(errMsg(r.error));
+ sgAdmins('Added.')}
 async function sgAdminRemove(id){
  if(sgBusy||!sgIsAdmin||!confirm('Remove this admin?'))return;
  sgBusy=true;const r=await sb.rpc('remove_app_admin',{p_user:id});sgBusy=false;
