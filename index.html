@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-OfN45jDkbacMtt40E5Jfw3oInHODiggu+iMNEw/7QAI=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-7mH1JzUpbCjcUBEpknAdnZAt3YxSICi/IlKHd8aN7zs=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -239,7 +239,11 @@ body.tourOpen #map{visibility:hidden}body.tourOpen #toast{z-index:2100}
 #sug .shbk{position:absolute;inset:0;background:rgb(26 24 18 / .45);border:0;padding:0;cursor:pointer}
 #sug .shp{position:relative;width:100%;max-width:560px;max-height:90dvh;overflow-y:auto;background:var(--bone);border-radius:var(--r4) var(--r4) 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--line2)}
 #sug .shh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}#sug h2{font-size:1.7rem}
+#sug textarea,#sug input,#sug select{font-size:16px}#sug a.btn{display:inline-flex;align-items:center}#sug .lnk{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 #sgmap{height:300px;border:1px solid var(--line2);border-radius:var(--r3);isolation:isolate}
+
+.pp .btn.link{display:block;border-width:0;padding:12px 0;margin-top:0;min-height:44px;text-align:left}
+.card .btn.link{padding-left:0;padding-right:0;margin-left:0;border-width:0}
 </style></head><body class="gate">
 <div id="splash" role="img" aria-label="The Hundred is loading"><canvas id="sc"></canvas><p class="sn">The Hundred</p><div class="st" id="sp">0%</div><div class="sb"><i id="sbar"></i></div><div class="sk">Tap to skip</div></div>
 <header class="top"><div class="wrap"><h1 class="brandrow"><canvas id="mark" width="72" height="72" aria-hidden="true"></canvas><span>The Hundred</span></h1>
@@ -407,7 +411,7 @@ function chipRow(el,items,cur,attr){el.innerHTML=items.map(i=>'<button class="ch
 function edges(el){const f=()=>{el.classList.toggle('fl',el.scrollLeft>8);el.classList.toggle('fr',el.scrollLeft+el.clientWidth<el.scrollWidth-8)};if(!el._e){el._e=1;el.addEventListener('scroll',f,{passive:true})}requestAnimationFrame(f)}
 const provs=[...new Set(D.map(c=>c.province))].sort((a,b)=>D.filter(c=>c.province===b).length-D.filter(c=>c.province===a).length);
 function card(c){const pl=played.has(c.rank),fv=fav.has(c.rank);
- return '<article class="card'+(pl?' played':'')+'"><button class="star" data-f="'+c.rank+'" aria-pressed="'+fv+'" aria-label="'+(fv?'Remove from':'Add to')+' wish list: '+esc(c.name)+'">'+STAR+'</button><div class="rank">'+c.rank+'</div><div class="nm">'+esc(c.name)+'</div><div class="loc">'+esc(c.town)+(c.region?', '+esc(c.region):'')+'</div><div class="tags"><span class="tag">'+c.province+(c.inferred?' (inferred)':'')+'</span>'+(c.rank<=10?'<span class="tag top">TOP 10</span>':'')+(pl?'<span class="tag good">Played</span>':'')+'</div><div class="act"><button class="btn" data-p="'+c.rank+'" aria-pressed="'+pl+'">'+(pl?'Undo played':'Mark played')+'</button><button class="btn" data-m="'+c.rank+'">On map</button><button class="btn link" data-sg="'+c.rank+'">Suggest edit</button><a class="btn" style="display:inline-flex;align-items:center" target="_blank" rel="noopener" href="'+maps(c)+'">Directions</a></div></article>'}
+ return '<article class="card'+(pl?' played':'')+'"><button class="star" data-f="'+c.rank+'" aria-pressed="'+fv+'" aria-label="'+(fv?'Remove from':'Add to')+' wish list: '+esc(c.name)+'">'+STAR+'</button><div class="rank">'+c.rank+'</div><div class="nm">'+esc(c.name)+'</div><div class="loc">'+esc(c.town)+(c.region?', '+esc(c.region):'')+'</div><div class="tags"><span class="tag">'+c.province+(c.inferred?' (inferred)':'')+'</span>'+(c.rank<=10?'<span class="tag top">TOP 10</span>':'')+(pl?'<span class="tag good">Played</span>':'')+'</div><div class="act"><button class="btn" data-p="'+c.rank+'" aria-pressed="'+pl+'">'+(pl?'Undo played':'Mark played')+'</button><button class="btn" data-m="'+c.rank+'">On map</button><a class="btn" style="display:inline-flex;align-items:center" target="_blank" rel="noopener" href="'+maps(c)+'">Directions</a><button class="btn link" data-sg="'+c.rank+'">Suggest edit</button></div></article>'}
 function render(){
  const r=filtered();
  $('cnt').textContent=r.length;$('pc').textContent=played.size;$('pbar').style.width=played.size+'%';
@@ -423,7 +427,7 @@ function render(){
 function icon(c){const k=played.has(c.rank)?'pl':c.rank<=10?'top':'';return L.divIcon({className:'',html:'<div class="pin"><i class="'+k+'">'+c.rank+'</i></div>',iconSize:[44,44],iconAnchor:[22,22]})}
 function drawMap(){
  layer.clearLayers();const r=filtered();$('mcnt').textContent=r.length;
- r.forEach(c=>L.marker([c.lat,c.lng],{icon:icon(c),title:c.name}).addTo(layer).bindPopup('<div class="pp"><b>'+c.rank+'. '+esc(c.name)+'</b><br>'+esc(c.town)+', '+c.province+'<br><button class="btn" data-p="'+c.rank+'">'+(played.has(c.rank)?'Undo played':'Mark played')+'</button><br><a href="'+maps(c)+'" target="_blank" rel="noopener">Directions</a><br><button class="btn link" data-sg="'+c.rank+'">Suggest a correction</button></div>'));
+ r.forEach(c=>L.marker([c.lat,c.lng],{icon:icon(c),title:c.name}).addTo(layer).bindPopup('<div class="pp"><b>'+c.rank+'. '+esc(c.name)+'</b><br>'+esc(c.town)+', '+c.province+'<br><button class="btn" data-p="'+c.rank+'">'+(played.has(c.rank)?'Undo played':'Mark played')+'</button><br><a href="'+maps(c)+'" target="_blank" rel="noopener">Directions</a><button class="btn link" data-sg="'+c.rank+'">Suggest a correction</button></div>'));
  if(r.length)map.fitBounds(L.latLngBounds(r.map(c=>[c.lat,c.lng])).pad(0.15),{maxZoom:10,animate:!reduce})}
 function initMap(){
  if(map)return;
@@ -1630,6 +1634,7 @@ function sgCourse(ck,key){
  if(ck==='top'){const c=D[+key-1];return c?{name:c.name,sub:c.town+', '+c.province,ll:[c.lat,c.lng]}:null}
  const o=OBYK[key];return o?{name:o.n,sub:o.p,ll:o.la!=null?[o.la,o.ln]:null}:null}
 const sgKm=(a,b)=>{const r=x=>x*Math.PI/180,h=Math.sin(r(b[0]-a[0])/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(r(b[1]-a[1])/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const sgDate=v=>{const d=new Date(v);return isNaN(d)?'':d.toLocaleDateString('en-ZA',{day:'numeric',month:'short',year:'numeric',timeZone:'Africa/Johannesburg'})};
 const sgDist=k=>k<1?Math.round(k*1000)+' m':k.toFixed(1)+' km';
 function sgApply(rows){
  (rows||[]).forEach(r=>{
@@ -1645,11 +1650,11 @@ async function loadEdits(){
  renderSugBar()}
 function renderSugBar(){
  const b=$('sugBar');if(!b)return;
- b.innerHTML=sgIsAdmin?'<div class="panel" style="margin:8px 0"><b>Admin</b>: '+(sgPending.length?sgPending.length+' course correction'+(sgPending.length===1?'':'s')+' waiting':'no corrections waiting')+' <button class="btn" data-sgq="1" style="margin-left:8px">Review</button> <button class="btn" data-sgad="1">Admins</button></div>':''}
-function sgOpenModal(title,html){
+ b.innerHTML=sgIsAdmin?'<div class="panel" style="margin:8px 0"><b>Admin</b>: '+(sgPending.length?sgPending.length+' course correction'+(sgPending.length===1?'':'s')+' waiting':'no corrections waiting')+'<div class="act"><button class="btn" data-sgq="1">Review</button><button class="btn" data-sgad="1">Admins</button></div></div>':''}
+function sgOpenModal(title,html,ff){
  if($('sug').hidden)sgFocus=document.activeElement;
  $('sugT').textContent=title;$('sugBody').innerHTML=html;$('sug').hidden=false;
- const f=$('sugBody').querySelector('button,select,input');if(f)f.focus()}
+ const f=ff?$('sugBody').querySelector('select,input,textarea'):null,t=$('sugT');if(f)f.focus();else{t.tabIndex=-1;t.focus()}}
 function sgClose(){
  if(sgMap){sgMap.remove();sgMap=null;sgMark=null}
  $('sug').hidden=true;sgCtx=null;if(sgFocus&&sgFocus.focus)sgFocus.focus()}
@@ -1664,7 +1669,7 @@ function sgOpen(ck,key){
   '<div id="sgTx" style="display:none;margin-top:10px"><label class="lab" for="sgt" id="sgtl"></label><input id="sgt" type="text" maxlength="200" autocomplete="off"></div>'+
   '<label class="lab" for="sgn" style="margin-top:10px">Note for the reviewer (optional)</label><textarea id="sgn" maxlength="400" rows="2" placeholder="e.g. I played here in March, the clubhouse is on the other side of the N2"></textarea>'+
   '<div class="row wrap2" style="margin-top:12px"><button class="btn primary" id="sgGo" data-sgs="1">Send for review</button><button class="btn" data-sgx="1">Cancel</button></div>'+
-  '<div id="sgMine"></div>');
+  '<div id="sgMine"></div>',true);
  sgInitMap(c.ll);sgMine();
  $('sgk').onchange=sgKindChange}
 function sgKindChange(){
@@ -1715,7 +1720,7 @@ function sgQueue(){
   const c=sgCourse(s.course_kind,s.course_key);let body='';
   if(s.kind==='pin'){
    const d=c&&c.ll?sgKm(c.ll,[s.new_lat,s.new_lng]):null;
-   body='<div class="s">Move pin '+(d!=null?sgDist(d):'(no pin yet)')+'. <a href="https://www.google.com/maps/search/?api=1&query='+s.new_lat+','+s.new_lng+'" target="_blank" rel="noopener">Check the new spot</a>'+(c&&c.ll?' | <a href="https://www.google.com/maps/search/?api=1&query='+c.ll[0]+','+c.ll[1]+'" target="_blank" rel="noopener">current spot</a>':'')+'</div>'}
+   body='<div class="s">Move pin '+(d!=null?sgDist(d):'(no pin yet)')+'</div><div class="lnk"><a class="btn" href="https://www.google.com/maps/search/?api=1&query='+s.new_lat+','+s.new_lng+'" target="_blank" rel="noopener">New spot</a>'+(c&&c.ll?'<a class="btn" href="https://www.google.com/maps/search/?api=1&query='+c.ll[0]+','+c.ll[1]+'" target="_blank" rel="noopener">Current spot</a>':'')+'</div>'}
   else body='<div class="s">'+SG_KIND[s.kind]+': <b>'+esc(s.new_text||'')+'</b><br>Approving records it. It goes live in the next release.</div>';
   return '<div class="panel" style="margin:8px 0"><b>'+esc(s.course_name)+'</b><div class="s">from '+esc(s.proposer)+'</div>'+body+(s.note?'<div class="s">Note: '+esc(s.note)+'</div>':'')+'<div class="row wrap2" style="margin-top:8px"><button class="btn primary" data-sga="'+s.id+'">Approve</button><button class="btn" data-sgr="'+s.id+'">Reject</button></div></div>'};
  sgOpenModal('Corrections to review',sgPending.length?sgPending.map(row).join('')+'<div class="row wrap2"><button class="btn" data-sgx="1">Close</button></div>':'<p class="about">Nothing waiting.</p><div class="row wrap2"><button class="btn" data-sgx="1">Close</button></div>')}
@@ -1741,7 +1746,7 @@ async function sgFind(){
  if(n!==sgSeq||!$('sgmem'))return;
  if(r.error){$('sgmem').innerHTML='<p class="about">Member search is not switched on yet.</p>';return}
  const d=r.data||[];
- $('sgmem').innerHTML=d.length?d.map(m=>'<div class="row wrap2" style="align-items:center;margin:6px 0"><div style="flex:1">'+esc(m.name)+' <span class="s">joined '+esc(String(m.joined||'').slice(0,10))+'</span></div><button class="btn" data-sgadd="'+m.user_id+'">Make admin</button></div>').join(''):'<p class="about">No members found.</p>'}
+ $('sgmem').innerHTML=d.length?d.map(m=>'<div class="row wrap2" style="align-items:center;margin:6px 0"><div style="flex:1">'+esc(m.name)+' <span class="s">joined '+esc(sgDate(m.joined))+'</span></div><button class="btn" data-sgadd="'+m.user_id+'">Make admin</button></div>').join(''):'<p class="about">No members found.</p>'}
 async function sgAdminAdd(id){
  if(sgBusy||!sgIsAdmin||!id)return;
  sgBusy=true;const r=await sb.rpc('add_app_admin_by_id',{p_user:id});sgBusy=false;
@@ -1912,7 +1917,7 @@ async function tourShare(){const t=tourText();try{if(navigator.share){await navi
 (function(){
  const mb=$('mbanner');if(mb&&!$('tbar')){const d=document.createElement('div');d.id='tbar';d.className='tbar';mb.parentNode.insertBefore(d,mb);tBar()}
  const _dm=drawMap;drawMap=function(){_dm();tMark()};
- const _st=showTab;showTab=function(t){_st(t);if(t==='M'&&map&&!map._tourHook){map._tourHook=1;map.on('popupopen',e=>{const pp=e.popup.getElement()&&e.popup.getElement().querySelector('.pp');if(!pp||pp.querySelector('[data-tadd]'))return;const r=parseInt(pp.textContent,10);if(!r)return;const on=TS.sel.includes(r);pp.insertAdjacentHTML('beforeend','<br><button class="btn" type="button" data-tadd="'+r+'">'+(on?'Remove from tour':'Add to tour')+'</button>')});tMark()}};
+ const _st=showTab;showTab=function(t){_st(t);if(t==='M'&&map&&!map._tourHook){map._tourHook=1;map.on('popupopen',e=>{const pp=e.popup.getElement()&&e.popup.getElement().querySelector('.pp');if(!pp||pp.querySelector('[data-tadd]'))return;const r=parseInt(pp.textContent,10);if(!r)return;const on=TS.sel.includes(r);pp.insertAdjacentHTML('beforeend','<button class="btn" type="button" data-tadd="'+r+'">'+(on?'Remove from tour':'Add to tour')+'</button>')});tMark()}};
  document.addEventListener('input',e=>{const t=e.target;if(!$('tour')||$('tour').hidden||!$('tour').contains(t))return;
   if(t.id==='tname')TS.name=t.value;else if(t.id==='torig')TS.orig=+t.value;else if(t.id==='tpl')TS.pl=+t.value;else if(t.id==='trpd')TS.rpd=+t.value;else if(t.id==='tdur')TS.dur=+t.value;
   else if(t.dataset.tfee){TS.fee[t.dataset.tfee]=t.value;const sh=t.closest('.trow').querySelector('[data-tfs]');if(sh)sh.hidden=t.value===''}else if(t.dataset.tk){const v=parseFloat(t.value);if(isFinite(v)&&v>=0)TS[t.dataset.tk]=v}
