@@ -66,7 +66,7 @@ By default this talks to the live Supabase project in `config.js`, so anything y
 
 ### What is and is not in the repo
 
-All 13 migrations and the `tour-brief` function source (`supabase/functions/tour-brief/index.ts`) are in the repo, so the schema, RLS policies, RPCs, storage buckets and realtime publication can be rebuilt from here.
+All 14 migrations and the `tour-brief` function source (`supabase/functions/tour-brief/index.ts`) are in the repo, so the schema, RLS policies, RPCs, storage buckets and realtime publication can be rebuilt from here.
 
 Some things still live only in the Supabase dashboard and are not backed up by this repo. These are the `ANTHROPIC_API_KEY` secret, the auth settings (redirect URLs, email templates, which sign-in methods are on), and any edits made to the function in the dashboard after it was deployed. The function file was saved from a local copy, so if it was ever edited in the dashboard the deployed version may differ. To check, run `supabase functions download tour-brief` and compare.
 
