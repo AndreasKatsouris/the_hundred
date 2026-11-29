@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-UneqsKKab8iexHAnBDScBaL0fUHOiu/F+DHP87p6jZo=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ccqV/xkhuUWGJ3gpa8LZb4hfnE3sbb5kwgrhzdyZdmE=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -260,6 +260,42 @@ body.tourOpen #map{visibility:hidden}body.tourOpen #toast{z-index:2100}
 
 .pp .btn.link{display:block;border-width:0;padding:12px 0;margin-top:0;min-height:44px;text-align:left}
 .card .btn.link{padding-left:0;padding-right:0;margin-left:0;border-width:0}
+
+/* Course page */
+#cpg{position:fixed;inset:0;z-index:45;background:var(--bone);overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+#cpg[hidden]{display:none}
+body.cpg-on{overflow:hidden}body.cpg-on #toast{z-index:60}
+.cph{position:relative;height:min(62vw,320px);min-height:240px;background:var(--ink);color:var(--bone);overflow:hidden}
+.cph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cph .nop{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding-right:20px;font-family:var(--serif);font-size:min(52vw,260px);line-height:1;color:rgb(255 182 18 / .14);background:radial-gradient(120% 90% at 85% 20%,#24442f 0,var(--ink) 70%)}
+.cph .tb{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;z-index:2}
+.cph .tb .btn{min-width:44px;border-radius:22px;background:rgb(247 244 236 / .92);border-color:transparent;color:var(--ink)}
+.cph .tb .star{width:44px;height:44px;border-radius:22px;background:rgb(247 244 236 / .92);border:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cph .tb .star svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.6}.cph .tb .star[aria-pressed=true] svg{fill:var(--amber);stroke:var(--amber-p)}
+.cph .ttl{position:absolute;left:0;right:0;bottom:0;padding:56px 16px 14px;background:linear-gradient(transparent,rgb(10 12 8 / .82));z-index:1}
+.cph .rk{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.5px;text-transform:uppercase}
+.cph .rk b{background:var(--ink);color:var(--gold);font-family:var(--serif);font-weight:400;font-size:1.35rem;min-width:36px;height:36px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r3);border:1px solid rgb(255 182 18 / .35)}
+.cph h2{font-size:2.1rem;line-height:1.05;margin-top:8px;color:#fff}
+.cph .loc{opacity:.9;font-size:.9rem;margin-top:2px}
+.cph .cred{position:absolute;right:12px;top:calc(62px + env(safe-area-inset-top));z-index:2;font-size:.72rem;color:#fff;background:rgb(0 0 0 / .45);padding:2px 8px;border-radius:10px;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cpb{max-width:760px;margin:0 auto;padding:0 16px}
+.cpa{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;margin-top:14px}.cpa .btn{padding:8px 6px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.cpme{margin-top:10px;font-size:.9rem;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.cpme .ok{color:var(--good-t);font-weight:600}
+.cps{margin-top:18px}.cps .lbl{font-family:var(--mono);font-size:.72rem;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.cpst{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r4);background:var(--cream)}
+.cpst div{padding:10px 10px 9px;border-left:1px solid var(--line);min-width:0}.cpst div:first-child{border-left:0}
+.cpst b{display:block;font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.1}
+.cpst span{display:block;font-size:.74rem;color:var(--muted);line-height:1.3}
+.cpwho{margin-top:10px;font-size:.88rem;color:var(--ink2)}
+.cpg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cpg3 button{padding:0;border:0;border-radius:var(--r3);overflow:hidden;aspect-ratio:1;background:var(--sand);cursor:pointer}
+.cpg3 img{width:100%;height:100%;object-fit:cover;display:block}
+.cpg3 .add{border:1.5px dashed var(--line2);background:none;color:var(--muted);font-size:.8rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:6px}
+.cpg3 .add b{font-size:1.4rem;font-weight:400;color:var(--ink)}
+.cpnote{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.card .nm .cpl,.ltable .cpl{all:unset;cursor:pointer;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.card .nm .cpl:focus-visible,.ltable .cpl:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 </style></head><body class="gate">
 <div id="splash" role="img" aria-label="The Hundred is loading"><canvas id="sc"></canvas><p class="sn">The Hundred</p><div class="st" id="sp">0%</div><div class="sb"><i id="sbar"></i></div><div class="sk">Tap to skip</div></div>
 <header class="top"><div class="wrap"><h1 class="brandrow"><canvas id="mark" width="72" height="72" aria-hidden="true"></canvas><span>The Hundred</span></h1>
@@ -381,6 +417,7 @@ body.tourOpen #map{visibility:hidden}body.tourOpen #toast{z-index:2100}
  <div id="aCodeW" style="display:none"><label for="aCode">Code from the email</label><input id="aCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Type the code"><button type="button" class="btn primary" id="aVerify">Sign in with code</button></div>
  <div style="display:flex;justify-content:center;flex-wrap:wrap"><button type="button" class="btn link" id="aLink" data-am="link" style="display:none">Email me a sign-in link instead</button><button type="button" class="btn link" id="aPwd" data-am="in">Use a password instead</button><button type="button" class="btn link" id="aForgot" data-am="forgot" style="display:none">Forgot your password?</button><button type="button" class="btn link" id="aBack" data-am="in" style="display:none">Back to log in</button></div>
 </div></div>
+<div id="cpg" role="dialog" aria-modal="true" aria-labelledby="cpgName" hidden></div>
 <div id="lbx" role="dialog" aria-modal="true" aria-label="Photo" hidden><button class="shbk" data-lbc="" aria-label="Close photo"></button><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure><button class="btn" id="lbclose" data-lbc="">Close</button></div>
 <div id="wit" role="dialog" aria-modal="true" aria-labelledby="witT" hidden><button class="shbk" data-wx="1" aria-label="Close"></button><div class="shp"><div class="shh"><h2 id="witT"></h2></div><div id="witBody"></div></div></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName" hidden><button class="shbk" data-close="" aria-label="Close profile"></button><div class="shp"><div class="shh"><h2 id="shName"></h2><button class="btn" id="shClose" data-close="">Close</button></div><div id="shMine" hidden><div id="shCard"></div><details class="set" id="pcEdit"><summary>Edit your player card</summary><label class="lab" for="pcfile" style="margin-top:12px">Photo</label><input id="pcfile" type="file" accept="image/*"><div id="pcpick" hidden><img id="pcimg" class="pcprev" alt="Preview of your portrait" width="160" height="160"><div class="row" style="margin-top:8px"><button class="btn" type="button" data-pcs="highlands" aria-pressed="true">Highlands</button><button class="btn" type="button" data-pcs="plain" aria-pressed="false">Plain photo</button></div></div><button class="btn link" id="pcrm" type="button" hidden>Remove photo</button><label class="lab" for="pcnick" style="margin-top:12px">Nickname</label><input id="pcnick" type="text" maxlength="24" autocomplete="off"><label class="lab" for="pcdrink" style="margin-top:12px">Favourite drink</label><input id="pcdrink" type="text" maxlength="40" autocomplete="off"><label class="lab" for="pcfav" style="margin-top:12px">Favourite course</label><input id="pcfav" type="text" maxlength="80" list="cl" autocomplete="off"><div class="fmsg" id="pcmsg" role="alert"></div><button class="btn primary" id="pcsave" type="button" style="margin-top:12px;width:100%">Save player card</button><p class="about" style="margin:8px 0 0">League mates can see your card. Your one-line bio is written by your mates, not by you. The Highlands look is made on your phone, the original photo is never uploaded.</p></details><details class="set"><summary>Settings and account</summary><label class="lab" for="hcp" style="margin-top:12px">Your handicap index</label><div class="row"><input id="hcp" type="number" step="0.1" inputmode="decimal" placeholder="e.g. 14.2"><button class="btn" id="hsave">Save</button></div><div class="fmsg" id="hmsg" role="alert"></div><p class="about" style="margin:0">Optional. It shows next to your name and is saved with each round you log. League members can see it. Stableford points already account for it, so it does not change the rankings.</p><label class="lab" for="dn" style="margin-top:12px">Display name</label><div class="row"><input id="dn" type="text" maxlength="40" autocomplete="name"><button class="btn" id="dsave">Save</button></div><div class="fmsg" id="dmsg" role="alert"></div><div id="shLeague"></div><button class="btn" id="logout" style="margin-top:12px">Log out</button></details></div><div id="shBody"></div></div></div>
@@ -427,7 +464,7 @@ function chipRow(el,items,cur,attr){el.innerHTML=items.map(i=>'<button class="ch
 function edges(el){const f=()=>{el.classList.toggle('fl',el.scrollLeft>8);el.classList.toggle('fr',el.scrollLeft+el.clientWidth<el.scrollWidth-8)};if(!el._e){el._e=1;el.addEventListener('scroll',f,{passive:true})}requestAnimationFrame(f)}
 const provs=[...new Set(D.map(c=>c.province))].sort((a,b)=>D.filter(c=>c.province===b).length-D.filter(c=>c.province===a).length);
 function card(c){const pl=played.has(c.rank),fv=fav.has(c.rank),n=esc(c.name);
- return '<article class="card'+(pl?' played':'')+'"><div class="rank'+(c.rank<=10?' t10':'')+'"><span class="vh">Rank </span>'+c.rank+'</div><div class="nm">'+n+'</div><button class="star" data-f="'+c.rank+'" aria-pressed="'+fv+'" aria-label="Wish list: '+n+'">'+STAR+'</button><div class="loc">'+esc(c.town)+' &middot; '+esc(c.province)+'</div>'+(pl?'<div class="st">&#10003; Played'+(playedOn[c.rank]?' '+dmy(playedOn[c.rank]):'')+'</div>':'')+'<div class="act"><button class="btn'+(pl?' done':'')+'" data-p="'+c.rank+'" aria-pressed="'+pl+'" aria-label="Played: '+n+'">'+(pl?'Played':'Mark played')+'</button><button class="btn" data-m="'+c.rank+'" aria-label="Show '+n+' on map">Map</button><a class="btn" target="_blank" rel="noopener" href="'+maps(c)+'" aria-label="Directions to '+n+' (opens Google Maps)">Directions</a><button class="btn more" data-more="'+c.rank+'" aria-expanded="false" aria-controls="mr'+c.rank+'" aria-label="More for '+n+'">&#8943;</button></div><div class="mrow" id="mr'+c.rank+'" hidden><button class="btn link" data-sg="'+c.rank+'">Suggest a correction</button></div></article>'}
+ return '<article class="card'+(pl?' played':'')+'"><div class="rank'+(c.rank<=10?' t10':'')+'"><span class="vh">Rank </span>'+c.rank+'</div><div class="nm"><button class="cpl" data-cpg="'+c.rank+'">'+n+'</button></div><button class="star" data-f="'+c.rank+'" aria-pressed="'+fv+'" aria-label="Wish list: '+n+'">'+STAR+'</button><div class="loc">'+esc(c.town)+' &middot; '+esc(c.province)+'</div>'+(pl?'<div class="st">&#10003; Played'+(playedOn[c.rank]?' '+dmy(playedOn[c.rank]):'')+'</div>':'')+'<div class="act"><button class="btn'+(pl?' done':'')+'" data-p="'+c.rank+'" aria-pressed="'+pl+'" aria-label="Played: '+n+'">'+(pl?'Played':'Mark played')+'</button><button class="btn" data-m="'+c.rank+'" aria-label="Show '+n+' on map">Map</button><a class="btn" target="_blank" rel="noopener" href="'+maps(c)+'" aria-label="Directions to '+n+' (opens Google Maps)">Directions</a><button class="btn more" data-more="'+c.rank+'" aria-expanded="false" aria-controls="mr'+c.rank+'" aria-label="More for '+n+'">&#8943;</button></div><div class="mrow" id="mr'+c.rank+'" hidden><button class="btn link" data-sg="'+c.rank+'">Suggest a correction</button></div></article>'}
 function render(){
  const r=filtered();
  $('cnt').textContent=r.length;$('pc').textContent=played.size;$('pbar').style.width=played.size+'%';
@@ -438,12 +475,12 @@ function render(){
   const msg=S.show==='wish'&&!S.q&&!S.prov?'Nothing on your wish list yet. Tap the star on any course to add it.':S.show==='played'&&!S.q&&!S.prov?'No courses ticked as played yet. Tap Mark played on a course you have walked.':'No courses match these filters.';
   $('out').innerHTML='<div class="empty"><p>'+msg+'</p><button class="btn" data-clear="1">Show all 100 courses</button></div>';
  }else if(S.view==='cards')$('out').innerHTML='<div class="list">'+r.map(card).join('')+'</div>';
- else $('out').innerHTML='<table class="ltable">'+r.map(c=>'<tr><td class="r">'+c.rank+'</td><td class="nm"><b>'+esc(c.name)+'</b><span class="s">'+esc(c.town)+', '+c.province+'</span></td><td style="text-align:right"><button class="btn" data-p="'+c.rank+'" aria-pressed="'+played.has(c.rank)+'">'+(played.has(c.rank)?'Played':'Mark')+'</button></td></tr>').join('')+'</table>';
+ else $('out').innerHTML='<table class="ltable">'+r.map(c=>'<tr><td class="r">'+c.rank+'</td><td class="nm"><b><button class="cpl" data-cpg="'+c.rank+'">'+esc(c.name)+'</button></b><span class="s">'+esc(c.town)+', '+c.province+'</span></td><td style="text-align:right"><button class="btn" data-p="'+c.rank+'" aria-pressed="'+played.has(c.rank)+'">'+(played.has(c.rank)?'Played':'Mark')+'</button></td></tr>').join('')+'</table>';
  if(map)drawMap()}
 function icon(c){const k=played.has(c.rank)?'pl':c.rank<=10?'top':'';return L.divIcon({className:'',html:'<div class="pin"><i class="'+k+'">'+c.rank+'</i></div>',iconSize:[44,44],iconAnchor:[22,22]})}
 function drawMap(){
  layer.clearLayers();const r=filtered();$('mcnt').textContent=r.length;
- r.forEach(c=>L.marker([c.lat,c.lng],{icon:icon(c),title:c.name}).addTo(layer).bindPopup('<div class="pp"><b>'+c.rank+'. '+esc(c.name)+'</b><br>'+esc(c.town)+', '+c.province+'<br><button class="btn" data-p="'+c.rank+'">'+(played.has(c.rank)?'Undo played':'Mark played')+'</button><br><a href="'+maps(c)+'" target="_blank" rel="noopener">Directions</a><button class="btn link" data-sg="'+c.rank+'">Suggest a correction</button></div>'));
+ r.forEach(c=>L.marker([c.lat,c.lng],{icon:icon(c),title:c.name}).addTo(layer).bindPopup('<div class="pp"><b>'+c.rank+'. '+esc(c.name)+'</b><br>'+esc(c.town)+', '+c.province+'<br><button class="btn" data-cpg="'+c.rank+'">Course page</button> <button class="btn" data-p="'+c.rank+'">'+(played.has(c.rank)?'Undo played':'Mark played')+'</button><br><a href="'+maps(c)+'" target="_blank" rel="noopener">Directions</a><button class="btn link" data-sg="'+c.rank+'">Suggest a correction</button></div>'));
  if(r.length)map.fitBounds(L.latLngBounds(r.map(c=>[c.lat,c.lng])).pad(0.15),{maxZoom:10,animate:!reduce})}
 function initMap(){
  if(map)return;
@@ -1158,12 +1195,70 @@ async function deletePhoto(id){
  delete purls[p.path];if(p.thumb_path)delete purls[p.thumb_path];
  await loadLeague();renderLeague();toast('Photo removed.')}
 async function openPhoto(id){
- const p=photos.find(x=>x.id===id),first=p&&(purls[p.path]||purls[thumbOf(p)]);if(!first)return;
+ const p=photos.find(x=>x.id===id)||cpgPhotos.find(x=>x.id===id),first=p&&(purls[p.path]||purls[thumbOf(p)]);if(!first)return;
  lbFocus=document.activeElement;$('lbimg').src=first;$('lbimg').alt=p.caption||p.course_name||'Round photo';
  const cap=[p.course_name,p.caption,nameOf(p.user_id)].filter(Boolean).join(' - ');$('lbcap').textContent=cap;
  $('lbx').hidden=false;$('lbclose').focus();
  try{const s=await sb.storage.from('board').createSignedUrl(p.path,3600);const u=s&&s.data&&s.data.signedUrl;
   if(u){purls[p.path]=u;if(!$('lbx').hidden&&$('lbimg').getAttribute('src')!==u)$('lbimg').src=u}}catch(e){}}
+/* Course page: one screen per Top 100 course, filled with the current league's rounds and 19th Hole photos. */
+let cpgRank=0,cpgPhotos=[],cpgPlayers=null,cpgFee=null,cpgFocus=null,cpgSeq=0;
+function cpgOpen(rank){const c=D[rank-1];if(!c)return;
+ const was=cpgRank;cpgRank=rank;cpgPhotos=[];cpgPlayers=null;cpgFee=null;
+ if(!was){cpgFocus=document.activeElement;try{history.pushState({cpg:rank},'')}catch(e){}}
+ $('cpg').hidden=false;document.body.classList.add('cpg-on');$('cpg').scrollTop=0;cpgPaint();
+ const x=$('cpgX');if(x)x.focus({preventScroll:true});cpgLoad(rank)}
+function cpgClose(fromPop){if(!cpgRank)return;cpgRank=0;$('cpg').hidden=true;$('cpg').innerHTML='';document.body.classList.remove('cpg-on');
+ if(!fromPop&&history.state&&history.state.cpg){try{history.back()}catch(e){}}
+ if(cpgFocus&&cpgFocus.focus&&document.contains(cpgFocus))cpgFocus.focus({preventScroll:true})}
+window.addEventListener('popstate',()=>{if(cpgRank)cpgClose(true)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cpgRank&&$('lbx').hidden)cpgClose()});
+async function cpgLoad(rank){const seq=++cpgSeq;if(!sb||!me){cpgPaint();return}
+ const ids=members.map(m=>m.user_id);
+ const jobs=[curL?sb.from('board_photos').select('*').eq('league_id',curL).eq('course_rank',rank).order('created_at',{ascending:false}).limit(12):null,
+  ids.length?sb.from('played').select('user_id,played_on').eq('course_rank',rank).in('user_id',ids):null,
+  sb.rpc('course_fee_summary')];
+ let r;try{r=await Promise.all(jobs.map(j=>j?j.then(x=>x,()=>null):null))}catch(e){r=[]}
+ if(seq!==cpgSeq||cpgRank!==rank)return;
+ const ph=r[0],pl=r[1],fe=r[2];
+ cpgPhotos=ph&&!ph.error?(ph.data||[]):[];
+ cpgPlayers=pl&&!pl.error?(pl.data||[]):null;
+ if(fe&&!fe.error&&fe.data){const row=fe.data.find(x=>+x.rank===rank);cpgFee=row?{fee:Math.round(+row.median_fee),n:+row.reports,last:row.last_seen}:null}
+ if(cpgPhotos.length){if(Date.now()-purlsAt>36e5*.75){purls={};purlsAt=Date.now()}
+  const need=cpgPhotos.map(thumbOf).concat([cpgPhotos[0].path]).filter((p,i,a)=>p&&!purls[p]&&a.indexOf(p)===i);
+  if(need.length){try{const s=await sb.storage.from('board').createSignedUrls(need,3600);(s.data||[]).forEach(x=>{if(x.signedUrl)purls[x.path]=x.signedUrl})}catch(e){}}}
+ if(seq===cpgSeq&&cpgRank===rank)cpgPaint()}
+const andList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+function cpgPaint(){const rank=cpgRank,c=D[rank-1];if(!c)return;const n=esc(c.name),pl=played.has(rank),fv=fav.has(rank),L=curLeague();
+ const hp=cpgPhotos[0],hu=hp&&(purls[hp.path]||purls[thumbOf(hp)]);
+ let h='<div class="cph">'+(hu?'<img src="'+esc(hu)+'" alt="'+esc(hp.caption||('Photo at '+c.name))+'">':'<div class="nop" aria-hidden="true">'+rank+'</div>')+
+  '<div class="tb"><button class="btn" id="cpgX" data-cpgx="1" aria-label="Back to courses">&larr; Back</button><button class="star" data-f="'+rank+'" aria-pressed="'+fv+'" aria-label="Wish list: '+n+'">'+STAR+'</button></div>'+
+  (hu?'<span class="cred">Photo &middot; '+esc(nameOf(hp.user_id))+(hp.play_on?' &middot; '+dmy(hp.play_on):'')+'</span>':'')+
+  '<div class="ttl"><span class="rk"><b>'+rank+'</b>Golf Digest 2026'+(rank<=10?' &middot; Top 10':'')+'</span><h2 id="cpgName">'+n+'</h2><div class="loc">'+[c.town,c.region,c.province].filter(Boolean).map(esc).join(' &middot; ')+'</div></div></div>';
+ h+='<div class="cpb"><div class="cpa"><button class="btn primary" data-cpglog="'+rank+'">Log a round</button><button class="btn" data-cpgbk="'+rank+'">Pin a round</button><a class="btn" target="_blank" rel="noopener" href="'+maps(c)+'" aria-label="Directions to '+n+' (opens Google Maps)">Directions</a></div>';
+ h+='<div class="cpme">'+(pl?'<span class="ok">&#10003; You played it'+(playedOn[rank]?' on '+dmy(playedOn[rank]):'')+'</span><button class="btn link" data-p="'+rank+'">Undo</button>':'<span>Not played yet</span><button class="btn" data-p="'+rank+'">Mark played</button>')+'</div>';
+ if(L){const rs=rounds.filter(r=>r.course_rank===rank),best=rs.reduce((b,r)=>!b||r.points>b.points?r:b,null);
+  const who=cpgPlayers?cpgPlayers.map(p=>p.user_id):null,nm=members.length;
+  h+='<section class="cps"><p class="lbl">'+esc(L.name)+' here</p><div class="cpst">'+
+   '<div><b>'+(who?who.length:'&ndash;')+'</b><span>of '+nm+' played</span></div>'+
+   '<div><b>'+(best?best.points:'&ndash;')+'</b><span>'+(best?'best Stableford &middot; '+esc(nameOf(best.user_id)):'no rounds logged')+'</span></div>'+
+   '<div><b>'+(cpgFee?'R'+cpgFee.fee.toLocaleString('en-ZA'):'&ndash;')+'</b><span>'+(cpgFee?'green fee &middot; '+cpgFee.n+(cpgFee.n===1?' report':' reports'):'no green fee reported')+'</span></div></div>';
+  if(who&&who.length)h+='<p class="cpwho">'+andList(who.map(id=>esc(nameOf(id))))+(who.length===1?' has':' have')+' played it.'+(rs.length?' '+rs.length+(rs.length===1?' league round':' league rounds')+' logged.':'')+'</p>';
+  h+='</section>';
+  h+='<section class="cps"><p class="lbl">From the 19th Hole'+(cpgPhotos.length?' &middot; '+cpgPhotos.length+(cpgPhotos.length===12?'+':'')+(cpgPhotos.length===1?' photo':' photos'):'')+'</p><div class="cpg3">'+
+   cpgPhotos.map(p=>{const u=purls[thumbOf(p)];return '<button data-pv="'+p.id+'" aria-label="Open photo'+(p.caption?': '+esc(p.caption):'')+'">'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy">':'')+'</button>'}).join('')+
+   '<button class="add" data-cpgph="'+rank+'"><b>+</b>Pin a photo</button></div>'+
+   (cpgPhotos.length?'':'<p class="cpnote">No photos from '+esc(c.name)+' yet. Pin one from your round and it becomes the picture at the top of this page.</p>')+'</section>'}
+ else h+='<section class="cps"><p class="cpnote">Join or start a league to see who has played here, your best scores and your mates\' photos.</p></section>';
+ h+='<section class="cps"><button class="btn link" data-sg="'+rank+'">Suggest a correction</button></section></div>';
+ $('cpg').innerHTML=h}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.cpg){e.preventDefault();cpgOpen(+d.cpg)}
+ else if(d.cpgx){cpgClose()}
+ else if(d.cpglog){const r=+d.cpglog;cpgClose();logAt(r)}
+ else if(d.cpgbk){const c=D[+d.cpgbk-1];cpgClose();if(c){openPanel('bpanel');$('bc').value=c.name}}
+ else if(d.cpgph){const c=D[+d.cpgph-1];cpgClose();if(c){showTab('H');openPhotoForm(c.name)}}
+ else if(cpgRank&&(d.f||d.p))setTimeout(()=>{if(cpgRank)cpgPaint()},400)});
 function closePhoto(){$('lbx').hidden=true;$('lbimg').removeAttribute('src');if(lbFocus&&lbFocus.focus)lbFocus.focus()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lbx').hidden)closePhoto()});
 
