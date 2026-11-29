@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1CUklk6ppHKy9df0M6SwX50hbU/fRS4b8XudbTJoBgw=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZtUPeYLxsG4udLVjIu6EL26i79inVismbtwDbQq+lEo=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -83,11 +83,11 @@ input[aria-invalid=true]{border-color:var(--crit)}
 .leaflet-container{font-family:var(--sans)}.leaflet-touch .leaflet-bar a{width:44px;height:44px;line-height:44px}.leaflet-touch .leaflet-bar a.leaflet-control-zoom-in,.leaflet-touch .leaflet-bar a.leaflet-control-zoom-out{font-size:22px}.leaflet-control-attribution a{display:inline-block;padding:14px 2px;margin:-14px 0}
 .pin{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
 .pin i{font:600 11px var(--mono);font-style:normal;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);background:var(--sand);color:var(--ink)}
-.pin i.top{background:var(--ink);color:var(--bone)}.pin i.pl{background:var(--good);border-color:var(--good);color:#fff}
+.pin i.top{background:var(--ink);color:var(--bone)}.pin i.pl{background:var(--good);border-color:var(--good);color:#fff}.pin i.oth{background:#006A4E;border-color:#006A4E;color:#FFB612}
 .leaflet-popup-content{margin:12px 14px;color:var(--ink)}.pp .btn{margin-top:8px;min-height:44px}.pp a{color:var(--ink);display:inline-block;padding:12px 0;font-weight:500}
 .legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--ink2);font-size:.85rem;padding:8px 0}
 .legend span:before{content:'';display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);margin-right:6px;vertical-align:-2px;background:var(--sand)}
-.legend .t:before{background:var(--ink)}.legend .p:before{background:var(--good);border-color:var(--good)}
+.legend .t:before{background:var(--ink)}.legend .p:before{background:var(--good);border-color:var(--good)}.legend .o:before{background:#006A4E;border-color:#006A4E}
 .panel{background:var(--cream);border:1px solid var(--line);border-radius:var(--r4);padding:16px;margin:12px 0}
 .panel h2{font-size:1.4rem;margin-bottom:8px}
 .lab{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
@@ -276,7 +276,7 @@ body.tourOpen #map{visibility:hidden}body.tourOpen #toast{z-index:2100}
 
 <section id="pM" class="pane">
  <div class="meta" style="padding-top:16px"><span class="big">On map: <b id="mcnt">100</b> of <b id="mtot">100</b></span><button class="btn link" id="mclr">Clear filters</button></div>
- <div class="legend"><span class="t">Top 10</span><span class="p">Played</span><span>Other</span></div>
+ <div class="legend" id="mleg"><span class="t">Top 10</span><span class="p">Played</span><span>Other</span></div>
  <div id="mother" style="margin:8px 0"></div>
  <div id="mbanner"></div>
  <div id="map" aria-label="Map of courses"></div>
@@ -1533,11 +1533,12 @@ render=function(){
 };
 const drawBase=drawMap;
 drawMap=function(){
+ const lg=$('mleg');if(lg)lg.innerHTML=S.show==='other'?'<span class="o">Other SA course</span><span class="p">Played</span>':'<span class="t">Top 10</span><span class="p">Played</span><span>Other</span>';
  if(S.show!=='other'){$('mtot').textContent='100';return drawBase()}
  layer.clearLayers();
  const all=othFiltered(),r=all.filter(o=>o.la!=null);
  $('mcnt').textContent=r.length;$('mtot').textContent=String(all.length);
- r.forEach(o=>L.marker([o.la,o.ln],{icon:L.divIcon({className:'',html:'<div class="pin"><i class="'+(o.k in oplay?'pl':'')+'">&bull;</i></div>',iconSize:[44,44],iconAnchor:[22,22]}),title:o.n}).addTo(layer).bindPopup('<div class="pp"><b>'+esc(o.n)+'</b><br>'+esc(o.p)+(o.ap?' <span class="s">(approximate, town)</span>':'')+'<br>'+'<div class="row wrap2" style="margin:6px 0">'+othBtns(o)+'</div><a href="'+othMaps(o)+'" target="_blank" rel="noopener">Directions</a></div>'));
+ r.forEach(o=>L.marker([o.la,o.ln],{icon:L.divIcon({className:'',html:'<div class="pin"><i class="'+(o.k in oplay?'pl':'oth')+'">&bull;</i></div>',iconSize:[44,44],iconAnchor:[22,22]}),title:o.n}).addTo(layer).bindPopup('<div class="pp"><b>'+esc(o.n)+'</b><br>'+esc(o.p)+(o.ap?' <span class="s">(approximate, town)</span>':'')+'<br>'+'<div class="row wrap2" style="margin:6px 0">'+othBtns(o)+'</div><a href="'+othMaps(o)+'" target="_blank" rel="noopener">Directions</a></div>'));
  if(r.length)map.fitBounds(L.latLngBounds(r.map(o=>[o.la,o.ln])).pad(0.15),{maxZoom:10,animate:!reduce});
 };
 const drawFit=drawMap;
