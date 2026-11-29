@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-MiDWkeRCf6Dv7sPjHrRlysXGP9Jb8qihQzu3Q3E2pfo=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-bOYiOuTqvFvKCZtHZ4SJt1sbmaSVhR8778dfdb0lTEw=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -63,7 +63,14 @@ input[aria-invalid=true]{border-color:var(--crit)}
 .card .act .btn{padding:8px 6px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
 .card .act .btn.done{color:var(--good-t);border-color:var(--good);background:rgb(92 122 74 / .08)}
 .card .act .more{font-size:1.2rem;line-height:1;padding:0}
-.card .mrow{grid-column:1/4;margin-top:4px}
+.card .mrow{grid-column:1/4;margin-top:4px;display:flex;gap:20px;flex-wrap:wrap}.card .mrow[hidden]{display:none}.card .mrow .btn.link{display:inline-flex;align-items:center}
+.card.oc{grid-template-columns:1fr 44px}
+.card.oc .nm,.card.oc .loc{grid-column:1}.card.oc .star{grid-column:2}.card.oc .st,.card.oc .act,.card.oc .mrow{grid-column:1/3}.card.oc .st{margin-top:4px}
+.card.oc .act{grid-template-columns:auto 1fr 44px 44px}.card.oc .act.nomap{grid-template-columns:auto 1fr 44px}
+.card.oc .vt{display:flex}.card.oc .vt .btn{min-width:48px;padding:8px}.card.oc .vt .btn+.btn{border-left:0;border-radius:0 var(--r1) var(--r1) 0}.card.oc .vt .btn:first-child{border-radius:var(--r1) 0 0 var(--r1)}
+.card .vt .btn[aria-pressed=true]{background:var(--sand);border-color:var(--ink2);font-weight:600}
+.card .act .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card.oc .act .btn.ico,.card.oc .act .btn.more{padding:0}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .tag{font-size:.78rem;padding:2px 8px;border-radius:var(--r1);background:var(--sand);color:var(--ink2)}
@@ -456,7 +463,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.f){togglePlayedOrFav('f',+d.f)}
  else if(d.p){togglePlayedOrFav('p',+d.p)}
  else if(d.m){const c=D[+d.m-1];mapFocus={ll:[c.lat,c.lng],t:Date.now()+1500};showTab('M');if(map)map.setView([c.lat,c.lng],12,{animate:false})}
- else if(d.more){const m=$('mr'+d.more),o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o);if(o)m.querySelector('button').focus()}
+ else if(d.more){const m=$('mr'+d.more),o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o);if(o)m.querySelector('a,button').focus()}
  else if(d.show!==undefined){S.show=d.show;render()}
  else if(d.prov!==undefined){S.prov=d.prov;render()}
  else if(d.clear){S.q='';$('q').value='';S.prov='';S.show='all';render()}
@@ -1499,8 +1506,10 @@ function othBtns(o){
  const i=OTH.indexOf(o),pl=o.k in oplay,wi=owish.has(o.k);
  return voteBtns(o)+'<button class="btn" data-opl="'+i+'" aria-pressed="'+pl+'">'+(pl?'Played':'Mark played')+'</button><button class="btn" data-owl="'+i+'" aria-pressed="'+wi+'">'+(wi?'On wish list':'Wish list')+'</button>'+'<button class="btn link" data-osg="'+i+'">Suggest edit</button>';
 }
+const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 function othRow(o){
- return '<tr><td class="nm"><b>'+esc(o.n)+'</b><span class="s">'+esc(o.p)+(o.k in oplay?' &middot; played'+(oplay[o.k]?' '+esc(oplay[o.k]):''):'')+'</span><div class="row wrap2" style="margin-top:8px">'+othBtns(o)+(o.la!=null?'<button class="btn" data-om="'+i0(o)+'">On map</button>':'')+'</div></td></tr>';
+ const i=OTH.indexOf(o),pl=o.k in oplay,wi=owish.has(o.k),n=esc(o.n),mp=o.la!=null;
+ return '<article class="card oc'+(pl?' played':'')+'"><div class="nm">'+n+'</div><button class="star" data-owl="'+i+'" aria-pressed="'+wi+'" aria-label="Wish list: '+n+'">'+STAR+'</button><div class="loc">'+esc(o.p)+'</div>'+(pl?'<div class="st">&#10003; Played'+(oplay[o.k]?' '+esc(dmy(oplay[o.k])):'')+'</div>':'')+'<div class="act'+(mp?'':' nomap')+'">'+voteBtns(o)+'<button class="btn'+(pl?' done':'')+'" data-opl="'+i+'" aria-pressed="'+pl+'" aria-label="Played: '+n+'">'+(pl?'Played':'Mark played')+'</button>'+(mp?'<button class="btn ico" data-om="'+i+'" aria-label="Show '+n+' on map">'+PIN+'</button>':'')+'<button class="btn more" data-more="o'+i+'" aria-expanded="false" aria-controls="mro'+i+'" aria-label="More for '+n+'">&#8943;</button></div><div class="mrow" id="mro'+i+'" hidden><a class="btn link" target="_blank" rel="noopener" href="'+othMaps(o)+'">Directions</a><button class="btn link" data-osg="'+i+'">Suggest a correction</button></div></article>';
 }
 const i0=o=>OTH.indexOf(o);
 function othTop(){
@@ -1515,7 +1524,7 @@ function renderOth(){
  $('othT').textContent='Other SA courses ('+r.length+')';
  if(!box.open){$('othL').innerHTML='';return}
  loadVotes();
- $('othL').innerHTML=r.length?'<table class="ltable">'+r.map(othRow).join('')+'</table>':'<div class="empty"><p>No other courses match these filters.</p></div>';
+ $('othL').innerHTML=r.length?'<div class="list">'+r.map(othRow).join('')+'</div>':'<div class="empty"><p>No other courses match these filters.</p></div>';
 }
 const renderBase=render;
 render=function(){
@@ -1526,7 +1535,7 @@ render=function(){
   const r=othFiltered();$('cnt').textContent=r.length;
   const oc=ocount(Object.keys(oplay),played.size),osum=sb&&me?'<div class="panel"><b>Beyond the Hundred</b><p class="about" style="margin:6px 0 0">'+oc.n+' of '+OTH.length+' played &middot; '+oc.prov+' of '+provs.length+' provinces &middot; '+oEarned(oc).length+' of '+OBADGES.length+' milestones'+(oNext(oc)?'. Next: '+esc(oNext(oc))+'.':'.')+' See your full passport on your profile.</p></div>':'';
   const sub='<div class="scroll" id="osub" role="group" aria-label="Other courses">'+[['all','All'],['wish','Wish list',owish.size],['played','Played',Object.keys(oplay).length]].map(c=>'<button class="chip" data-osub="'+c[0]+'" aria-pressed="'+(osub===c[0])+'">'+c[1]+(c[2]!=null?'<span class="n">'+c[2]+'</span>':'')+'</button>').join('')+'</div>';
-  $('out').innerHTML=osum+sub+(osub==='all'?othTop():'')+(r.length?'<p class="about" style="margin:8px 0">Vote up the courses you think deserve a place in the Top 100. Sorted by votes, then A to Z. Played and wish list here are kept apart from your Top 100 progress.</p><table class="ltable">'+r.map(othRow).join('')+'</table>':'<div class="empty"><p>'+(osub==='wish'?'Nothing on your other-courses wish list yet.':osub==='played'?'No other courses marked as played yet.':'No other courses match these filters.')+'</p>'+(osub==='all'?'<button class="btn" data-clear="1">Show all</button>':'<button class="btn" data-osub="all">Show all other courses</button>')+'</div>');
+  $('out').innerHTML=osum+sub+(osub==='all'?othTop():'')+(r.length?'<p class="about" style="margin:8px 0">Vote up the courses you think deserve a place in the Top 100. Sorted by votes, then A to Z. Played and wish list here are kept apart from your Top 100 progress.</p><div class="list">'+r.map(othRow).join('')+'</div>':'<div class="empty"><p>'+(osub==='wish'?'Nothing on your other-courses wish list yet.':osub==='played'?'No other courses marked as played yet.':'No other courses match these filters.')+'</p>'+(osub==='all'?'<button class="btn" data-clear="1">Show all</button>':'<button class="btn" data-osub="all">Show all other courses</button>')+'</div>');
  }
  renderOth();
  const mo=$('mother');if(mo)mo.innerHTML='<button class="btn" data-show="'+(S.show==='other'?'all':'other')+'" data-maptoggle="1">'+(S.show==='other'?'Show Top 100 courses':'Show other SA courses')+'</button>';
