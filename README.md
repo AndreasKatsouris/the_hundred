@@ -46,7 +46,7 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-By default this talks to the live Supabase project in `config.js`, so anything you do locally is real data. To work against a separate project, point `config.js` at it (see below) and do not commit that change.
+By default this talks to the live Supabase project in `config.js`, so anything you do locally is real data. To work against a separate project, point `config.js` at it (see below) and do not commit that change. The AI trip brief will not work from `localhost`, because the function only accepts requests from the GitHub Pages address.
 
 ## Supabase
 
@@ -54,7 +54,7 @@ By default this talks to the live Supabase project in `config.js`, so anything y
 
 **Auth.** Email and password sign-up and log-in, magic-link sign-in, six-digit email code sign-in (`verifyOtp`), and password reset. In the Supabase dashboard, under Authentication, add the deployed site URL and `http://localhost:8000` to the allowed redirect URLs.
 
-**Tables.** `profiles`, `leagues`, `league_members`, `played`, `wishlist`, `rounds`, `matches`, `bookings`, `booking_players`, `board_photos`, `join_attempts`, `player_bios`, `other_played`, `other_wishlist`, `other_course_votes`, `course_fee_reports`, `course_suggestions`.
+**Tables.** `profiles`, `leagues`, `league_members`, `played`, `wishlist`, `rounds`, `matches`, `bookings`, `booking_players`, `board_photos`, `join_attempts`, `player_bios`, `other_played`, `other_wishlist`, `other_course_votes`, `course_fee_reports`, `course_suggestions`, `round_witness_tokens`, `app_admins`, `tour_brief_usage`.
 
 **RPCs.** `create_league`, `join_league`, `regenerate_invite_code`, `create_booking`, `join_booking`, `update_booking`, `find_members`, `create_witness_link`, `peek_witness_link`, `confirm_witness`, `cast_course_vote`, `course_vote_totals`, `course_fee_summary`, `submit_course_suggestion`, `admin_course_suggestions`, `review_course_suggestion`, `approved_course_pins`, `is_app_admin`, `list_app_admins`, `add_app_admin_by_id`, `remove_app_admin`.
 
@@ -62,27 +62,19 @@ By default this talks to the live Supabase project in `config.js`, so anything y
 
 **Realtime.** A `league-<id>` channel listens for changes to `rounds`, `matches`, `bookings`, `board_photos` and `booking_players`, and refreshes the league view. Those tables must be in the `supabase_realtime` publication.
 
-**Edge function.** `tour-brief` takes the planned tour as JSON (players, start town, per-player base cost, and a day-by-day list of travel, golf and spare days) and returns `{ text }`, which the app trims to 2,500 characters. It calls the Anthropic API, so it needs an `ANTHROPIC_API_KEY` secret on the Supabase project. The app expects these status codes: 401 (not signed in), 404 (function not deployed), 429 (daily limit reached), 502 (Anthropic did not answer).
+**Edge function.** `tour-brief` takes the planned tour as JSON (players, start town, per-player base cost, and a day-by-day list of travel, golf and spare days) and returns `{ text }`, a brief of at most 150 words that the app trims to 2,500 characters. It checks the caller is signed in, rejects plans over 6,000 characters, allows 5 briefs per member per day (counted in `tour_brief_usage`, on South African dates), and calls the Anthropic API with the `ANTHROPIC_API_KEY` secret. It returns 401 (not signed in), 413 (plan too large), 429 (daily limit reached) or 502 (Anthropic did not answer), and the app shows 404 if the function is not deployed. CORS only allows `https://andreaskatsouris.github.io`, so the AI brief will not work from `localhost` or any other host unless `ORIGIN` in the function is changed.
 
-### Known gaps
+### What is and is not in the repo
 
-The migrations in this repo stop at 23 November 2026. Everything added after that was created directly in the Supabase dashboard and is not yet in version control. That covers the `player_bios`, `other_*`, `course_fee_reports` and `course_suggestions` tables, the witnessing, voting, fee, suggestion and app-admin RPCs, the `avatars` bucket and its policies, and the `tour-brief` function source. A fresh Supabase project built from this repo will not run the current app until those are captured.
+All 13 migrations and the `tour-brief` function source (`supabase/functions/tour-brief/index.ts`) are in the repo, so the schema, RLS policies, RPCs, storage buckets and realtime publication can be rebuilt from here.
 
-To capture them, link the Supabase CLI to the live project and pull the schema:
-
-```sh
-supabase link --project-ref uqyseljsxwdeikmoapxu
-supabase db pull            # writes a new migration with the current remote schema
-supabase functions download tour-brief
-```
-
-Review the generated migration before committing it, because it will include storage and RLS policies.
+Some things still live only in the Supabase dashboard and are not backed up by this repo. These are the `ANTHROPIC_API_KEY` secret, the auth settings (redirect URLs, email templates, which sign-in methods are on), and any edits made to the function in the dashboard after it was deployed. The function file was saved from a local copy, so if it was ever edited in the dashboard the deployed version may differ. To check, run `supabase functions download tour-brief` and compare.
 
 ### Setting up a new Supabase project
 
 1. Create a project and note its URL and publishable key.
-2. Apply the migrations: `supabase link --project-ref <ref>` then `supabase db push`. Until the gap above is closed, this gives you an older schema.
-3. Create the `board` and `avatars` storage buckets if the migrations did not.
+2. Apply the migrations: `supabase link --project-ref <ref>` then `supabase db push`. This creates the tables, RPCs, `board` and `avatars` buckets and the realtime publication.
+3. Change `ORIGIN` at the top of `supabase/functions/tour-brief/index.ts` to the new site's address.
 4. Deploy the edge function and set its secret: `supabase functions deploy tour-brief` and `supabase secrets set ANTHROPIC_API_KEY=...`.
 5. Add your site URLs to Authentication redirect URLs.
 6. Put the URL and key in `config.js`.

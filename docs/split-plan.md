@@ -6,7 +6,7 @@ Yes, but in a limited way, and it is not the most urgent fix in the repo.
 
 Size is not the problem. `index.html` is 252 KB raw and 76 KB gzipped, which loads quickly even on mobile data. The real costs are maintenance ones. Every change, whether a CSS tweak, a course pin fix or a new feature, lands in the same file, so diffs are hard to read and two pieces of work in parallel will collide. The course data sits on two very long lines (14 KB and 30 KB), so a single pin correction shows up as a 30 KB changed line. And the browser cannot cache the stable parts (CSS, course data, libraries) separately from the parts that change weekly.
 
-The bigger risk today is that the live database has drifted from `supabase/migrations/` and the `tour-brief` function is not in the repo at all. If the Supabase project were lost, the app could not be rebuilt. That is worth fixing before any split.
+The schema and the `tour-brief` function are now in the repo, so the app can be rebuilt from it. That clears the main thing that needed doing before a split.
 
 ## What the file holds now
 
@@ -37,7 +37,6 @@ There is also no build step, and that is a strength: deploying is "push the file
 
 ## Suggested order of work
 
-1. Capture the live schema and the `tour-brief` source into the repo (`supabase db pull`, `supabase functions download tour-brief`).
-2. Step 1 of the split.
-3. A short manual test checklist (sign in, log a round, book, post a photo, plan a tour) to run after every structural change.
-4. Step 2, timed with the next large feature.
+1. Step 1 of the split.
+2. A short manual test checklist (sign in, log a round, book, post a photo, plan a tour) to run after every structural change.
+3. Step 2, timed with the next large feature.
