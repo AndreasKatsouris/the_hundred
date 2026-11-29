@@ -91,7 +91,7 @@ The key in `config.js` is the publishable key, which is meant to be public. Data
 
 ## Deployment
 
-Any static host works, because the app is plain files with relative paths (`start_url` and `scope` in the manifest are `./`). GitHub Pages from the `main` branch is the simplest option: in the repository settings, under Pages, deploy from `main` at the root. Netlify, Vercel or Cloudflare Pages also work with no build command and the repository root as the output folder.
+The live app is hosted on GitHub Pages, served from this repository. Pushing to the branch Pages deploys from (set in the repository settings under Pages) publishes the new version, with no build step. Any other static host (Netlify, Vercel, Cloudflare Pages) also works with no build command and the repository root as the output folder, because the app uses relative paths (`start_url` and `scope` in the manifest are `./`).
 
 After deploying to a new address, add it to the Supabase redirect URLs, or magic links and password resets will fail.
 
