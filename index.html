@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-MiDWkeRCf6Dv7sPjHrRlysXGP9Jb8qihQzu3Q3E2pfo=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-zuQHZC11dQQ79uzRSyYOfK9c/3BFqbFHVU8FSMn0vwo=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -299,7 +299,7 @@ body.tourOpen #map{visibility:hidden}body.tourOpen #toast{z-index:2100}
   </details>
   <details class="panel" id="ppanel"><summary>Pin a photo</summary>
    <label class="lab" for="pf" style="margin-top:12px">Photos (up to 4)</label><input type="file" id="pf" accept="image/*" multiple>
-   <label class="lab" for="pcourse" style="margin-top:12px">Course (optional)</label><input type="text" id="pcourse" list="cl" placeholder="Start typing a course" autocomplete="off">
+   <label class="lab" for="pcourse" style="margin-top:12px">Course (optional)</label><input type="text" id="pcourse" list="cl" placeholder="Start typing a course" autocomplete="off" aria-describedby="pch"><div class="dh" id="pch" aria-live="polite"></div>
    <label class="lab" for="pdt" style="margin-top:12px">When was this?</label><input type="date" id="pdt" data-dh="pdh"><div class="dh" id="pdh" aria-live="polite"></div>
    <label class="lab" for="pcap" style="margin-top:12px">Caption (optional)</label><input type="text" id="pcap" maxlength="140" placeholder="e.g. Andy finds the water again">
    <div class="fmsg" id="pmsg" role="alert"></div><button class="btn primary" id="savePh" style="margin-top:12px">Pin photo</button>
@@ -1073,18 +1073,19 @@ async function openPendingBooking(){
  const el=$('bk-'+b.id);if(el){el.classList.add('hl');el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}}
 
 let bfilter='all',bmax=24,purls={},purlsAt=0,pconf=null,bmore=false,lbFocus=null;
+const thumbOf=p=>p.thumb_path||p.path;
 const rand=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 async function loadPhotos(){
  if(!curL){photos=[];bmore=false;return}
  const r=await sb.from('board_photos').select('*').eq('league_id',curL).order('created_at',{ascending:false}).limit(bmax+1);
  const rows=r.error?[]:(r.data||[]);bmore=rows.length>bmax;photos=rows.slice(0,bmax);
  if(Date.now()-purlsAt>36e5*.75){purls={};purlsAt=Date.now()}
- const need=photos.map(p=>p.path).filter(p=>!purls[p]);
+ const need=photos.map(thumbOf).filter(p=>!purls[p]);
  if(need.length){const s=await sb.storage.from('board').createSignedUrls(need,3600);(s.data||[]).forEach(x=>{if(x.signedUrl)purls[x.path]=x.signedUrl})}}
 const daysAgo=d=>Math.round((new Date(todayStr()+'T12:00:00')-new Date(d+'T12:00:00'))/864e5);
 const recentPast=()=>bookings.filter(b=>b.play_on<todayStr()&&daysAgo(b.play_on)<=14).sort((x,y)=>y.play_on.localeCompare(x.play_on));
 function photoPin(p){
- const mine=p.user_id===myId(),can=mine||iOwn(),url=purls[p.path];
+ const mine=p.user_id===myId(),can=mine||iOwn(),url=purls[thumbOf(p)];
  const meta=[esc(nameOf(p.user_id)),p.play_on?dmy(p.play_on):dmy(String(p.created_at).slice(0,10))].join(' &middot; ');
  return '<figure class="npin ph">'+(url?'<button class="pimg" data-pv="'+p.id+'" aria-label="Open photo'+(p.course_name?' from '+esc(p.course_name):'')+'"><img src="'+esc(url)+'" alt="'+esc(p.caption||p.course_name||'Round photo')+'" loading="lazy"></button>':'<div class="pimg miss">Photo unavailable</div>')+
  '<figcaption>'+(p.course_name?'<div class="c">'+esc(p.course_name)+'</div>':'')+(p.caption?'<div class="ln">'+esc(p.caption)+'</div>':'')+'<div class="ln">'+meta+'</div>'+
@@ -1097,34 +1098,47 @@ function renderBoard(){
  if(showP){h+=photos.length?'<div class="pgal">'+photos.map(photoPin).join('')+'</div>'+(bmore?'<button class="btn" data-pm="1" style="width:100%;margin-top:8px">Show older photos</button>':''):(bfilter==='photos'?'<div class="empty"><p>No photos yet. Pin the first one from your last round.</p><button class="btn primary" data-open="ppanel">Pin a photo</button></div>':'')}
  if(!h)h='<div class="empty"><p>The board is empty. Pin a round or a photo from your last game.</p><div class="row wrap2"><button class="btn primary" data-open="bpanel">Pin a round</button><button class="btn" data-open="ppanel">Pin a photo</button></div></div>';
  $('blist').innerHTML=h}
-function openPhotoForm(course,date){const f=$('ppanel');f.open=true;if(course)$('pcourse').value=course;if(date)$('pdt').value=date;f.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})}
-async function shrink(file){
+function openPhotoForm(course,date){const f=$('ppanel');f.open=true;if(course){$('pcourse').value=course;photoCourseHint()}if(date)$('pdt').value=date;f.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})}
+async function shrink(file,max,q){max=max||1280;q=q||.82;
  let bm;try{bm=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){bm=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(file)})}
- const w=bm.width||bm.naturalWidth,h=bm.height||bm.naturalHeight,k=Math.min(1,1280/Math.max(w,h));
+ const w=bm.width||bm.naturalWidth,h=bm.height||bm.naturalHeight,k=Math.min(1,max/Math.max(w,h));
  const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
- return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.82))}
+ return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',q))}
+/* Link a typed course name to a Top 100 rank or an other-course key, so photos can live on course pages. */
+function photoCourse(t){t=(t||'').trim().toLowerCase();if(!t)return null;
+ const c=D.find(x=>x.name.toLowerCase()===t);if(c)return {name:c.name,rank:c.rank};
+ const o=OTH.find(x=>x.n.toLowerCase()===t);return o?{name:o.n,key:o.k}:null}
+function photoCourseHint(){const v=$('pcourse').value.trim(),c=photoCourse(v);
+ $('pch').textContent=!v?'':c?(c.rank?'#'+c.rank+' in the Top 100':'Other SA course'):'Not on the course list, so this photo will only show on the board.'}
+$('pcourse').oninput=photoCourseHint;
 async function uploadPhotos(files){
  if(!sb||!curL)return;
  files=[].slice.call(files||[]);
  if(!files.length)return setMsg('pmsg','Choose at least one photo.');
  if(files.length>4)return setMsg('pmsg','Pin up to 4 photos at a time.');
  const course=$('pcourse').value.trim(),cap=$('pcap').value.trim(),on=$('pdt').value||null;
- const c=course?D.find(x=>x.name.toLowerCase()===course.toLowerCase()):null;
+ const c=photoCourse(course);
  $('savePh').disabled=true;setMsg('pmsg','Pinning '+files.length+' photo'+(files.length===1?'':'s')+'...');
  let ok=0,bad=0;
  for(const f of files){
   try{
    const blob=await shrink(f);
    if(blob.size>5242880){bad++;continue}
-   const path=curL+'/'+myId()+'/'+rand()+'.jpg';
+   const id=rand(),path=curL+'/'+myId()+'/'+id+'.jpg';
    const up=await sb.storage.from('board').upload(path,blob,{contentType:'image/jpeg'});
    if(up.error){bad++;continue}
-   const ins=await sb.from('board_photos').insert({league_id:curL,user_id:myId(),course_name:c?c.name:(course||null),caption:cap||null,play_on:on,path});
-   if(ins.error){await sb.storage.from('board').remove([path]);bad++;continue}
+   let tpath=null;
+   try{const tb=await shrink(f,480,.75);const tp=curL+'/'+myId()+'/'+id+'_t.jpg';
+    const tu=await sb.storage.from('board').upload(tp,tb,{contentType:'image/jpeg'});if(!tu.error)tpath=tp}catch(e){}
+   const row={league_id:curL,user_id:myId(),course_name:c?c.name:(course||null),caption:cap||null,play_on:on,path};
+   let ins=await sb.from('board_photos').insert(Object.assign({course_rank:c&&c.rank||null,course_key:c&&c.key||null,thumb_path:tpath},row));
+   // Before the course-link migration is applied, the new columns do not exist yet: save the photo the old way.
+   if(ins.error&&/course_rank|course_key|thumb_path|PGRST204/.test((ins.error.code||'')+' '+(ins.error.message||'')))ins=await sb.from('board_photos').insert(row);
+   if(ins.error){await sb.storage.from('board').remove([path].concat(tpath?[tpath]:[]));bad++;continue}
    ok++}catch(e){bad++}}
  $('savePh').disabled=false;
  if(!ok){setMsg('pmsg','Those photos could not be read or saved. Try JPEG or PNG and check your signal.');return}
- setMsg('pmsg','');$('pf').value='';$('pcap').value='';$('pcourse').value='';$('ppanel').open=false;
+ setMsg('pmsg','');$('pf').value='';$('pcap').value='';$('pcourse').value='';$('pch').textContent='';$('ppanel').open=false;
  await loadLeague();renderLeague();toast(ok+' photo'+(ok===1?'':'s')+' pinned'+(bad?' ('+bad+' failed)':'')+'.')}
 $('savePh').onclick=()=>uploadPhotos($('pf').files);
 $('pf').onchange=()=>{const n=$('pf').files.length;setMsg('pmsg',n>4?'Pin up to 4 photos at a time.':'')};
@@ -1132,13 +1146,13 @@ $('pdt').value=todayStr();
 async function deletePhoto(id){
  if(pconf!==id){pconf=id;renderBoard();return}
  pconf=null;const p=photos.find(x=>x.id===id);if(!p)return;
- const o=await sb.storage.from('board').remove([p.path]);if(o.error)return toast(errMsg(o.error));
+ const o=await sb.storage.from('board').remove([p.path].concat(p.thumb_path?[p.thumb_path]:[]));if(o.error)return toast(errMsg(o.error));
  const r=await sb.from('board_photos').delete().eq('id',id);if(r.error)return toast(errMsg(r.error));
- delete purls[p.path];
+ delete purls[p.path];if(p.thumb_path)delete purls[p.thumb_path];
  await loadLeague();renderLeague();toast('Photo removed.')}
 async function openPhoto(id){
- const p=photos.find(x=>x.id===id);if(!p||!purls[p.path])return;
- lbFocus=document.activeElement;$('lbimg').src=purls[p.path];$('lbimg').alt=p.caption||p.course_name||'Round photo';
+ const p=photos.find(x=>x.id===id),first=p&&(purls[p.path]||purls[thumbOf(p)]);if(!first)return;
+ lbFocus=document.activeElement;$('lbimg').src=first;$('lbimg').alt=p.caption||p.course_name||'Round photo';
  const cap=[p.course_name,p.caption,nameOf(p.user_id)].filter(Boolean).join(' - ');$('lbcap').textContent=cap;
  $('lbx').hidden=false;$('lbclose').focus();
  try{const s=await sb.storage.from('board').createSignedUrl(p.path,3600);const u=s&&s.data&&s.data.signedUrl;
