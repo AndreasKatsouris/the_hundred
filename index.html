@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Qzo4FcwZzYopWqkEeOtWZOIuX0X8Zrj6hI4WKP2+pGo=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ytWe0a/nQ8+Oh8N8tl1LggQdxVks7Y0qPetP8BQ3L6E=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -307,6 +307,57 @@ body.cpg-on{overflow:hidden}body.cpg-on #toast{z-index:60}
 .card .cpl .loc{grid-column:auto}
 .ltable .cpl{all:unset;display:block;min-height:44px;cursor:pointer}.ltable .cpl b{text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
 .card .cpl:focus-visible,.ltable .cpl:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* Rounds and matches history */
+.hf{margin:4px 0 4px}
+.mo{border-top:1px solid var(--line)}
+.mo:first-of-type{border-top:0}
+.mo>summary{list-style:none;display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:48px;padding:10px 0;border:0;font:400 1.25rem/1.2 var(--serif);color:var(--ink);cursor:pointer;flex-direction:row}
+.mo>summary::-webkit-details-marker{display:none}
+.mo>summary::after{content:'';flex:none;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-3px,-3px);transition:transform var(--t) var(--ease);align-self:center}
+.mo[open]>summary::after{transform:rotate(-135deg)}
+.mon{flex:1}
+.mom{font:400 .8rem var(--sans);color:var(--muted);text-align:right}
+.rg{background:var(--bone);border:1px solid var(--line);border-radius:var(--r3);padding:4px 12px 6px;margin:0 0 10px}
+.rgh{display:flex;align-items:center;gap:4px;padding:6px 0 4px;border-bottom:1px solid var(--line)}
+.rgt{flex:1;min-width:0}
+.rgd{font:500 .75rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.rgc{font:600 1rem/1.25 var(--sans);margin:1px 0 0;color:var(--ink)}
+.btn.ib{flex:none;width:44px;min-width:44px;height:44px;padding:0;background:none;border-color:transparent;color:var(--ink2);margin:0}
+.btn.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn.ib[data-ro] svg,.btn.ib[data-mx] svg{fill:currentColor;stroke:none}
+.btn.ib{border-radius:50%}
+.btn.ib[aria-expanded=true]{background:var(--sand)}
+.ibx{flex:none;width:44px}
+.pr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.rgh+.pr{border-top:0}
+.pr.win{background:rgb(200 154 58 / .16);border-radius:var(--r2);margin:2px -8px;padding:8px;border-top-color:transparent}
+.pr.win+.pr{border-top-color:transparent}
+.pr .pos{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 .8rem var(--mono);background:var(--sand);color:var(--ink)}
+.pr .pos.lead{background:var(--amber)}
+.prm{flex:1;min-width:0}
+.prm b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prm small{display:block;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.prm .ln{margin:0}
+.prm .wbd{font-size:.72rem;padding:1px 8px;margin:4px 0 0}
+.prp{flex:none;text-align:right;line-height:1}
+.prp b{display:block;font:600 1.6rem/1 var(--mono);color:var(--ink)}
+.prp small{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.pact{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 10px}
+.pact .btn{flex:0 0 auto;width:auto;margin:0}
+.btn.danger{color:var(--crit);border-color:rgb(138 46 31 / .35);margin-left:auto}
+.ms{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.rgh+.ms{border-top:0}
+.ms.w{background:rgb(200 154 58 / .16);border-radius:var(--r2);margin:2px -8px;padding:8px;border-top-color:transparent}
+.ms.w+.ms{border-top-color:transparent}
+.mt{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 .8rem var(--mono);background:var(--sand);color:var(--ink)}
+.ms.w .mt{background:var(--amber)}
+.mn{flex:1;min-width:0;font-weight:500}
+.ms.w .mn{font-weight:600}
+.ms.l .mn{color:var(--ink2)}
+.mp{flex:none;font:600 1.15rem var(--mono);color:var(--ink)}
+.mp small{font:400 .7rem var(--sans);color:var(--muted)}
+.ms.l .mp{color:var(--muted)}
 </style></head><body class="gate">
 <div id="splash" role="img" aria-label="The Hundred is loading"><canvas id="sc"></canvas><p class="sn">The Hundred</p><div class="st" id="sp">0%</div><div class="sb"><i id="sbar"></i></div><div class="sk">Tap to skip</div></div>
 <header class="top"><div class="wrap"><h1 class="brandrow"><canvas id="mark" width="72" height="72" aria-hidden="true"></canvas><span>The Hundred</span></h1>
@@ -546,7 +597,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.re){startRoundEdit(d.re)}
  else if(d.res){saveRoundEdit(d.res)}
  else if(d.rec){stopRoundEdit()}
- else if(d.rsh){const r=rounds.find(x=>x.id===d.rsh);if(r)shareRecap(r)}
+ else if(d.rcs){openResultCard('r',d.rcs)}
+ else if(d.mcs){openResultCard('m',d.mcs)}
+ else if(d.mx){S.mx=S.mx===d.mx?null:d.mx;renderLeague()}
+ else if(d.rm!==undefined){S.rmine=!!d.rm;renderLeague()}
+ else if(d.xs){shareResult()}
+ else if(d.xd){saveResult()}
+ else if(d.xw){window.open('https://wa.me/?text='+encodeURIComponent(rcText),'_blank','noopener')}
  else if(d.lv){leaveLeague()}
  else if(d.rr){regenerateCode()}
  else if(d.tadd){tourToggle(+d.tadd)}else if(d.tview){tourAddView()}else if(d.tplan){tourOpen()}else if(d.tclr){tourClear()}else if(d.tclose!==undefined){tourClose()}else if(d.trm){TS.sel=TS.sel.filter(x=>x!==+d.trm);tChanged();if(!TS.sel.length)tourClose();else{tForm();tDoc()}}else if(d.tprint){window.print()}else if(d.tshare){tourShare()}else if(d.tfs){tourFeeShare(+d.tfs)}else if(d.tai){tourAi()}
@@ -810,23 +867,129 @@ function renderLeague(){
  else $('lb').innerHTML=mpBoard();
  renderMatchForm();renderBookings();
  const rs=rounds.filter(r=>inSeason(r.played_on)),ms=matches.filter(m=>inSeason(m.played_on));
- $('hist').innerHTML=rs.length?roundGroups(rs).map(g=>'<div class="rnd"><div class="d">'+dmy(g.d)+'</div><div class="c">'+esc(g.c)+'</div>'+g.rs.map(r=>{
-  if(redit===r.id)return '<div class="rnd redit">'+editRoundForm(r)+'</div>';
-  const mine=r.user_id===myId(),can=r.created_by===myId()||own,wt=mine&&witOn()&&!r.witness_id,acts=(mine?1:0)+(wt?1:0)+(can?2:0),open=S.ro===r.id;
-  return '<div class="gl"><div class="gm"><div class="ln"><b>'+esc(nameOf(r.user_id))+'</b>: '+r.gross+' gross, '+r.points+' pts'+(r.handicap!=null?' (hcp '+r.handicap+')':'')+'</div>'+wbadge(r)+'</div>'+(acts?'<button class="btn link gx" data-ro="'+r.id+'" aria-expanded="'+open+'">'+(open?'Close':'Options')+'</button>':'')+'</div>'+(open?'<div class="row wrap2 gact">'+(mine?'<button class="btn link" data-rsh="'+r.id+'" style="padding-left:0">Share</button>':'')+(wt?'<button class="btn link" data-wit="'+r.id+'" style="padding-left:0">Get it witnessed</button>':'')+(can?'<button class="btn link" data-re="'+r.id+'" style="padding-left:0">Edit</button><button class="btn link" data-dr="'+r.id+'" style="padding-left:0">Delete round</button>':'')+'</div>':'')}).join('')+'</div>').join(''):'<div class="empty"><p>Rounds you log will be listed here, newest first.</p><button class="btn" data-lr="1">Log a round</button></div>';
- $('mhist').innerHTML=ms.length?ms.map(m=>'<div class="rnd"><div class="d">'+dmy(m.played_on)+'</div>'+(m.course_name?'<div class="c">'+esc(m.course_name)+'</div>':'')+'<div class="ln">'+esc(matchLine(m))+'</div>'+(m.created_by===myId()||own?'<button class="btn link" data-dm="'+m.id+'" style="padding-left:0">Delete match</button>':'')+'</div>').join(''):'<div class="empty"><p>Matches you log will be listed here, newest first.</p><button class="btn" data-open="mpanel">Log a match</button></div>'}
+ $('hist').innerHTML=roundsHtml(rs,own);
+ $('mhist').innerHTML=matchesHtml(ms,own)}
 
 const inviteLink=L=>redirect()+'?join='+L.invite_code;
 function copyCode(){const L=curLeague();if(!L)return;const t=inviteLink(L);
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('Invite link copied.'),()=>toast('Invite link: '+t));else toast('Invite link: '+t)}
 function shareCode(){const L=curLeague();if(!L)return;
  window.open('https://wa.me/?text='+encodeURIComponent('Join our golf league "'+L.name+'" on The Hundred. Tap to join: '+inviteLink(L)+' (If the link does not open, sign up and use invite code '+L.invite_code+'.)'),'_blank','noopener')}
-function shareRecap(r){
- const L=curLeague(),yr0=String(r.played_on).slice(0,4),info=rankInfo(r.user_id,yr0);
- let t=nameOf(r.user_id)+' '+r.points+' pts at '+r.course_name+' ('+dmy(r.played_on)+')';
- if(L&&info&&info.pos)t+=', now '+ordinal(info.pos)+' of '+info.of+' in '+L.name;else if(L)t+=' in '+L.name;
- t+=' on The Hundred.'+(L?' Join us: '+inviteLink(L):'');
- window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')}
+/* Rounds and matches history: month groups, result rows, shareable result cards */
+const ICON_SH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M6 12H5v8h14v-8h-1"/></svg>',ICON_MORE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>';
+const moName=k=>{const x=new Date(k+'-15T12:00:00');return isNaN(x)?k:x.toLocaleDateString('en-ZA',{month:'long',year:'numeric'})};
+const dayLbl=d=>{const x=new Date(d+'T12:00:00');return /^\d{4}-\d{2}-\d{2}$/.test(d||'')&&!isNaN(x)?x.toLocaleDateString('en-ZA',{weekday:'short',day:'numeric',month:'short'}):dmy(d)};
+const first=id=>String(nameOf(id)).split(' ')[0];
+const moOpen={};
+document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.mo)moOpen[t.dataset.mo]=t.open},true);
+function byMonth(items,dateOf){const g=[],ix={};items.forEach(it=>{const k=String(dateOf(it)||'').slice(0,7);if(ix[k]==null){ix[k]=g.length;g.push({k,items:[]})}g[ix[k]].items.push(it)});return g}
+function moWrap(kind,g,i,meta,body){const id=kind+'|'+g.k,open=moOpen[id]!=null?moOpen[id]:i===0;
+ return '<details class="mo" data-mo="'+id+'"'+(open?' open':'')+'><summary><span class="mon">'+esc(moName(g.k))+'</span><span class="mom">'+meta+'</span></summary>'+body+'</details>'}
+const plural=(n,w)=>n+' '+w+(n===1?'':/h$/.test(w)?'es':'s');
+function roundsHtml(rs,own){
+ if(!rs.length)return '<div class="empty"><p>Rounds you log will be listed here, newest first.</p><button class="btn" data-lr="1">Log a round</button></div>';
+ let gs=roundGroups(rs);const anyMine=gs.some(g=>g.rs.some(r=>r.user_id===myId())),anyOther=rs.some(r=>r.user_id!==myId());
+ const filt=anyMine&&anyOther?'<div class="row wrap2 hf" role="group" aria-label="Show rounds"><button class="chip" data-rm="" aria-pressed="'+(!S.rmine)+'">Everyone</button><button class="chip" data-rm="1" aria-pressed="'+(!!S.rmine)+'">Rounds I played</button></div>':'';
+ if(S.rmine&&anyMine)gs=gs.filter(g=>g.rs.some(r=>r.user_id===myId()));
+ return filt+byMonth(gs,g=>g.d).map((m,i)=>{
+  const n=m.items.reduce((a,g)=>a+g.rs.length,0),best=m.items.reduce((b,g)=>!b||g.rs[0].points>b.points?g.rs[0]:b,null);
+  return moWrap('r',m,i,plural(n,'round')+(best?' &middot; best '+best.points+' '+esc(first(best.user_id)):''),m.items.map(g=>roundCard(g,own)).join(''))}).join('')}
+function roundCard(g,own){
+ const multi=g.rs.length>1,top=g.rs[0].points;
+ return '<article class="rg"><div class="rgh"><div class="rgt"><div class="rgd">'+esc(dayLbl(g.d))+'</div><h3 class="rgc">'+esc(g.c)+'</h3></div><button class="btn ib" data-rcs="'+g.rs[0].id+'" aria-label="Share result card for '+esc(g.c)+', '+esc(dmy(g.d))+'">'+ICON_SH+'</button></div>'+
+  g.rs.map(r=>roundRow(r,1+g.rs.filter(x=>x.points>r.points).length,multi,top,own)).join('')+'</article>'}
+function roundRow(r,pos,multi,top,own){
+ if(redit===r.id)return '<div class="rnd redit">'+editRoundForm(r)+'</div>';
+ const mine=r.user_id===myId(),can=r.created_by===myId()||own,wt=mine&&witOn()&&!r.witness_id,open=S.ro===r.id,win=multi&&r.points===top&&top>0,nm=esc(nameOf(r.user_id));
+ const sub=r.gross+' gross'+(r.handicap!=null?' &middot; hcp '+r.handicap:'');
+ return '<div class="pr'+(win?' win':'')+'">'+(multi?'<span class="pos'+(win?' lead':'')+'"><span class="vh">Position </span>'+pos+'</span>':'')+
+  '<div class="prm"><b>'+nm+'</b><small>'+sub+'</small>'+(r.witness_id?'<span class="wbd '+(r.witness_tier==='gold'?'g':'n')+'">'+(r.witness_tier==='gold'?'Gold':'Green')+' witness: '+esc(String(r.witness_name||'a member').split(' ')[0])+'</span>':'')+'</div><div class="prp"><b>'+r.points+'</b><small>pts</small></div>'+
+  (wt||can?'<button class="btn ib" data-ro="'+r.id+'" aria-expanded="'+open+'" aria-label="More options for '+nm+'\'s round">'+ICON_MORE+'</button>':'<span class="ibx"></span>')+'</div>'+
+  (open?'<div class="pact">'+(wt?'<button class="btn" data-wit="'+r.id+'">Get it witnessed</button>':'')+(can?'<button class="btn" data-re="'+r.id+'">Edit</button><button class="btn danger" data-dr="'+r.id+'">Delete round</button>':'')+'</div>':'')}
+function matchesHtml(ms,own){
+ if(!ms.length)return '<div class="empty"><p>Matches you log will be listed here, newest first.</p><button class="btn" data-open="mpanel">Log a match</button></div>';
+ return byMonth(ms,m=>m.played_on).map((g,i)=>moWrap('m',g,i,plural(g.items.length,'match')+(g.items.some(m=>m.result==='half')?' &middot; '+g.items.filter(m=>m.result==='half').length+' halved':''),g.items.map(m=>matchCard(m,own)).join(''))).join('')}
+function matchSides(m){const A={ids:m.side_a,r:m.result==='half'?'h':m.result==='a'?'w':'l'},B={ids:m.side_b,r:m.result==='half'?'h':m.result==='b'?'w':'l'};return m.result==='b'?[B,A]:[A,B]}
+function matchCard(m,own){
+ const can=m.created_by===myId()||own,open=S.mx===m.id,T={w:['W','won','+3'],h:['H','halved','+1'],l:['L','lost','0']};
+ return '<article class="rg"><div class="rgh"><div class="rgt"><div class="rgd">'+esc(dayLbl(m.played_on))+'</div>'+(m.course_name?'<h3 class="rgc">'+esc(m.course_name)+'</h3>':'<h3 class="rgc">Match</h3>')+'</div><button class="btn ib" data-mcs="'+m.id+'" aria-label="Share match card">'+ICON_SH+'</button>'+
+  (can?'<button class="btn ib" data-mx="'+m.id+'" aria-expanded="'+open+'" aria-label="More options for this match">'+ICON_MORE+'</button>':'')+'</div>'+
+  matchSides(m).map(s=>'<div class="ms '+s.r+'"><span class="mt" aria-hidden="true">'+T[s.r][0]+'</span><span class="mn">'+s.ids.map(id=>esc(nameOf(id))).join(' &amp; ')+'<span class="vh"> '+T[s.r][1]+'</span></span><span class="mp">'+T[s.r][2]+'<small> pts</small></span></div>').join('')+
+  (open?'<div class="pact"><button class="btn danger" data-dm="'+m.id+'">Delete match</button></div>':'')+'</article>'}
+
+/* Result card image (1080 x 1350, fits WhatsApp and stories) */
+let rcBlob=null,rcUrl=null,rcText='',rcName='round.png';
+function seasonTop(season,kind){
+ const s0=S.season,w0=S.wonly;S.season=season;S.wonly=false;let out=[];
+ try{if(kind==='m'){out=Object.entries(mstats()).map(([id,a])=>({id,v:a.pts,n:a.n,w:a.w})).filter(x=>x.n).sort((x,y)=>y.v-x.v||y.w-x.w).map(x=>({id:x.id,v:String(x.v)}))}
+  else{const {rows,k}=indRows('avg');out=rows.filter(x=>x.n&&x.q).map(x=>({id:x.id,v:k==='avg'?x.avg.toFixed(1):String(x.tot)}))}}finally{S.season=s0;S.wonly=w0}
+ return out.slice(0,3)}
+function rcFit(x,t,w){if(x.measureText(t).width<=w)return t;while(t.length>1&&x.measureText(t+'…').width>w)t=t.slice(0,-1);return t.trim()+'…'}
+function rcWrap(x,t,w,max){const ws=String(t).split(' '),ls=[];let l='';ws.forEach(q=>{const n=l?l+' '+q:q;if(x.measureText(n).width>w&&l){ls.push(l);l=q}else l=n});if(l)ls.push(l);if(ls.length>max){ls.length=max;ls[max-1]=rcFit(x,ls[max-1]+'…',w)}return ls}
+function rcRound(x,X,y,w,h,r){x.beginPath();x.moveTo(X+r,y);x.arcTo(X+w,y,X+w,y+h,r);x.arcTo(X+w,y+h,X,y+h,r);x.arcTo(X,y+h,X,y,r);x.arcTo(X,y,X+w,y,r);x.closePath()}
+function resultCanvas(o){
+ const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const cs=getComputedStyle(document.documentElement),V=n=>cs.getPropertyValue(n).trim()||'#000';
+ const bone=V('--bone'),ink=V('--ink'),muted=V('--muted'),amber=V('--amber'),amp=V('--amber-p'),sand=V('--sand');
+ const SER='"Instrument Serif",Georgia,"Times New Roman",serif',MONO='"JetBrains Mono",ui-monospace,Menlo,monospace',SANS='Geist,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+ const L=84,R=W-84,CW=R-L;
+ x.fillStyle=bone;x.fillRect(0,0,W,H);x.strokeStyle=ink;x.lineWidth=3;x.strokeRect(36,36,W-72,H-72);
+ x.textBaseline='alphabetic';x.textAlign='left';x.fillStyle=ink;x.font='400 64px '+SER;x.fillText('The Hundred',L,150);
+ x.textAlign='right';x.fillStyle=muted;x.font='500 26px '+SANS;x.fillText(rcFit(x,(o.league||'').toUpperCase(),CW-420),R,146);
+ x.fillStyle=ink;x.fillRect(L,182,CW,2);
+ x.textAlign='left';x.fillStyle=amp;x.font='600 26px '+SANS;x.fillText(o.label,L,250);
+ x.fillStyle=ink;x.font='400 84px '+SER;let y=338;rcWrap(x,o.course,CW,2).forEach(l=>{x.fillText(l,L,y);y+=86});
+ x.fillStyle=muted;x.font='400 30px '+MONO;x.fillText(o.date,L,y-26);y+=34;
+ const foot=1150;o.body(x,{L,R,CW,y,bottom:foot-40,ink,muted,amber,amp,sand,SER,MONO,SANS});
+ x.fillStyle=ink;x.fillRect(L,foot,CW,2);
+ if(o.table&&o.table.length){x.fillStyle=muted;x.font='600 24px '+SANS;x.fillText(o.tableLabel.toUpperCase(),L,foot+56);
+  x.fillStyle=ink;x.font='500 34px '+SANS;x.fillText(rcFit(x,o.table.map((t,i)=>(i+1)+'. '+first(t.id)+' '+t.v).join('    '),CW),L,foot+110)}
+ else{x.fillStyle=muted;x.font='500 30px '+SANS;x.fillText('SA Top 100 golf courses, one round at a time',L,foot+90)}
+ return c}
+function roundBody(rs){return (x,k)=>{
+ const n=rs.length,multi=n>1,top=rs[0].points,av=k.bottom-k.y,rh=Math.min(n<3?190:150,Math.floor(av/n)),f=Math.min(1.25,rh/150);let y=k.y+Math.max(0,Math.floor((av-n*rh)/2.5));
+ rs.forEach(r=>{const win=multi&&r.points===top&&top>0,pos=1+rs.filter(q=>q.points>r.points).length,mid=y+rh/2;
+  if(win){x.fillStyle='rgba(200,154,58,.22)';rcRound(x,k.L-20,y+6,k.CW+40,rh-12,12);x.fill()}
+  let nx=k.L;if(multi){x.beginPath();x.arc(k.L+28*f,mid,28*f,0,7);x.fillStyle=win?k.amber:k.sand;x.fill();x.fillStyle=k.ink;x.textAlign='center';x.font='600 '+Math.round(30*f)+'px '+k.MONO;x.fillText(String(pos),k.L+28*f,mid+10*f);x.textAlign='left';nx=k.L+80*f}
+  x.font='600 '+Math.round(100*f)+'px '+k.MONO;const pw=x.measureText(String(r.points)).width;x.textAlign='right';x.fillStyle=k.ink;x.fillText(String(r.points),k.R-70*f,mid+34*f);
+  x.font='500 '+Math.round(26*f)+'px '+k.SANS;x.fillStyle=k.muted;x.fillText('pts',k.R,mid+34*f);x.textAlign='left';
+  const nw=k.R-70*f-pw-24-nx;x.fillStyle=k.ink;x.font='400 '+Math.round(54*f)+'px '+k.SER;x.fillText(rcFit(x,nameOf(r.user_id),nw),nx,mid-4*f);
+  x.fillStyle=k.muted;x.font='400 '+Math.round(27*f)+'px '+k.SANS;x.fillText(rcFit(x,r.gross+' gross'+(r.handicap!=null?'  ·  hcp '+r.handicap:'')+(r.witness_id?'  ·  witnessed ✓':''),nw),nx,mid+38*f);
+  y+=rh})}}
+function matchBody(m){return (x,k)=>{
+ const sides=matchSides(m),half=m.result==='half',bh=Math.min(230,(k.bottom-k.y-90)/2);let y=k.y+10;
+ sides.forEach((s,i)=>{
+  if(s.r==='w'){x.fillStyle='rgba(200,154,58,.22)';rcRound(x,k.L-20,y,k.CW+40,bh,14);x.fill()}else{x.strokeStyle='rgba(26,24,18,.22)';x.lineWidth=2;rcRound(x,k.L-20,y,k.CW+40,bh,14);x.stroke()}
+  x.fillStyle=s.r==='w'?k.amp:k.muted;x.font='600 26px '+k.SANS;x.fillText(s.r==='w'?'WON':s.r==='h'?'HALVED':'LOST',k.L+8,y+54);
+  x.textAlign='right';x.fillStyle=k.ink;x.font='600 64px '+k.MONO;x.fillText(s.r==='w'?'+3':s.r==='h'?'+1':'0',k.R-8,y+bh/2+40);x.textAlign='left';
+  x.fillStyle=k.ink;x.font='400 '+(s.ids.length>1?54:64)+'px '+k.SER;let ty=y+(s.ids.length>1?118:130);
+  s.ids.forEach(id=>{x.fillText(rcFit(x,nameOf(id)+(s.ids.length>1&&id===s.ids[0]?' &':''),k.CW-170),k.L+8,ty);ty+=60});
+  y+=bh;if(i===0){x.fillStyle=k.muted;x.font='400 44px '+k.SER;x.textAlign='center';x.fillText(half?'halved with':'beat',k.L+k.CW/2,y+60);x.textAlign='left';y+=90}});
+ x.fillStyle=k.muted;x.font='400 24px '+k.SANS;x.fillText('League points per player: win 3, halve 1',k.L,Math.min(k.bottom+10,y+50))}}
+async function rcFonts(){try{if(document.fonts&&document.fonts.load){await Promise.race([Promise.all([document.fonts.load('400 64px "Instrument Serif"'),document.fonts.load('600 40px "JetBrains Mono"'),document.fonts.load('500 30px Geist')]),new Promise(r=>setTimeout(r,1500))])}}catch(e){}}
+async function openResultCard(kind,id){
+ const L=curLeague(),ln=L?L.name:'';let o,alt;
+ if(kind==='r'){const r0=rounds.find(r=>r.id===id);if(!r0)return;const g=roundGroups(rounds.filter(r=>r.played_on===r0.played_on&&(r.course_name||'').trim().toLowerCase()===(r0.course_name||'').trim().toLowerCase()))[0];
+  const yr0=String(g.d).slice(0,4);
+  o={league:ln,label:g.rs.length>1?'ROUND RESULT':'ROUND',course:g.c,date:longDate(g.d)||dmy(g.d),body:roundBody(g.rs),table:seasonTop(yr0,'r'),tableLabel:ln+' '+yr0+' table, avg pts'};
+  rcText=g.c+', '+dmy(g.d)+': '+g.rs.map(r=>nameOf(r.user_id)+' '+r.points+' pts').join(', ')+'.';rcName='round-'+g.d+'.png';
+  alt='Result card for '+g.c+' on '+dmy(g.d)+': '+g.rs.map(r=>nameOf(r.user_id)+' '+r.points+' points, '+r.gross+' gross').join('; ')}
+ else{const m=matches.find(q=>q.id===id);if(!m)return;const yr0=String(m.played_on).slice(0,4);
+  o={league:ln,label:'MATCHPLAY',course:m.course_name||'Match',date:longDate(m.played_on)||dmy(m.played_on),body:matchBody(m),table:seasonTop(yr0,'m'),tableLabel:ln+' '+yr0+' matchplay, pts'};
+  rcText=matchLine(m)+(m.course_name?' at '+m.course_name:'')+', '+dmy(m.played_on)+'.';rcName='match-'+m.played_on+'.png';alt='Match card: '+matchLine(m)}
+ if(L)rcText+=' '+L.name+' on The Hundred. Join us: '+inviteLink(L);
+ witOpen('Share result','<p class="about" id="rcwait">Making the card...</p>');
+ await rcFonts();
+ try{const c=resultCanvas(o);rcBlob=await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/png'));
+  if(rcUrl)URL.revokeObjectURL(rcUrl);rcUrl=URL.createObjectURL(rcBlob);if($('wit').hidden||!$('rcwait'))return;
+  $('witBody').innerHTML='<img class="cardimg" src="'+rcUrl+'" alt="'+esc(alt)+'"><div class="row wrap2" style="margin-top:12px"><button class="btn primary" data-xs="1">Share image</button><button class="btn" data-xd="1">Save image</button><button class="btn" data-xw="1">WhatsApp text</button></div>';
+  const b=$('witBody').querySelector('button');if(b)b.focus()}
+ catch(e){$('witBody').innerHTML='<div class="banner err" role="alert">Could not make the card on this device. Try again.</div><div class="row wrap2"><button class="btn" data-wx="1">Close</button></div>'}}
+function saveResult(){if(!rcBlob)return;const a=document.createElement('a');a.href=rcUrl;a.download=rcName;document.body.appendChild(a);a.click();a.remove()}
+async function shareResult(){
+ if(!rcBlob)return;const f=new File([rcBlob],rcName,{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:rcText});return}catch(e){if(e&&e.name==='AbortError')return}}
+ saveResult();toast('Card saved. Attach it in WhatsApp.')}
 
 /* Round edit */
 let redit=null,rdraft=null,lconf=null;
