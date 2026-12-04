@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YmgL6ILddSEAmCVBzbROQLa/reeXenMz9rDtrVdRWQI=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-VkYo98KKJvauc2gf8/WQETtGiYs+cgUJtmFdYsw2t9Y=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -428,6 +428,42 @@ body.cpg-on{overflow:hidden}body.cpg-on #toast{z-index:60}
 .sw:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:17px}
 @media(prefers-reduced-motion:reduce){.sw::before,.sw::after{transition:none}}
 /* Masters mode: Augusta green, yellow and white. Colours and styling only, no marks or logos. */
+/* Courses list rows (design laws): one row per course, one action (the played tick), detail on the course page */
+.list.rows{gap:8px;padding:10px 0 4px}
+.card.crow{grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;padding:10px 8px 10px 12px;row-gap:0}
+.card.crow.played{box-shadow:none}
+.card.crow .rank{grid-row:auto}
+.card.crow .cpl{grid-row:auto;grid-column:2;padding:2px 0}
+.card.crow .cpl .nm{text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.crow .cpl .loc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.crow .st{grid-column:auto;margin-top:2px;font-size:.8rem;font-weight:600;color:var(--muted)}
+.card.crow .st.ok,.card.crow .st .ok{color:var(--good-t)}
+.card.crow .st.wl,.card.crow .st .wl{color:var(--muted);font-weight:500}
+.tick{grid-column:3;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line2);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background var(--t) var(--ease),border-color var(--t) var(--ease)}
+.tick svg{width:20px;height:20px;fill:none;stroke:var(--line2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tick[aria-pressed=true]{background:var(--good);border-color:var(--good)}.tick[aria-pressed=true] svg{stroke:#fff}
+.tick:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.card.crow.oc{grid-template-columns:minmax(0,1fr) 44px}
+.card.crow.oc .cpl{grid-column:1}.card.crow.oc .tick{grid-column:2}
+.card.crow.oc .loc svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:-2px;margin-left:4px;transition:transform var(--t) var(--ease)}
+.card.crow.oc .cpl[aria-expanded=true] .loc svg{transform:rotate(180deg)}
+.card .mrow.ox{grid-column:1/3;flex-direction:column;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.ox .ovr{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.88rem;color:var(--ink2)}
+.ox .vt{display:flex}.ox .vt .btn{min-width:52px;padding:8px}.ox .vt .btn:first-child{border-radius:var(--r1) 0 0 var(--r1)}.ox .vt .btn+.btn{border-left:0;border-radius:0 var(--r1) var(--r1) 0}
+.ox .oxa{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.ox .oxa .btn{padding:8px 6px;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.ox .btn.link{align-self:flex-start}
+#copt{margin-top:4px}#copts .chips+.lab{margin-top:12px}
+.cprog{margin:10px 0 2px}
+.cpt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.88rem;margin-bottom:6px}.cpt b{font-family:var(--serif);font-weight:400;font-size:1.35rem;margin-right:2px}.cpt .nx{color:var(--muted);font-size:.82rem;text-align:right}
+.cprog .prog{height:6px}
+.cend{text-align:center;padding:18px 0 8px}.cend p{margin:0 0 10px;color:var(--ink2)}.cend .btn .n{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin-left:6px}
+.sgbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;padding:6px 8px 6px 12px;background:var(--sand);border-radius:var(--r3);font-size:.88rem}.sgbar .row{gap:4px}
+.cpa{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;margin-top:10px;background:var(--cream);border:1px solid var(--line);border-radius:var(--r4);padding:4px}
+.cpb>.cpa:first-child{margin-top:14px}.cpnx .btn{flex:none}
+.cpa .btn{border:0;background:transparent;min-height:62px}.cpa .btn small{display:block;font-size:.72rem;font-weight:500}
+.cpa .btn.done{background:color-mix(in srgb,var(--good) 10%,transparent);border-radius:var(--r3)}
+[data-theme=masters] .tick[aria-pressed=true]{background:var(--mg);border-color:var(--mg)}[data-theme=masters] .tick[aria-pressed=true] svg{stroke:var(--my)}
+[data-theme=masters] .cpt b{color:var(--mg)}
 [data-theme=masters]{
 --mg:#006747;--mg-d:#004e36;--my:#ffd200;
 --bone:#f4f6f1;--sand:#e3ebe0;--cream:#fff;
@@ -473,15 +509,15 @@ body.cpg-on{overflow:hidden}body.cpg-on #toast{z-index:60}
  <div class="stick">
   <input id="q" type="search" placeholder="Search course, town or region" aria-label="Search courses" autocomplete="off">
   <div class="scroll" id="fl1" role="group" aria-label="Show"></div>
-  <div class="scroll" id="fl2" role="group" aria-label="Province"></div>
  </div>
- <div class="meta"><span class="big"><b id="cnt">100</b> shown &middot; <b id="pc">0</b> played</span>
-  <span class="row"><select id="sort" aria-label="Sort" style="width:auto"><option value="rank">Rank</option><option value="name">Name A-Z</option><option value="town">Town A-Z</option></select>
-  <button class="btn" id="bView" aria-pressed="false">List</button></span></div>
- <div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+ <button class="btn lopt" id="copt" data-copt="1" aria-expanded="false" aria-controls="copts"></button>
+ <div class="lopts" id="copts" hidden>
+  <p class="lab">Province</p><div class="chips" id="fl2" role="group" aria-label="Province"></div>
+  <p class="lab">Sort by</p><div class="chips" id="csort" role="group" aria-label="Sort"></div>
+ </div>
  <div id="sugBar"></div>
+ <div id="cprog"></div>
 <div id="out"></div>
- <details class="panel" id="oth"><summary id="othT">Other SA courses</summary><p class="about" style="margin:8px 0">Courses outside the Top 100 (source: golfinfo.co.za directory). Search and province filters above apply. Rounds logged at these courses count for your league but do not tick the Top 100.</p><div id="othL"></div></details>
 </section>
 
 <section id="pM" class="pane">
@@ -632,22 +668,36 @@ function filtered(){
  const q=S.q.trim().toLowerCase();
  const r=D.filter(c=>(!S.prov||c.province===S.prov)&&(!q||(c.name+' '+c.town+' '+c.region+' '+c.province).toLowerCase().includes(q))&&(S.show==='all'||(S.show==='top'&&c.rank<=10)||(S.show==='wish'&&fav.has(c.rank))||(S.show==='played'&&played.has(c.rank))));
  const k=S.sort;r.sort((a,b)=>k==='rank'?a.rank-b.rank:a[k].localeCompare(b[k])||a.rank-b.rank);return r}
-function chipRow(el,items,cur,attr){el.innerHTML=items.map(i=>'<button class="chip" '+attr+'="'+esc(i[0])+'" aria-pressed="'+(cur===i[0])+'">'+esc(i[1])+(i[2]!=null?'<span class="n">'+i[2]+'</span>':'')+'</button>').join('');edges(el)}
+function chipRow(el,items,cur,attr){el.innerHTML=items.map(i=>'<button class="chip" '+attr+'="'+esc(i[0])+'" aria-pressed="'+(cur===i[0])+'">'+esc(i[1])+(i[2]!=null?'<span class="n">'+i[2]+'</span>':'')+'</button>').join('');
+ const on=el.querySelector('[aria-pressed=true]');if(on&&el.scrollWidth>el.clientWidth){const l=on.offsetLeft-el.offsetLeft;if(l+on.offsetWidth>el.scrollLeft+el.clientWidth||l<el.scrollLeft)el.scrollLeft=Math.max(0,l-16)}edges(el)}
 function edges(el){const f=()=>{el.classList.toggle('fl',el.scrollLeft>8);el.classList.toggle('fr',el.scrollLeft+el.clientWidth<el.scrollWidth-8)};if(!el._e){el._e=1;el.addEventListener('scroll',f,{passive:true})}requestAnimationFrame(f)}
 const provs=[...new Set(D.map(c=>c.province))].sort((a,b)=>D.filter(c=>c.province===b).length-D.filter(c=>c.province===a).length);
+const CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+/* One row per course: rank, name and place (opens the course page), one status line, and one action: the played tick. */
 function card(c){const pl=played.has(c.rank),fv=fav.has(c.rank),n=esc(c.name);
- return '<article class="card'+(pl?' played':'')+'"><div class="rank'+(c.rank<=10?' t10':'')+'"><span class="vh">Rank </span>'+c.rank+'</div><button class="cpl" data-cpg="'+c.rank+'"><span class="nm">'+n+'</span><span class="loc">'+esc(c.town)+' &middot; '+esc(c.province)+'</span></button><button class="star" data-f="'+c.rank+'" aria-pressed="'+fv+'" aria-label="Wish list: '+n+'">'+STAR+'</button>'+(pl?'<div class="st">&#10003; Played'+(playedOn[c.rank]?' '+dmy(playedOn[c.rank]):'')+'</div>':'')+'<div class="act"><button class="btn'+(pl?' done':'')+'" data-p="'+c.rank+'" aria-pressed="'+pl+'" aria-label="Played: '+n+'">'+(pl?'Played':'Mark played')+'</button><button class="btn" data-m="'+c.rank+'" aria-label="Show '+n+' on map">Map</button><a class="btn" target="_blank" rel="noopener" href="'+maps(c)+'" aria-label="Directions to '+n+' (opens Google Maps)">Directions</a><button class="btn more" data-more="'+c.rank+'" aria-expanded="false" aria-controls="mr'+c.rank+'" aria-label="More for '+n+'">&#8943;</button></div><div class="mrow" id="mr'+c.rank+'" hidden><button class="btn link" data-sg="'+c.rank+'">Suggest a correction</button></div></article>'}
+ const st=pl?'<span class="st ok">&#10003; Played'+(playedOn[c.rank]?' '+shortDay(playedOn[c.rank]):'')+'</span>':fv?'<span class="st wl">&#9733; On your wish list</span>':'';
+ return '<article class="card crow'+(pl?' played':'')+'"><div class="rank'+(c.rank<=10?' t10':'')+'"><span class="vh">Rank </span>'+c.rank+'</div><button class="cpl" data-cpg="'+c.rank+'"><span class="nm">'+n+'</span><span class="loc">'+esc(c.town)+' &middot; '+esc(c.province)+'</span>'+st+'</button><button class="tick" data-p="'+c.rank+'" aria-pressed="'+pl+'" aria-label="Played: '+n+'">'+CHK+'</button></article>'}
+const SORTS=[['rank','Rank'],['name','Name'],['town','Town']];
+const NEXTB=['p10','p25','p50','p100'];
+function progHtml(){const n=played.size,b=BADGES.find(x=>NEXTB.includes(x.id)&&n<x.n),left=b?b.n-n:0;
+ return '<div class="cprog"><div class="cpt"><span><b>'+n+'</b> of 100 played</span><span class="nx">'+(b?left+' more to '+esc(b.t):'The full Hundred. Done.')+'</span></div><div class="prog" role="progressbar" aria-label="Top 100 played" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+n+'"><i style="width:'+n+'%"></i></div></div>'}
+function endHtml(r){if(S.show!=='all'||S.q)return '';const left=100-played.size;
+ return '<div class="cend"><p><b>'+(S.prov?'That is every '+esc(S.prov)+' course in the Hundred.':'That is the Hundred.')+'</b>'+(S.prov?'':' '+(left?left+' to go.':'All played.'))+'</p><button class="btn" data-show="other">Browse other SA courses<span class="n">'+OTH.length+'</span></button></div>'}
+let copen=false;
+function renderCopt(n){const o=S.show==='other',sum=(n===100&&!S.prov&&!o?'All 100':n+(n===1?' course':' courses'))+(S.prov?' &middot; '+esc(S.prov):'')+' &middot; by '+(o?'votes':SORTS.find(x=>x[0]===S.sort)[1].toLowerCase());
+ $('csort').hidden=o;$('csort').previousElementSibling.hidden=o;
+ const t=$('copt');t.innerHTML='<span class="ls">'+sum+'</span><span class="lo">'+(S.prov?'Filtered':'Options')+ICON_CHEV+'</span>';t.setAttribute('aria-expanded',copen);$('copts').hidden=!copen}
 function render(){
  const r=filtered();
- $('cnt').textContent=r.length;$('pc').textContent=played.size;$('pbar').style.width=played.size+'%';
  chipRow($('fl1'),[['all','All'],['top','Top 10'],['wish','Wish list',fav.size],['played','Played',played.size]],S.show,'data-show');
  chipRow($('fl2'),[['','All provinces']].concat(provs.map(p=>[p,p,D.filter(c=>c.province===p).length])),S.prov,'data-prov');
- $('bView').textContent=S.view==='cards'?'List':'Cards';
+ chipRow($('csort'),SORTS,S.sort,'data-csort');
+ renderCopt(r.length);
+ $('cprog').innerHTML=S.show==='other'?'':progHtml();
  if(!r.length){
-  const msg=S.show==='wish'&&!S.q&&!S.prov?'Nothing on your wish list yet. Tap the star on any course to add it.':S.show==='played'&&!S.q&&!S.prov?'No courses ticked as played yet. Tap Mark played on a course you have walked.':'No courses match these filters.';
+  const msg=S.show==='wish'&&!S.q&&!S.prov?'Nothing on your wish list yet. Open a course and tap its star to add it.':S.show==='played'&&!S.q&&!S.prov?'No courses ticked as played yet. Tap the tick next to a course you have walked.':'No courses match these filters.';
   $('out').innerHTML='<div class="empty"><p>'+msg+'</p><button class="btn" data-clear="1">Show all 100 courses</button></div>';
- }else if(S.view==='cards')$('out').innerHTML='<div class="list">'+r.map(card).join('')+'</div>';
- else $('out').innerHTML='<table class="ltable">'+r.map(c=>'<tr><td class="r">'+c.rank+'</td><td class="nm"><button class="cpl" data-cpg="'+c.rank+'"><b>'+esc(c.name)+'</b><span class="s">'+esc(c.town)+', '+c.province+'</span></button></td><td style="text-align:right"><button class="btn" data-p="'+c.rank+'" aria-pressed="'+played.has(c.rank)+'">'+(played.has(c.rank)?'Played':'Mark')+'</button></td></tr>').join('')+'</table>';
+ }else $('out').innerHTML='<div class="list rows">'+r.map(card).join('')+'</div>'+endHtml(r);
  drawMap()}
 function icon(c){const k=played.has(c.rank)?'pl':c.rank<=10?'top':'';return L.divIcon({className:'',html:'<div class="pin"><i class="'+k+'">'+c.rank+'</i></div>',iconSize:[44,44],iconAnchor:[22,22]})}
 /* Map: one list of points, grouped into tappable clusters below CLZ so pins never pile up. */
@@ -711,9 +761,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.p){togglePlayedOrFav('p',+d.p)}
  else if(d.m){const c=D[+d.m-1];mapFocus={ll:[c.lat,c.lng],t:Date.now()+1500};showTab('M');if(map)map.setView([c.lat,c.lng],12,{animate:false})}
  else if(d.more){const m=$('mr'+d.more),o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o);if(o)m.querySelector('a,button').focus()}
- else if(d.show!==undefined){S.show=d.show;render()}
+ else if(d.show!==undefined){S.show=d.show;render();if(b.closest('.cend'))window.scrollTo(0,0)}
+ else if(d.csort){S.sort=d.csort;render()}
+ else if(d.copt){copen=!copen;renderCopt(filtered().length)}
  else if(d.prov!==undefined){S.prov=d.prov;render()}
- else if(d.clear){S.q='';$('q').value='';S.prov='';S.show='all';render()}
+ else if(d.clear){S.q='';$('q').value='';S.prov='';S.show='all';copen=false;render()}
  else if(d.ls){S.lsort=d.ls;renderLeague()}
  else if(d.rc){$('rcc').value=d.rc;$('cmsg').textContent=''}
  else if(d.dr){deleteRound(d.dr)}
@@ -787,8 +839,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.wlg){witClose();showTab('L')}
 });
 $('q').addEventListener('input',e=>{S.q=e.target.value;render()});
-$('sort').addEventListener('change',e=>{S.sort=e.target.value;render()});
-$('bView').onclick=()=>{S.view=S.view==='cards'?'list':'cards';render()};
 
 const myId=()=>me?me.id:null;
 const nameOf=id=>id===myId()?(prof?prof.display_name:'You'):(profs[id]?profs[id].display_name:'Golfer');
@@ -1604,7 +1654,7 @@ async function cpgLoad(rank){const seq=++cpgSeq;if(!sb||!me){cpgPaint();return}
   if(need.length){try{const s=await sb.storage.from('board').createSignedUrls(need,3600);(s.data||[]).forEach(x=>{if(x.signedUrl)purls[x.path]=x.signedUrl})}catch(e){}}}
  if(seq===cpgSeq&&cpgRank===rank)cpgPaint()}
 const andList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
-const CPI={ok:'<path d="M5 12l5 5L20 7"/>',bk:'<path d="M12 3v18M12 3l7 4-7 4"/><path d="M5 21h14"/>',dir:'<path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'};
+const CPI={ok:'<path d="M5 12l5 5L20 7"/>',bk:'<path d="M12 3v18M12 3l7 4-7 4"/><path d="M5 21h14"/>',dir:'<path d="M4 11l16-7-7 16-2-7z"/>',map:'<path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'};
 const cpIco=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+CPI[k]+'</svg>';
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const shortDay=iso=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||'');if(!m)return '';return (+m[3])+' '+MON[+m[2]-1]+(m[1]===todayStr().slice(0,4)?'':' '+m[1])};
@@ -1619,17 +1669,18 @@ function cpgPaint(){const rank=cpgRank,c=D[rank-1];if(!c)return;const n=esc(c.na
   '<div class="tb"><button class="btn" id="cpgX" data-cpgx="1" aria-label="Back to courses">&larr; Back</button><button class="star" data-f="'+rank+'" aria-pressed="'+fv+'" aria-label="Wish list: '+n+'">'+STAR+'</button></div>'+
   '<div class="ttl"><span class="rk"><b>'+rank+'</b>Golf Digest 2026'+(rank<=10?' &middot; Top 10':'')+'</span><h2 id="cpgName">'+n+'</h2><div class="meta"><span class="loc">'+esc(c.town)+' &middot; '+esc(c.province)+'</span>'+
   (hu?'<span class="cred">Photo &middot; '+esc(shortName(hp.user_id))+(hp.play_on?' &middot; '+shortDay(hp.play_on):'')+'</span>':'')+'</div></div></div>';
- h+='<div class="cpb"><div class="cpp"><button class="btn primary" data-cpglog="'+rank+'">Log a round here</button></div>'+
-  '<div class="cpa"><button class="btn'+(pl?' done':'')+'" data-p="'+rank+'" aria-pressed="'+pl+'">'+cpIco('ok')+(pl?'Played'+(playedOn[rank]?' '+shortDay(playedOn[rank]):''):'Mark played')+'</button>'+
-  '<button class="btn" data-cpgbk="'+rank+'">'+cpIco('bk')+'Plan a round</button>'+
+ h+='<div class="cpb">'+(L?'<div class="cpp"><button class="btn primary" data-cpglog="'+rank+'">Log a round here</button></div>':'')+
+  '<div class="cpa"><button class="btn'+(pl?' done':'')+'" data-p="'+rank+'" aria-pressed="'+pl+'">'+cpIco('ok')+(pl?'Played'+(playedOn[rank]?'<small>'+shortDay(playedOn[rank])+'</small>':''):'Mark played')+'</button>'+
+  (L?'<button class="btn" data-cpgbk="'+rank+'">'+cpIco('bk')+'Plan a round</button>':'')+
+  '<button class="btn" data-cpgmap="'+rank+'">'+cpIco('map')+'Map</button>'+
   '<a class="btn" target="_blank" rel="noopener" href="'+maps(c)+'" aria-label="Directions to '+n+' (opens Google Maps)">'+cpIco('dir')+'Directions</a></div>';
  if(L){const rs=rounds.filter(r=>r.course_rank===rank),best=rs.reduce((b,r)=>!b||r.points>b.points?r:b,null);
   const who=cpgPlayers?cpgPlayers.map(p=>p.user_id):null,nm=members.length;
   h+='<section class="cps"><p class="lbl">'+esc(L.name)+'</p><div class="cplg">';
   if(!who)h+='<p class="cpnote">Loading who has played here&hellip;</p>';
-  else{const shown=who.slice(0,3),rest=nm-shown.length;
-   const nl=who.length?(who.length>3?esc(who.slice(0,2).map(id=>String(nameOf(id)).split(/\s+/)[0]).join(', '))+' and '+(who.length-2)+' others':andList(who.map(id=>esc(who.length>1?String(nameOf(id)).split(/\s+/)[0]:nameOf(id))))):'';
-   h+='<div class="cpwho"><div class="cpavs">'+shown.map(cpAv).join('')+(rest>0?'<span class="cpav more" aria-hidden="true">+'+rest+'</span>':'')+'</div><p>'+
+  else{const shown=who.slice(0,4),rest=who.length-shown.length;
+   const nl=who.length?(who.length>3?esc(who.slice(0,2).map(shortName).join(', '))+' and '+(who.length-2)+' others':andList(who.map(id=>esc(shortName(id))))):'';
+   h+='<div class="cpwho">'+(who.length?'<div class="cpavs">'+shown.map(cpAv).join('')+(rest>0?'<span class="cpav more" aria-hidden="true">+'+rest+'</span>':'')+'</div>':'')+'<p>'+
     (who.length?nl+(who.length===1?' has':' have')+' played it':'Nobody here has played it yet')+'<br><span>'+who.length+' of '+nm+(nm===1?' member':' members')+'</span></p></div>'}
   const fx=[];if(best)fx.push(['Best Stableford',best.points+' &middot; '+esc(shortName(best.user_id))+(best.played_on?', '+shortDay(best.played_on):'')]);
   if(cpgFee)fx.push(['Green fee ('+cpgFee.n+(cpgFee.n===1?' report':' reports')+')','R'+cpgFee.fee.toLocaleString('en-ZA')]);
@@ -1646,6 +1697,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.cpg){e.preventDefault();cpgOpen(+d.cpg)}
  else if(d.cpgx){cpgClose()}
  else if(d.cpglog){const r=+d.cpglog;cpgClose();logAt(r)}
+ else if(d.cpgmap){const c=D[+d.cpgmap-1];cpgClose();if(c){if(S.show==='other'){S.show='all';render()}mapFocus={ll:[c.lat,c.lng],t:Date.now()+1500};showTab('M');if(map)map.setView([c.lat,c.lng],12,{animate:false})}}
  else if(d.cpgbk){const c=D[+d.cpgbk-1];cpgClose();if(c){openPanel('bpanel');$('bc').value=c.name}}
  else if(d.cpgjoin){cpgClose();showTab('L');const j=$('lJoin');if(j)j.open=true}
  else if(d.cpgph){const c=D[+d.cpgph-1];cpgClose();if(c){showTab('H');openPhotoForm(c.name)}}
@@ -2008,14 +2060,12 @@ function othBtns(o){
 }
 const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 function othRow(o){
- const i=OTH.indexOf(o),pl=o.k in oplay,wi=owish.has(o.k),n=esc(o.n),mp=o.la!=null;
- return '<article class="card oc'+(pl?' played':'')+'"><div class="nm">'+n+'</div><button class="star" data-owl="'+i+'" aria-pressed="'+wi+'" aria-label="Wish list: '+n+'">'+STAR+'</button><div class="loc">'+esc(o.p)+'</div>'+(pl?'<div class="st">&#10003; Played'+(oplay[o.k]?' '+esc(dmy(oplay[o.k])):'')+'</div>':'')+'<div class="act'+(mp?'':' nomap')+'">'+voteBtns(o)+'<button class="btn'+(pl?' done':'')+'" data-opl="'+i+'" aria-pressed="'+pl+'" aria-label="Played: '+n+'">'+(pl?'Played':'Mark played')+'</button>'+(mp?'<button class="btn ico" data-om="'+i+'" aria-label="Show '+n+' on map">'+PIN+'</button>':'')+'<button class="btn more" data-more="o'+i+'" aria-expanded="false" aria-controls="mro'+i+'" aria-label="More for '+n+'">&#8943;</button></div><div class="mrow" id="mro'+i+'" hidden><a class="btn link" target="_blank" rel="noopener" href="'+othMaps(o)+'">Directions</a><button class="btn link" data-osg="'+i+'">Suggest a correction</button></div></article>';
+ const i=OTH.indexOf(o),pl=o.k in oplay,wi=owish.has(o.k),n=esc(o.n),mp=o.la!=null,t=vtot[o.k]||{u:0,d:0};
+ const st=[pl?'<span class="ok">&#10003; Played'+(oplay[o.k]?' '+esc(shortDay(oplay[o.k])):'')+'</span>':'',wi?'<span class="wl">&#9733; Wish list</span>':'',t.u?'&#9650; '+t.u+(t.u===1?' vote':' votes'):''].filter(Boolean).join(' &middot; ');
+ return '<article class="card crow oc'+(pl?' played':'')+'"><button class="cpl" data-more="o'+i+'" aria-expanded="false" aria-controls="mro'+i+'"><span class="nm">'+n+'</span><span class="loc">'+esc(o.p)+ICON_CHEV+'</span>'+(st?'<span class="st">'+st+'</span>':'')+'</button><button class="tick" data-opl="'+i+'" aria-pressed="'+pl+'" aria-label="Played: '+n+'">'+CHK+'</button>'+
+  '<div class="mrow ox" id="mro'+i+'" hidden><div class="ovr"><span>Belongs in the Top 100?</span>'+voteBtns(o)+'</div><div class="oxa"><button class="btn" data-owl="'+i+'" aria-pressed="'+wi+'">'+(wi?'&#9733; On wish list':'&#9734; Wish list')+'</button>'+(mp?'<button class="btn" data-om="'+i+'">Map</button>':'')+'<a class="btn" target="_blank" rel="noopener" href="'+othMaps(o)+'" aria-label="Directions to '+n+' (opens Google Maps)">Directions</a></div><button class="btn link" data-osg="'+i+'">Suggest a correction</button></div></article>';
 }
 const i0=o=>OTH.indexOf(o);
-function othTop(){
- const r=OTH.filter(o=>net(o)>0).sort((a,b)=>net(b)-net(a)||a.n.localeCompare(b.n)).slice(0,5);
- return r.length?'<div class="panel"><b>Most recommended for the Top 100</b><table class="ltable">'+r.map(o=>'<tr><td class="nm"><b>'+esc(o.n)+'</b><span class="s">'+esc(o.p)+'</span></td><td style="text-align:right;font-weight:600">+'+net(o)+'</td></tr>').join('')+'</table></div>':'';
-}
 function renderOth(){
  const box=$('oth');if(!box)return;
  const hide=S.show!=='all';
@@ -2032,10 +2082,10 @@ render=function(){
  chipRow($('fl1'),[['all','All'],['top','Top 10'],['wish','Wish list',fav.size],['played','Played',played.size],['other','Other SA',OTH.length]],S.show,'data-show');
  if(S.show==='other'){
   loadVotes();
-  const r=othFiltered();$('cnt').textContent=r.length;
-  const oc=ocount(Object.keys(oplay),played.size),osum=sb&&me?'<div class="panel"><b>Beyond the Hundred</b><p class="about" style="margin:6px 0 0">'+oc.n+' of '+OTH.length+' played &middot; '+oc.prov+' of '+provs.length+' provinces &middot; '+oEarned(oc).length+' of '+OBADGES.length+' milestones'+(oNext(oc)?'. Next: '+esc(oNext(oc))+'.':'.')+' See your full passport on your profile.</p></div>':'';
+  const r=othFiltered();renderCopt(r.length);
+  const oc=ocount(Object.keys(oplay),played.size),nx=oNext(oc),osum=sb&&me?'<div class="cprog"><div class="cpt"><span><b>'+oc.n+'</b> of '+OTH.length+' played</span><span class="nx">'+(nx?esc(nx):oc.prov+' of '+provs.length+' provinces')+'</span></div><div class="prog" role="progressbar" aria-label="Other SA courses played" aria-valuemin="0" aria-valuemax="'+OTH.length+'" aria-valuenow="'+oc.n+'"><i style="width:'+Math.max(oc.n?1:0,Math.round(100*oc.n/OTH.length))+'%"></i></div></div>':'';
   const sub='<div class="scroll" id="osub" role="group" aria-label="Other courses">'+[['all','All'],['wish','Wish list',owish.size],['played','Played',Object.keys(oplay).length]].map(c=>'<button class="chip" data-osub="'+c[0]+'" aria-pressed="'+(osub===c[0])+'">'+c[1]+(c[2]!=null?'<span class="n">'+c[2]+'</span>':'')+'</button>').join('')+'</div>';
-  $('out').innerHTML=osum+sub+(osub==='all'?othTop():'')+(r.length?'<p class="about" style="margin:8px 0">Vote up the courses you think deserve a place in the Top 100. Sorted by votes, then A to Z. Played and wish list here are kept apart from your Top 100 progress.</p><div class="list">'+r.map(othRow).join('')+'</div>':'<div class="empty"><p>'+(osub==='wish'?'Nothing on your other-courses wish list yet.':osub==='played'?'No other courses marked as played yet.':'No other courses match these filters.')+'</p>'+(osub==='all'?'<button class="btn" data-clear="1">Show all</button>':'<button class="btn" data-osub="all">Show all other courses</button>')+'</div>');
+  $('out').innerHTML=osum+sub+(r.length?'<div class="list rows">'+r.map(othRow).join('')+'</div>':'<div class="empty"><p>'+(osub==='wish'?'Nothing on your other-courses wish list yet.':osub==='played'?'No other courses marked as played yet.':'No other courses match these filters.')+'</p>'+(osub==='all'?'<button class="btn" data-clear="1">Show all</button>':'<button class="btn" data-osub="all">Show all other courses</button>')+'</div>');
  }
  renderOth();
  mHead();
@@ -2064,7 +2114,6 @@ document.addEventListener('click',async e=>{
  const r=await sb.rpc('cast_course_vote',{p_key:o.k,p_vote:next});
  if(r.error){vtot[o.k]=bak;if(prev)vmine[o.k]=prev;else delete vmine[o.k];refresh();toast(/cast_course_vote|schema cache|404/i.test(r.error.message||'')?'Voting is not switched on yet.':errMsg(r.error))}
 });
-$('oth').addEventListener('toggle',renderOth);
 renderOth();
 
 async function tickOtherByName(name,date){
@@ -2165,7 +2214,7 @@ async function loadEdits(){
  renderSugBar()}
 function renderSugBar(){
  const b=$('sugBar');if(!b)return;
- b.innerHTML=sgIsAdmin?'<div class="panel" style="margin:8px 0"><b>Admin</b>: '+(sgPending.length?sgPending.length+' course correction'+(sgPending.length===1?'':'s')+' waiting':'no corrections waiting')+'<div class="act"><button class="btn" data-sgq="1">Review</button><button class="btn" data-sgad="1">Admins</button></div></div>':''}
+ b.innerHTML=sgIsAdmin?'<div class="sgbar"><span><b>Admin</b> &middot; '+(sgPending.length?sgPending.length+' correction'+(sgPending.length===1?'':'s')+' waiting':'no corrections waiting')+'</span><span class="row"><button class="btn link" data-sgad="1">Admins</button>'+(sgPending.length?'<button class="btn" data-sgq="1">Review</button>':'')+'</span></div>':''}
 function sgOpenModal(title,html,ff){
  if($('sug').hidden)sgFocus=document.activeElement;
  $('sugT').textContent=title;$('sugBody').innerHTML=html;$('sug').hidden=false;
