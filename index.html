@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-VkYo98KKJvauc2gf8/WQETtGiYs+cgUJtmFdYsw2t9Y=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-28wSPzt0GMghgdSwfUf0BB8CceGreZJb9KhWggQmnAI=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -253,8 +253,7 @@ input[type=text],input[type=number],input[type=date]{max-width:100%}
 .bgx.on{background:var(--sand);border-color:var(--good)}.bgx.on span{color:var(--good)}
 .cardimg{display:block;width:100%;height:auto;border:1px solid var(--line2);border-radius:var(--r3)}
 .cmc{font:400 1.5rem var(--serif);margin-top:6px}
-#shMine{border-bottom:1px solid var(--line2);margin-bottom:12px;padding-bottom:12px}
-#shMine details{margin:8px 0 0}#shMine summary{font-size:1.15rem;min-height:44px;display:flex;align-items:center}
+#shMine details.pgr{margin:0}#shMine summary{font-size:1.15rem;min-height:44px;display:flex;align-items:center}
 #shMine .set{margin-top:12px}
 #shMine input[type=file]{width:100%;min-height:44px;font-size:16px}
 .pcard{text-align:center;background:var(--cream);border:1px solid var(--line2);border-radius:var(--r3);padding:18px 14px;margin-bottom:14px}
@@ -270,6 +269,45 @@ input[type=text],input[type=number],input[type=date]{max-width:100%}
 .pfav div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid var(--line)}
 .pbl{margin:0 0 10px;font-size:.85rem}.pbl summary{min-height:44px;display:flex;align-items:center;color:var(--muted)}.pbr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}.pbr small{display:block;color:var(--muted)}.pbf{margin:0 0 14px}.pbf input{flex:1;min-width:0;min-height:44px;padding:10px 12px;background:var(--cream);border:1px solid var(--line2);border-radius:var(--r3);font-size:16px}
 .pfav span{color:var(--muted)}.pfav b{font-weight:500;text-align:right}
+.phero{display:flex;align-items:center;gap:14px;margin:4px 0 12px}
+.phero .avr{flex:0 0 auto;padding:4px}
+.phero .avp{width:80px;height:80px}
+.phero .avp0{font-size:2.2rem}
+.phi{min-width:0;flex:1}
+.phi .pnick{margin:0 0 2px}
+.pmeta{font-size:.9rem;color:var(--muted)}
+.pmeta b{font:600 .95rem var(--mono);color:var(--ink)}
+.pfv .muted,.pfv.muted{color:var(--muted)}
+.pfv{margin-top:4px;font-size:.85rem;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pquote{margin:0 0 14px;padding:10px 12px;background:var(--cream);border-left:3px solid var(--amber);border-radius:0 var(--r3) var(--r3) 0;font:400 1.1rem/1.3 var(--serif)}
+.pquote small{display:block;margin-top:4px;font:400 .78rem var(--sans,inherit);color:var(--muted)}
+.pact{display:flex;justify-content:center;width:100%;margin:0 0 14px}
+.pcard2{background:var(--cream);border:1px solid var(--line2);border-radius:var(--r4);padding:12px;margin:0 0 14px}
+.pcard2 .cprog{margin:0}
+.pcard2 .lab{margin:14px 0 8px}
+.ptiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.ptiles b{display:block;font:400 1.6rem/1.1 var(--serif)}
+.ptiles span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.ph2h{background:var(--ink);color:var(--bone);border-radius:var(--r4);padding:12px;margin:0 0 14px}
+.ph2h .lab{color:inherit;opacity:.75;margin:0 0 8px}
+.ph2h .ptiles span{color:inherit;opacity:.75}
+.ph2h .ptiles b{color:var(--amber)}
+.ph2h p{margin:8px 0 0;font-size:.82rem;opacity:.8}
+.pgl{border-top:1px solid var(--line)}
+.pgr{border-bottom:1px solid var(--line)}
+#sheet .pgr>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:52px;cursor:pointer;font:400 1.2rem/1.2 var(--serif);color:var(--ink)}
+.pgr>summary::-webkit-details-marker{display:none}
+.pgr .ls{flex:1;min-width:0}
+.pgr .lo{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font:400 .82rem var(--sans);text-align:right}
+.pgr .lo svg{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;transition:transform var(--t) var(--ease)}
+.pgr[open] .lo svg{transform:rotate(180deg)}
+.pgb{padding:0 0 14px}
+.pgb>.lab:first-child,.pgb>.sgrid:first-child{margin-top:0}
+.pself{margin:14px 0 0;font-size:.8rem}
+[data-theme=masters] .ph2h{background:var(--mg);color:#fff}
+[data-theme=masters] .ph2h .ptiles b{color:var(--my)}
+[data-theme=masters] .pquote{border-left-color:var(--my)}
+[data-theme=masters] .ptiles b{color:var(--mg)}
 .pcprev{display:block;width:160px;height:160px;border-radius:50%;object-fit:cover;margin:10px 0 0}
 [data-pcs][aria-pressed=true]{background:var(--ink);color:var(--cream)}
 #shMine input[type=text],#shMine input[type=number]{width:100%;min-height:44px;padding:10px 12px;background:var(--cream);border:1px solid var(--line2);border-radius:var(--r3);font-size:16px}
@@ -628,7 +666,7 @@ body.cpg-on{overflow:hidden}body.cpg-on #toast{z-index:60}
 <div id="cpg" role="dialog" aria-modal="true" aria-labelledby="cpgName" hidden></div>
 <div id="lbx" role="dialog" aria-modal="true" aria-label="Photo" hidden><button class="shbk" data-lbc="" aria-label="Close photo"></button><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure><div class="lbr"><button class="btn" id="lbclose" data-lbc="">Close</button><button class="btn" id="lbdel" data-pd="" hidden>Remove photo</button></div></div>
 <div id="wit" role="dialog" aria-modal="true" aria-labelledby="witT" hidden><button class="shbk" data-wx="1" aria-label="Close"></button><div class="shp"><div class="shh"><h2 id="witT"></h2></div><div id="witBody"></div></div></div>
-<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName" hidden><button class="shbk" data-close="" aria-label="Close profile"></button><div class="shp"><div class="shh"><h2 id="shName"></h2><button class="btn" id="shClose" data-close="">Close</button></div><div id="shMine" hidden><div id="shCard"></div><details class="set" id="pcEdit"><summary>Edit your player card</summary><label class="lab" for="pcfile" style="margin-top:12px">Photo</label><input id="pcfile" type="file" accept="image/*"><div id="pcpick" hidden><img id="pcimg" class="pcprev" alt="Preview of your portrait" width="160" height="160"><div class="row" style="margin-top:8px"><button class="btn" type="button" data-pcs="highlands" aria-pressed="true">Highlands</button><button class="btn" type="button" data-pcs="plain" aria-pressed="false">Plain photo</button></div></div><button class="btn link" id="pcrm" type="button" hidden>Remove photo</button><label class="lab" for="pcnick" style="margin-top:12px">Nickname</label><input id="pcnick" type="text" maxlength="24" autocomplete="off"><label class="lab" for="pcdrink" style="margin-top:12px">Favourite drink</label><input id="pcdrink" type="text" maxlength="40" autocomplete="off"><label class="lab" for="pcfav" style="margin-top:12px">Favourite course</label><input id="pcfav" type="text" maxlength="80" list="cl" autocomplete="off"><div class="fmsg" id="pcmsg" role="alert"></div><button class="btn primary" id="pcsave" type="button" style="margin-top:12px;width:100%">Save player card</button><p class="about" style="margin:8px 0 0">League mates can see your card. Your one-line bio is written by your mates, not by you. The Highlands look is made on your phone, the original photo is never uploaded.</p></details><details class="set"><summary>Settings and account</summary><div id="prefs"><div class="prow"><span class="pl" id="thmL"><b>Masters mode</b><small id="thmD">Augusta green, yellow and white. Saved on this phone.</small></span><button class="sw" id="thm" type="button" role="switch" aria-checked="false" aria-labelledby="thmL" aria-describedby="thmD"></button></div><div class="prow"><span class="pl" id="alL"><b id="alLab">Alerts on this phone</b><small id="alSub">Get a buzz when a mate pins a round, logs a match or joins your round.</small><span class="fmsg" id="almsg" role="alert"></span></span><button class="sw" id="alSw" type="button" role="switch" aria-checked="false" aria-labelledby="alLab" aria-describedby="alSub"></button></div></div><label class="lab" for="hcp" style="margin-top:12px">Your handicap index</label><div class="row"><input id="hcp" type="number" step="0.1" inputmode="decimal" placeholder="e.g. 14.2"><button class="btn" id="hsave">Save</button></div><div class="fmsg" id="hmsg" role="alert"></div><p class="about" style="margin:0">Optional. It shows next to your name and is saved with each round you log. League members can see it. Stableford points already account for it, so it does not change the rankings.</p><label class="lab" for="dn" style="margin-top:12px">Display name</label><div class="row"><input id="dn" type="text" maxlength="40" autocomplete="name"><button class="btn" id="dsave">Save</button></div><div class="fmsg" id="dmsg" role="alert"></div><div id="shLeague"></div><button class="btn" id="logout" style="margin-top:12px">Log out</button></details></div><div id="shBody"></div></div></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName" hidden><button class="shbk" data-close="" aria-label="Close profile"></button><div class="shp"><div class="shh"><h2 id="shName"></h2><button class="btn" id="shClose" data-close="">Close</button></div><div id="shBody"></div><div id="shMine" hidden><details class="pgr" id="pcEdit" data-pk="edit"><summary><span class="ls">Edit your player card</span><span class="lo">Photo, nickname, favourites<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="pgb"><label class="lab" for="pcfile" style="margin-top:12px">Photo</label><input id="pcfile" type="file" accept="image/*"><div id="pcpick" hidden><img id="pcimg" class="pcprev" alt="Preview of your portrait" width="160" height="160"><div class="row" style="margin-top:8px"><button class="btn" type="button" data-pcs="highlands" aria-pressed="true">Highlands</button><button class="btn" type="button" data-pcs="plain" aria-pressed="false">Plain photo</button></div></div><button class="btn link" id="pcrm" type="button" hidden>Remove photo</button><label class="lab" for="pcnick" style="margin-top:12px">Nickname</label><input id="pcnick" type="text" maxlength="24" autocomplete="off"><label class="lab" for="pcdrink" style="margin-top:12px">Favourite drink</label><input id="pcdrink" type="text" maxlength="40" autocomplete="off"><label class="lab" for="pcfav" style="margin-top:12px">Favourite course</label><input id="pcfav" type="text" maxlength="80" list="cl" autocomplete="off"><div class="fmsg" id="pcmsg" role="alert"></div><button class="btn primary" id="pcsave" type="button" style="margin-top:12px;width:100%">Save player card</button><p class="about" style="margin:8px 0 0">League mates can see your card. Your one-line bio is written by your mates, not by you. The Highlands look is made on your phone, the original photo is never uploaded.</p></div></details><details class="pgr" data-pk="set"><summary><span class="ls">Settings and account</span><span class="lo" id="setSum">Masters, alerts, handicap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="pgb"><div id="prefs"><div class="prow"><span class="pl" id="thmL"><b>Masters mode</b><small id="thmD">Augusta green, yellow and white. Saved on this phone.</small></span><button class="sw" id="thm" type="button" role="switch" aria-checked="false" aria-labelledby="thmL" aria-describedby="thmD"></button></div><div class="prow"><span class="pl" id="alL"><b id="alLab">Alerts on this phone</b><small id="alSub">Get a buzz when a mate pins a round, logs a match or joins your round.</small><span class="fmsg" id="almsg" role="alert"></span></span><button class="sw" id="alSw" type="button" role="switch" aria-checked="false" aria-labelledby="alLab" aria-describedby="alSub"></button></div></div><label class="lab" for="hcp" style="margin-top:12px">Your handicap index</label><div class="row"><input id="hcp" type="number" step="0.1" inputmode="decimal" placeholder="e.g. 14.2"><button class="btn" id="hsave">Save</button></div><div class="fmsg" id="hmsg" role="alert"></div><p class="about" style="margin:0">Optional. It shows next to your name and is saved with each round you log. League members can see it. Stableford points already account for it, so it does not change the rankings.</p><label class="lab" for="dn" style="margin-top:12px">Display name</label><div class="row"><input id="dn" type="text" maxlength="40" autocomplete="name"><button class="btn" id="dsave">Save</button></div><div class="fmsg" id="dmsg" role="alert"></div><div id="shLeague"></div><button class="btn" id="logout" style="margin-top:12px">Log out</button></div></details></div><p class="about pself" id="shFoot" hidden>Self-reported by the golfer.</p></div></div>
 <div id="sug" role="dialog" aria-modal="true" aria-labelledby="sugT" hidden><button class="shbk" data-sgx="1" aria-label="Close"></button><div class="shp"><div class="shh"><h2 id="sugT"></h2></div><div id="sugBody"></div></div></div>
 <div id="tour" role="dialog" aria-modal="true" aria-labelledby="tourh" hidden><div class="tnp"><div class="thead"><h2 id="tourh">Plan a tour</h2><button class="btn tcl" id="tclose" type="button" data-tclose="">Close</button></div><div class="tbar2"><button class="btn primary" type="button" data-tprint="1">Save as PDF</button><button class="btn" type="button" data-tshare="1">Share text</button><button class="btn" type="button" data-tai="1">Trip brief (AI)</button></div><details class="tedit" id="tedit"><summary id="tsum">Edit plan</summary><div id="tform"></div></details></div><div id="tdoc"></div></div><div id="toast" role="status"><span id="tmsg"></span><button id="tact"></button></div>
 <nav class="nav" aria-label="Sections">
@@ -1379,25 +1417,36 @@ function applyTheme(t){const m=t==='masters',r=document.documentElement;if(m)r.s
  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=m?'#006747':'#1a1812';$('thm').setAttribute('aria-checked',m?'true':'false')}
 applyTheme(curTheme);
 $('thm').onclick=()=>{curTheme=curTheme==='masters'?'':'masters';try{if(curTheme)localStorage.setItem(THK,curTheme);else localStorage.removeItem(THK)}catch(e){}applyTheme(curTheme);toast(curTheme?'Masters mode on.':'Masters mode off.')};
+const CHV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+let pOpen=new Set(),pUid=null;
+const pGrp=(k,t,m,b)=>'<details class="pgr" data-pk="'+k+'"'+(pOpen.has(k)?' open':'')+'><summary><span class="ls">'+t+'</span><span class="lo">'+m+CHV+'</span></summary><div class="pgb">'+b+'</div></details>';
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.pk&&d.closest&&d.closest('#sheet')){if(d.open)pOpen.add(d.dataset.pk);else pOpen.delete(d.dataset.pk)}},true);
 async function openProfile(uid){
  lastFocus=document.activeElement;const sh=$('sheet'),mine=uid===myId();sh.hidden=false;lconf=null;
+ if(uid!==pUid){pOpen=new Set();pUid=uid;document.querySelectorAll('#shMine details').forEach(d=>d.open=false)}
  $('shName').textContent=nameOf(uid);$('shBody').innerHTML='<p class="about">Loading...</p>';$('shClose').focus();
- $('shMine').hidden=!mine;
- if(mine){$('hcp').value=prof&&prof.handicap!=null?prof.handicap:'';$('dn').value=prof?prof.display_name:'';setMsg('hmsg','');setMsg('dmsg','');pcFillForm();refreshLeagueBox();renderAlerts();
-  $('shCard').innerHTML='<button class="btn primary" data-gc="1" style="width:100%">Share my Hundred card</button><button class="btn" data-gb="1" style="width:100%;margin-top:8px">Share my Beyond the Hundred card</button>'}
+ $('shMine').hidden=true;$('shFoot').hidden=true;
+ if(mine){$('hcp').value=prof&&prof.handicap!=null?prof.handicap:'';$('dn').value=prof?prof.display_name:'';setMsg('hmsg','');setMsg('dmsg','');pcFillForm();refreshLeagueBox();renderAlerts()}
  const r=await sb.from('played').select('course_rank,played_on').eq('user_id',uid);
  lastBioSubject=uid;const bios=await pcBios(uid);
  const orr=await sb.from('other_played').select('course_key,played_on').eq('user_id',uid);
  if(r.error){$('shBody').innerHTML='<div class="banner err" role="alert">Could not load this profile. Check your signal and try again.</div>';return}
- const rows=(r.data||[]).filter(x=>D[x.course_rank-1]).sort((a,b)=>a.course_rank-b.course_rank),a=stats()[uid]||{n:0,tot:0,best:0,wins:0,low:null},mp=mstats()[uid]||{pts:0,n:0},L=curLeague();
- $('shBody').innerHTML=pcardHtml(uid,rows.length,orr.error?0:(orr.data||[]).length,a,bios)+(L?'<p class="about" style="margin:0 0 12px">'+(mine?'Your profile':'Member of '+esc(L.name))+'. Round and match stats: '+seasonLabel().toLowerCase()+'.</p>':'')+
-  '<div class="sgrid"><div><b>'+rows.length+'</b><span>of 100 played</span></div><div><b>'+a.n+'</b><span>rounds</span></div><div><b>'+a.tot+'</b><span>points</span></div><div><b>'+(a.n?(a.tot/a.n).toFixed(1):'-')+'</b><span>average</span></div><div><b>'+a.wins+'</b><span>wins</span></div><div><b>'+(a.low==null?'-':a.low)+'</b><span>low gross</span></div><div><b>'+(hcpOf(uid)==null?'-':hcpOf(uid))+'</b><span>handicap</span></div><div><b>'+mp.pts+'</b><span>match pts</span></div><div><b>'+a.best+'</b><span>best round</span></div></div>'+
-  '<div class="prog" aria-hidden="true" style="margin:12px 0"><i style="width:'+rows.length+'%"></i></div>'+
-  h2hHtml(uid)+badgesHtml(new Set(rows.map(x=>x.course_rank)))+
-  '<div class="lab" style="margin-top:16px">Courses played</div>'+
-  (rows.length?'<table class="ltable">'+rows.map(x=>{const c=D[x.course_rank-1];return '<tr><td class="r">'+c.rank+'</td><td class="nm"><b>'+esc(c.name)+'</b><span class="s">'+esc(c.town)+', '+c.province+(x.played_on?' &middot; '+dmy(x.played_on):'')+'</span></td></tr>'}).join('')+'</table>':'<div class="empty"><p>No courses ticked yet.</p></div>')+
-  beyondHtml(orr.error?null:(orr.data||[]),rows.length)+
-  '<p class="about">Self-reported by the golfer.</p>';pcardFill()}
+ const rows=(r.data||[]).filter(x=>D[x.course_rank-1]).sort((a,b)=>a.course_rank-b.course_rank),a=stats()[uid]||{n:0,tot:0,best:0,wins:0,low:null},mp=mstats()[uid]||{pts:0,n:0},top=rows.length;
+ const set=new Set(rows.map(x=>x.course_rank)),earned=BADGES.filter(b=>b.cur(set)>=b.n).length,nb=BADGES.find(x=>NEXTB.includes(x.id)&&top<x.n);
+ const by=beyondHtml(orr.error?null:(orr.data||[]),top),on=lastBeyond?lastBeyond.c.n:0;
+ const t3=(v,l)=>'<div><b>'+v+'</b><span>'+l+'</span></div>';
+ $('shBody').innerHTML=pcardHtml(uid,bios)+
+  (mine?'<div id="shCard"><button class="btn primary pact" data-gc="1">Share my Hundred card</button></div>':'')+
+  h2hHtml(uid)+
+  '<div class="pcard2"><div class="cprog"><div class="cpt"><span><b>'+top+'</b> of 100 played</span><span class="nx">'+(nb?(nb.n-top)+' more to '+esc(nb.t):'The full Hundred. Done.')+'</span></div><div class="prog" role="progressbar" aria-label="Top 100 played" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+top+'"><i style="width:'+top+'%"></i></div></div>'+
+  '<div class="lab">'+esc(seasonLabel())+'</div><div class="ptiles">'+t3(a.n,a.n===1?'round':'rounds')+t3(a.n?(a.tot/a.n).toFixed(1):'-','avg points')+t3(a.wins,a.wins===1?'win':'wins')+'</div></div>'+
+  '<div class="pgl">'+
+  pGrp('stats','All season stats',a.n?'Best '+a.best+' pts':'No rounds yet','<div class="sgrid">'+t3(a.tot,'points')+t3(a.best,'best round')+t3(a.low==null?'-':a.low,'low gross')+t3(mp.pts,'match pts')+t3(mp.n,'matches')+t3(hcpOf(uid)==null?'-':hcpOf(uid),'handicap')+'</div>')+
+  pGrp('courses','Courses played',top+' of 100',top?'<table class="ltable">'+rows.map(x=>{const c=D[x.course_rank-1];return '<tr><td class="r">'+c.rank+'</td><td class="nm"><b>'+esc(c.name)+'</b><span class="s">'+esc(c.town)+', '+c.province+(x.played_on?' &middot; '+dmy(x.played_on):'')+'</span></td></tr>'}).join('')+'</table>':'<p class="about" style="margin:0">No courses ticked yet.</p>')+
+  pGrp('miles','Milestones',earned+' of '+BADGES.length+' earned',badgesHtml(set))+
+  (by?pGrp('beyond','Beyond the Hundred',on+' played',by+(mine?'<button class="btn" data-gb="1" style="width:100%;margin-top:12px">Share my Beyond the Hundred card</button>':'')):'')+
+  pcBioHtml(uid,bios)+'</div>';
+ $('shMine').hidden=!mine;$('shFoot').hidden=false;pcardFill()}
 function closeProfile(){lconf=null;$('sheet').hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeProfile()});
 
@@ -1716,7 +1765,7 @@ const BADGES=[
 const earnedIds=s=>BADGES.filter(b=>b.cur(s)>=b.n).map(b=>b.id);
 function badgeGain(before,after){const had=new Set(earnedIds(before)),g=BADGES.filter(b=>!had.has(b.id)&&b.cur(after)>=b.n);return g.length?g[0].t:''}
 function badgesHtml(s){
- return '<div class="lab" style="margin-top:16px">Milestones</div><div class="bdgs">'+BADGES.map(b=>{const c=Math.min(b.cur(s),b.n),ok=c>=b.n;
+ return '<div class="bdgs">'+BADGES.map(b=>{const c=Math.min(b.cur(s),b.n),ok=c>=b.n;
   return '<div class="bgx'+(ok?' on':'')+'"><b>'+esc(b.t)+'</b><span>'+(ok?'Earned':c+' of '+b.n)+'</span><small>'+esc(b.d)+'</small></div>'}).join('')+'</div>'}
 
 function h2hHtml(uid){
@@ -1730,9 +1779,8 @@ function h2hHtml(uid){
  const st=stats(),a=st[mid]||{n:0,tot:0},b=st[uid]||{n:0,tot:0},nm=esc(nameOf(uid));
  const avg=x=>x.n?(x.tot/x.n).toFixed(1):'-';
  const none=!(w+h+l+rw+rt+rl);
- return '<div class="lab" style="margin-top:16px">You vs '+nm+' ('+esc(seasonLabel().toLowerCase())+')</div>'+
-  '<div class="sgrid" style="margin-top:4px"><div><b>'+w+'-'+h+'-'+l+'</b><span>matches W-H-L</span></div><div><b>'+rw+'-'+rt+'-'+rl+'</b><span>same-day rounds</span></div><div><b>'+avg(a)+' v '+avg(b)+'</b><span>avg points</span></div></div>'+
-  (none?'<p class="about" style="margin:8px 0 0">No matches or shared rounds yet. Log a match against '+nm+' to start the rivalry.</p>':'<p class="about" style="margin:8px 0 0">Same-day rounds compare Stableford points at the same course on the same date. Your result first.</p>')}
+ return '<div class="ph2h"><div class="lab">You vs '+esc(shortName(uid))+' &middot; '+esc(seasonLabel().toLowerCase())+'</div><div class="ptiles"><div><b>'+w+'-'+h+'-'+l+'</b><span>matches W-H-L</span></div><div><b>'+rw+'-'+rt+'-'+rl+'</b><span>shared rounds</span></div><div><b>'+avg(a)+'</b><span>your avg v '+avg(b)+'</span></div></div>'+
+  (none?'<p>No matches or shared rounds yet. Log a match against '+esc(shortName(uid))+' to start the rivalry.</p>':'')+'</div>'}
 
 /* Hundred card */
 let cardBlob=null,cardUrl='',cardText='',cardKind='';
@@ -1781,7 +1829,7 @@ async function cardPortrait(){cardAv=null;
   cardAv=await new Promise(ok=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>ok(im);im.onerror=()=>ok(null);setTimeout(()=>ok(null),5000);im.src=u})}catch(err){cardAv=null}}
 const ordinal=n=>{const t=n%100,s=['th','st','nd','rd'];return n+(s[(t-20)%10]||s[t]||s[0])};
 async function makeCard(kind){cardKind=kind||'';
- const area=$('shCard');if(!area)return;area.innerHTML='<p class="about">Making your card...</p>';
+ const area=$('shCard');if(!area)return;area.innerHTML='<p class="about">Making your card...</p>';area.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
  try{if(document.fonts&&document.fonts.load){await Promise.race([Promise.all([document.fonts.load('400 64px "Instrument Serif"'),document.fonts.load('600 40px "JetBrains Mono"'),document.fonts.load('500 30px Geist')]),new Promise(r=>setTimeout(r,1500))])}}catch(e){}
  try{
   await cardPortrait();
@@ -1849,21 +1897,20 @@ const pcUrls={};let pcBlobs=null,pcStyle='highlands',pcPrevUrls=[],pcBusy=false;
 const pcOf=uid=>uid===myId()?prof:profs[uid];
 function pcLine(k,v){return v?'<div><span>'+k+'</span><b>'+esc(v)+'</b></div>':''}
 function pcBioHtml(uid,bios){
- const mine=uid===myId(),my=bios.find(b=>b.author_id===myId()),own=iOwn();
- let h='';
- if(bios.length){h+='<details class="pbl"><summary>'+bios.length+(bios.length===1?' line':' lines')+' from mates</summary>'+bios.map(b=>'<div class="pbr"><span>'+esc(b.line)+'<small>'+esc(nameOf(b.author_id))+'</small></span>'+((b.author_id===myId()||own)?'<button class="btn link" data-pbd="'+esc(b.author_id)+'" aria-label="Remove this line">Remove</button>':'')+'</div>').join('')+'</details>'}
- if(!mine)h+='<div class="pbf"><label class="lab" for="pbin">'+(my?'Your line about ':'Say something about ')+esc(nameOf(uid))+'</label><div class="row"><input id="pbin" type="text" maxlength="140" autocomplete="off" placeholder="One line. Keep it mates on and off the course." value="'+esc(my?my.line:'')+'"><button class="btn" data-pbs="'+esc(uid)+'">Save</button></div><div class="fmsg" id="pbmsg" role="alert"></div></div>';
- else if(!bios.length)h+='<p class="about" style="margin:10px 0 0">Your one-line bio is written by your mates. It shows here once someone adds one.</p>';
- return h}
-function pcardHtml(uid,top,oth,a,bios){bios=bios||[];
- const p=pcOf(uid)||{},ini=(nameOf(uid)||'?').trim().charAt(0).toUpperCase();
- const hc=p.handicap!=null?p.handicap:'-';
- return '<div class="pcard"><span class="avr">'+(p.avatar_path?'<img class="avp" data-av="'+esc(p.avatar_path)+'" data-at="'+esc(p.avatar_at||'')+'" alt="Portrait of '+esc(nameOf(uid))+'" width="132" height="132">':'<span class="avp avp0" aria-hidden="true">'+esc(ini)+'</span>')+'</span>'+
-  (p.nickname?'<div class="pnick">&ldquo;'+esc(p.nickname)+'&rdquo;</div>':'')+
-  '<div class="pnm">'+esc(nameOf(uid))+'</div>'+(bios.length?'<p class="pbio">'+esc(bios[0].line)+'</p>':'')+
-  '<div class="pst"><span>HC <b>'+hc+'</b></span><span>Top 100 <b>'+top+'</b></span><span>Off-list <b>'+oth+'</b></span><span>Wins <b>'+(a?a.wins:0)+'</b></span></div>'+
-  ((p.fav_drink||p.fav_course||(a&&a.low!=null))?'<div class="pfav">'+pcLine('Drink',p.fav_drink)+pcLine('Fav course',p.fav_course)+pcLine('Low gross',a&&a.low!=null?String(a.low):'')+'</div>':'')+
-  (uid===myId()&&!(p.nickname||p.avatar_path||p.fav_drink||p.fav_course)?'<p class="about" style="margin:10px 0 0">Add a photo and a few favourites under Edit your player card.</p>':'')+'</div>'+pcBioHtml(uid,bios)}
+ const mine=uid===myId(),my=bios.find(b=>b.author_id===myId()),own=iOwn(),sn=esc(shortName(uid));
+ let h=bios.map(b=>'<div class="pbr"><span>'+esc(b.line)+'<small>'+esc(shortName(b.author_id))+'</small></span>'+((b.author_id===myId()||own)?'<button class="btn link" data-pbd="'+esc(b.author_id)+'" aria-label="Remove this line">Remove</button>':'')+'</div>').join('');
+ if(!mine)h+='<div class="pbf"'+(bios.length?' style="margin-top:12px"':'')+'><label class="lab" for="pbin">'+(my?'Your line about ':'Say something about ')+sn+'</label><div class="row"><input id="pbin" type="text" maxlength="140" autocomplete="off" placeholder="One line. Keep it mates on and off the course." value="'+esc(my?my.line:'')+'"><button class="btn" data-pbs="'+esc(uid)+'">Save</button></div><div class="fmsg" id="pbmsg" role="alert"></div></div>';
+ else if(!bios.length)h+='<p class="about" style="margin:0">Your one-line bio is written by your mates. It shows on your card once someone adds one.</p>';
+ return pGrp('bios','Lines from mates',bios.length?bios.length+(bios.length===1?' line':' lines'):(mine?'None yet':'Write the first'),h)}
+function pcardHtml(uid,bios){bios=bios||[];
+ const p=pcOf(uid)||{},ini=(nameOf(uid)||'?').trim().charAt(0).toUpperCase(),hc=hcpOf(uid),L=curLeague(),mine=uid===myId();
+ const fv=(k,v)=>v?'<div class="pfv"><span class="muted">'+k+'</span> '+esc(v)+'</div>':'';
+ return '<div class="phero"><span class="avr">'+(p.avatar_path?'<img class="avp" data-av="'+esc(p.avatar_path)+'" data-at="'+esc(p.avatar_at||'')+'" alt="Portrait of '+esc(nameOf(uid))+'" width="80" height="80">':'<span class="avp avp0" aria-hidden="true">'+esc(ini)+'</span>')+'</span>'+
+  '<div class="phi">'+(p.nickname?'<div class="pnick">&ldquo;'+esc(p.nickname)+'&rdquo;</div>':'')+
+  '<div class="pmeta">'+(hc!=null?'hcp <b>'+hc+'</b>':'No handicap')+(L?' &middot; '+esc(L.name):'')+'</div>'+
+  fv('Drink',p.fav_drink)+fv('Fav course',p.fav_course)+
+  (mine&&!(p.nickname||p.avatar_path||p.fav_drink||p.fav_course)?'<div class="pfv muted">Add a photo under Edit your player card.</div>':'')+'</div></div>'+
+  (bios.length?'<p class="pquote">&ldquo;'+esc(bios[0].line)+'&rdquo;<small>'+esc(shortName(bios[0].author_id))+'</small></p>':'')}
 async function pcardFill(){
  const imgs=[...document.querySelectorAll('#shBody img[data-av]')];
  for(const im of imgs){const key=im.dataset.av+'|'+im.dataset.at;
@@ -1996,7 +2043,7 @@ function beyondHtml(rows,top){
  const keys=rows.map(r=>r.course_key),c=ocount(keys,top),e=oEarned(c).length;
  const list=rows.filter(r=>OBYK[r.course_key]).sort((a,b)=>OBYK[a.course_key].n.localeCompare(OBYK[b.course_key].n));
  lastBeyond={keys,c,name:''};
- return '<div class="lab" style="margin-top:24px">Beyond the Hundred</div>'+
+ return ''+
   '<div class="sgrid"><div><b>'+c.n+'</b><span>off-list played</span></div><div><b>'+c.prov+'/'+provs.length+'</b><span>provinces</span></div><div><b>'+e+'/'+OBADGES.length+'</b><span>milestones</span></div></div>'+
   '<div class="prog" aria-hidden="true" style="margin:12px 0"><i style="width:'+Math.round(c.n/OTH.length*100)+'%"></i></div>'+
   (oNext(c)?'<p class="about" style="margin:0 0 8px">Next: '+esc(oNext(c))+'.</p>':'')+
