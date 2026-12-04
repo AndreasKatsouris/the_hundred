@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ytWe0a/nQ8+Oh8N8tl1LggQdxVks7Y0qPetP8BQ3L6E=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Kzt7Kz74oGiBRO2Fq8MhGyZgm2P2fRCjbhBx7R5Ty2M=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -199,6 +199,9 @@ input[type=text],input[type=number],input[type=date]{max-width:100%}
 #shMine{border-bottom:1px solid var(--line2);margin-bottom:12px;padding-bottom:12px}
 #shMine details{margin:8px 0 0}#shMine summary{font-size:1.15rem;min-height:44px;display:flex;align-items:center}
 #shMine .set{margin-top:12px}
+#prefs{margin:12px 0 4px;padding-bottom:4px;border-bottom:1px solid var(--line2)}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:4px 0}.prow b{display:block;font-size:1rem}.prow small{display:block;color:var(--muted);font-size:.82rem;margin-top:2px;overflow-wrap:anywhere}
+.sw{flex:none;position:relative;width:52px;height:32px;border-radius:16px;border:1px solid var(--line2);background:var(--sand);cursor:pointer;padding:0;transition:background .15s}.sw span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .15s}.sw[aria-checked=true]{background:var(--good);border-color:var(--good)}.sw[aria-checked=true] span{transform:translateX(20px)}.sw:disabled{opacity:.5;cursor:default}.sw:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 #shMine input[type=file]{width:100%;min-height:44px;font-size:16px}
 .pcard{text-align:center;background:var(--cream);border:1px solid var(--line2);border-radius:var(--r3);padding:18px 14px;margin-bottom:14px}
 .avr{display:inline-block;padding:6px;border-radius:50%;background:repeating-linear-gradient(90deg,rgba(31,74,58,.55) 0 10px,rgba(35,47,92,.55) 10px 20px,rgba(154,42,42,.6) 20px 22px,transparent 22px 30px),repeating-linear-gradient(0deg,#1f4a3a 0 10px,#232f5c 10px 20px,#9a2a2a 20px 22px,#1f4a3a 22px 30px)}
@@ -482,7 +485,7 @@ body.cpg-on{overflow:hidden}body.cpg-on #toast{z-index:60}
 <div id="cpg" role="dialog" aria-modal="true" aria-labelledby="cpgName" hidden></div>
 <div id="lbx" role="dialog" aria-modal="true" aria-label="Photo" hidden><button class="shbk" data-lbc="" aria-label="Close photo"></button><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure><button class="btn" id="lbclose" data-lbc="">Close</button></div>
 <div id="wit" role="dialog" aria-modal="true" aria-labelledby="witT" hidden><button class="shbk" data-wx="1" aria-label="Close"></button><div class="shp"><div class="shh"><h2 id="witT"></h2></div><div id="witBody"></div></div></div>
-<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName" hidden><button class="shbk" data-close="" aria-label="Close profile"></button><div class="shp"><div class="shh"><h2 id="shName"></h2><button class="btn" id="shClose" data-close="">Close</button></div><div id="shMine" hidden><div id="shCard"></div><details class="set" id="pcEdit"><summary>Edit your player card</summary><label class="lab" for="pcfile" style="margin-top:12px">Photo</label><input id="pcfile" type="file" accept="image/*"><div id="pcpick" hidden><img id="pcimg" class="pcprev" alt="Preview of your portrait" width="160" height="160"><div class="row" style="margin-top:8px"><button class="btn" type="button" data-pcs="highlands" aria-pressed="true">Highlands</button><button class="btn" type="button" data-pcs="plain" aria-pressed="false">Plain photo</button></div></div><button class="btn link" id="pcrm" type="button" hidden>Remove photo</button><label class="lab" for="pcnick" style="margin-top:12px">Nickname</label><input id="pcnick" type="text" maxlength="24" autocomplete="off"><label class="lab" for="pcdrink" style="margin-top:12px">Favourite drink</label><input id="pcdrink" type="text" maxlength="40" autocomplete="off"><label class="lab" for="pcfav" style="margin-top:12px">Favourite course</label><input id="pcfav" type="text" maxlength="80" list="cl" autocomplete="off"><div class="fmsg" id="pcmsg" role="alert"></div><button class="btn primary" id="pcsave" type="button" style="margin-top:12px;width:100%">Save player card</button><p class="about" style="margin:8px 0 0">League mates can see your card. Your one-line bio is written by your mates, not by you. The Highlands look is made on your phone, the original photo is never uploaded.</p></details><details class="set"><summary>Settings and account</summary><label class="lab" for="hcp" style="margin-top:12px">Your handicap index</label><div class="row"><input id="hcp" type="number" step="0.1" inputmode="decimal" placeholder="e.g. 14.2"><button class="btn" id="hsave">Save</button></div><div class="fmsg" id="hmsg" role="alert"></div><p class="about" style="margin:0">Optional. It shows next to your name and is saved with each round you log. League members can see it. Stableford points already account for it, so it does not change the rankings.</p><label class="lab" for="dn" style="margin-top:12px">Display name</label><div class="row"><input id="dn" type="text" maxlength="40" autocomplete="name"><button class="btn" id="dsave">Save</button></div><div class="fmsg" id="dmsg" role="alert"></div><div id="shLeague"></div><button class="btn" id="logout" style="margin-top:12px">Log out</button></details></div><div id="shBody"></div></div></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName" hidden><button class="shbk" data-close="" aria-label="Close profile"></button><div class="shp"><div class="shh"><h2 id="shName"></h2><button class="btn" id="shClose" data-close="">Close</button></div><div id="shMine" hidden><div id="shCard"></div><details class="set" id="pcEdit"><summary>Edit your player card</summary><label class="lab" for="pcfile" style="margin-top:12px">Photo</label><input id="pcfile" type="file" accept="image/*"><div id="pcpick" hidden><img id="pcimg" class="pcprev" alt="Preview of your portrait" width="160" height="160"><div class="row" style="margin-top:8px"><button class="btn" type="button" data-pcs="highlands" aria-pressed="true">Highlands</button><button class="btn" type="button" data-pcs="plain" aria-pressed="false">Plain photo</button></div></div><button class="btn link" id="pcrm" type="button" hidden>Remove photo</button><label class="lab" for="pcnick" style="margin-top:12px">Nickname</label><input id="pcnick" type="text" maxlength="24" autocomplete="off"><label class="lab" for="pcdrink" style="margin-top:12px">Favourite drink</label><input id="pcdrink" type="text" maxlength="40" autocomplete="off"><label class="lab" for="pcfav" style="margin-top:12px">Favourite course</label><input id="pcfav" type="text" maxlength="80" list="cl" autocomplete="off"><div class="fmsg" id="pcmsg" role="alert"></div><button class="btn primary" id="pcsave" type="button" style="margin-top:12px;width:100%">Save player card</button><p class="about" style="margin:8px 0 0">League mates can see your card. Your one-line bio is written by your mates, not by you. The Highlands look is made on your phone, the original photo is never uploaded.</p></details><details class="set"><summary>Settings and account</summary><div id="prefs"><div class="prow"><div><b id="alLab">Alerts on this phone</b><small id="alSub">Get a buzz when a mate pins a round, logs a match or joins your round.</small></div><button type="button" class="sw" id="alSw" role="switch" aria-checked="false" aria-labelledby="alLab" aria-describedby="alSub"><span></span></button></div><div class="fmsg" id="almsg" role="alert"></div></div><label class="lab" for="hcp" style="margin-top:12px">Your handicap index</label><div class="row"><input id="hcp" type="number" step="0.1" inputmode="decimal" placeholder="e.g. 14.2"><button class="btn" id="hsave">Save</button></div><div class="fmsg" id="hmsg" role="alert"></div><p class="about" style="margin:0">Optional. It shows next to your name and is saved with each round you log. League members can see it. Stableford points already account for it, so it does not change the rankings.</p><label class="lab" for="dn" style="margin-top:12px">Display name</label><div class="row"><input id="dn" type="text" maxlength="40" autocomplete="name"><button class="btn" id="dsave">Save</button></div><div class="fmsg" id="dmsg" role="alert"></div><div id="shLeague"></div><button class="btn" id="logout" style="margin-top:12px">Log out</button></details></div><div id="shBody"></div></div></div>
 <div id="sug" role="dialog" aria-modal="true" aria-labelledby="sugT" hidden><button class="shbk" data-sgx="1" aria-label="Close"></button><div class="shp"><div class="shh"><h2 id="sugT"></h2></div><div id="sugBody"></div></div></div>
 <div id="tour" role="dialog" aria-modal="true" aria-labelledby="tourh" hidden><div class="tnp"><div class="thead"><h2 id="tourh">Plan a tour</h2><button class="btn tcl" id="tclose" type="button" data-tclose="">Close</button></div><div class="tbar2"><button class="btn primary" type="button" data-tprint="1">Save as PDF</button><button class="btn" type="button" data-tshare="1">Share text</button><button class="btn" type="button" data-tai="1">Trip brief (AI)</button></div><details class="tedit" id="tedit"><summary id="tsum">Edit plan</summary><div id="tform"></div></details></div><div id="tdoc"></div></div><div id="toast" role="status"><span id="tmsg"></span><button id="tact"></button></div>
 <nav class="nav" aria-label="Sections">
@@ -755,7 +758,7 @@ async function enter(user){
  prof=p.data;
  await loadMine();await loadEdits();
  showAuth(false);document.body.classList.remove('gate');
- linkSent=false;$('aCode').value='';render();renderLeague();await consumePendingJoin();await openPendingBooking();await handlePendingWitness()}
+ linkSent=false;$('aCode').value='';render();renderLeague();await consumePendingJoin();await openPendingBooking();await openPendingLeague();await handlePendingWitness();syncAlerts()}
 async function loadMine(){
  const [pl,wl,ms]=await Promise.all([sb.from('played').select('course_rank,played_on').eq('user_id',me.id),sb.from('wishlist').select('course_rank').eq('user_id',me.id),sb.from('league_members').select('league_id,role').eq('user_id',me.id)]);
  played=new Set((pl.data||[]).map(r=>r.course_rank));playedOn={};(pl.data||[]).forEach(r=>{if(r.played_on)playedOn[r.course_rank]=r.played_on});
@@ -1111,7 +1114,7 @@ $('cgo').onclick=async()=>{
  if(r.error){setMsg('cmsg2',errMsg(r.error),$('cn'));return}
  setMsg('cmsg2','',$('cn'));$('cn').value='';try{localStorage.setItem('hundredLeague',r.data)}catch(e){}
  await loadMine();curL=r.data;await loadLeague();renderLeague();toast('League created. Share the invite code.')};
-$('logout').onclick=async()=>{if(sb)await sb.auth.signOut()};
+$('logout').onclick=async()=>{if(sb){await alertsOffQuiet();await sb.auth.signOut()}};
 $('aVerify').onclick=verifyCode;
 $('aCode').addEventListener('input',()=>$('aCode').removeAttribute('aria-invalid'));
 
@@ -1149,7 +1152,7 @@ async function openProfile(uid){
  lastFocus=document.activeElement;const sh=$('sheet'),mine=uid===myId();sh.hidden=false;lconf=null;
  $('shName').textContent=nameOf(uid);$('shBody').innerHTML='<p class="about">Loading...</p>';$('shClose').focus();
  $('shMine').hidden=!mine;
- if(mine){$('hcp').value=prof&&prof.handicap!=null?prof.handicap:'';$('dn').value=prof?prof.display_name:'';setMsg('hmsg','');setMsg('dmsg','');pcFillForm();refreshLeagueBox();
+ if(mine){$('hcp').value=prof&&prof.handicap!=null?prof.handicap:'';$('dn').value=prof?prof.display_name:'';setMsg('hmsg','');setMsg('dmsg','');pcFillForm();refreshLeagueBox();renderAlerts();
   $('shCard').innerHTML='<button class="btn primary" data-gc="1" style="width:100%">Share my Hundred card</button><button class="btn" data-gb="1" style="width:100%;margin-top:8px">Share my Beyond the Hundred card</button>'}
  const r=await sb.from('played').select('course_rank,played_on').eq('user_id',uid);
  lastBioSubject=uid;const bios=await pcBios(uid);
@@ -2264,6 +2267,41 @@ async function tourAi(){
  if(btn){btn.disabled=false;btn.textContent='Write the trip brief (AI)'}
  if(msg)toast(msg)}
 
+// Phone push alerts (service worker + Web Push). Per phone: the switch subscribes or unsubscribes this device.
+const PUSH_FN=()=>CFG.supabaseUrl+'/functions/v1/push-notify';
+const isIOS=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+let swReg=null,alBusy=false;
+function swReady(){if(!('serviceWorker' in navigator))return Promise.resolve(null);if(!swReg)swReg=navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>null);return swReg}
+const u8=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);const b=atob(s),o=new Uint8Array(b.length);for(let i=0;i<b.length;i++)o[i]=b.charCodeAt(i);return o};
+async function pushSub(){const r=await swReady();if(!r||!r.pushManager)return null;try{return await r.pushManager.getSubscription()}catch(e){return null}}
+function saveSub(s){const j=s.toJSON();return sb.rpc('save_push_subscription',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_ua:navigator.userAgent.slice(0,300)})}
+async function renderAlerts(){const sw=$('alSw');if(!sw)return;
+ if(!pushOK()){sw.disabled=true;sw.setAttribute('aria-checked','false');$('alSub').textContent=isIOS()&&!standalone()?'On iPhone, add The Hundred to your Home Screen first (Share, then Add to Home Screen). Open it from there and switch alerts on.':'This browser cannot show alerts. Use Chrome on Android, or the Home Screen app on iPhone.';return}
+ const s=await pushSub(),on=!!s&&Notification.permission==='granted';
+ sw.disabled=alBusy;sw.setAttribute('aria-checked',on?'true':'false');
+ $('alSub').textContent=Notification.permission==='denied'?'Alerts are blocked for this app. Allow notifications for it in your phone settings, then come back here.':'Get a buzz when a mate pins a round, logs a match or joins your round.'}
+async function alertsOn(){
+ const perm=await Notification.requestPermission();
+ if(perm!=='granted')return setMsg('almsg',perm==='denied'?'Alerts are blocked. Allow notifications for The Hundred in your phone settings.':'Alerts stay off until you allow them.');
+ let key='';try{const r=await fetch(PUSH_FN());const j=await r.json();key=j.publicKey||''}catch(e){}
+ if(!key)return setMsg('almsg','Alerts are not switched on yet. The push setup still needs to be finished.');
+ const reg=await swReady();if(!reg)return setMsg('almsg','Could not start alerts on this phone. Reopen the app and try again.');
+ await navigator.serviceWorker.ready;
+ let s=await reg.pushManager.getSubscription();
+ if(!s){try{s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(key)})}catch(e){const old=await reg.pushManager.getSubscription();if(old)await old.unsubscribe().catch(()=>{});s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(key)})}}
+ const r=await saveSub(s);
+ if(r.error){await s.unsubscribe().catch(()=>{});return setMsg('almsg',/function|schema cache|does not exist/i.test(r.error.message||'')?'Alerts are not switched on yet. The latest database update still needs to run.':errMsg(r.error))}
+ toast('Alerts on for this phone.')}
+async function alertsOffQuiet(){try{const s=await pushSub();if(!s)return;if(sb&&me)await sb.rpc('remove_push_subscription',{p_endpoint:s.endpoint});await s.unsubscribe()}catch(e){}}
+async function syncAlerts(){try{if(!pushOK()||Notification.permission!=='granted')return;const s=await pushSub();if(s)await saveSub(s)}catch(e){}}
+$('alSw').onclick=async()=>{if(alBusy)return;const was=$('alSw').getAttribute('aria-checked')==='true';alBusy=true;$('alSw').disabled=true;setMsg('almsg','');
+ try{if(was){await alertsOffQuiet();toast('Alerts off for this phone.')}else await alertsOn()}
+ catch(e){setMsg('almsg','Could not change alerts on this phone. Reopen the app and try again.')}
+ finally{alBusy=false;await renderAlerts()}};
+swReady();
+let pendingLg=null;try{const q=new URLSearchParams(location.search);pendingLg=q.get('lg');if(pendingLg||q.has('tab')){q.delete('lg');q.delete('tab');const rest=q.toString();history.replaceState(null,'',location.pathname+(rest?'?'+rest:'')+location.hash)}}catch(e){}
+async function openPendingLeague(){if(!pendingLg||!me)return;const id=pendingLg;pendingLg=null;if(myLeagues.some(l=>l.id===id)&&curL!==id){curL=id;try{localStorage.setItem('hundredLeague',id)}catch(e){}await loadLeague();renderLeague()}showTab('L')}
 render();renderLeague();boot();
 
 (function(){

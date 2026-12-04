@@ -24,6 +24,8 @@ It is a static web app (one `index.html`, no build step) backed by Supabase for 
 
 **Tour planner.** Pick up to 12 courses on the map. The planner builds a route with travel days, spare days, tee times and a per-player cost estimate from member-reported green fees. The result can be saved as PDF or shared as text, and the "Trip brief (AI)" button calls the `tour-brief` edge function for a written itinerary.
 
+**Phone alerts.** Each member can switch on push alerts per phone under Profile and settings, Settings and account. League mates then get a notification when someone pins a round on the 19th Hole, logs a match, or joins a round they are in. Tapping it opens the round or the League tab. On iPhone this only works from the Home Screen app (iOS 16.4 or later); in Safari the switch explains that.
+
 **Smaller touches.** Course of the month (the same for everyone, worked out from the calendar month), an add-to-home-screen nudge after the first logged round, and long-form date helpers under date inputs.
 
 ## Repository layout
@@ -33,6 +35,8 @@ It is a static web app (one `index.html`, no build step) backed by Supabase for 
 | `index.html` | The whole app: CSS (about 28 KB), markup (about 17 KB), course data (`D` for the Top 100, `OTH` for other SA courses, about 44 KB) and application JavaScript (about 160 KB). |
 | `config.js` | Supabase project URL and publishable (anon) key, read as `window.HUNDRED_CONFIG`. |
 | `manifest.json`, `icon-*.png`, `apple-touch-icon.png` | Install-to-home-screen metadata and icons. |
+| `sw.js` | Service worker for phone push alerts (no caching). |
+| `supabase/functions/` | Edge functions: `tour-brief` (AI trip brief) and `push-notify` (phone alerts). |
 | `supabase/migrations/` | SQL for the schema, row-level security and RPCs. See the note on missing migrations below. |
 
 External libraries load from CDNs with subresource integrity: Leaflet 1.9.4 (unpkg) and supabase-js 2.45.4 (jsDelivr). Map tiles come from the public OpenStreetMap tile server.
@@ -64,11 +68,13 @@ By default this talks to the live Supabase project in `config.js`, so anything y
 
 **Edge function.** `tour-brief` takes the planned tour as JSON (players, start town, per-player base cost, and a day-by-day list of travel, golf and spare days) and returns `{ text }`, a brief of at most 150 words that the app trims to 2,500 characters. It checks the caller is signed in, rejects plans over 6,000 characters, allows 5 briefs per member per day (counted in `tour_brief_usage`, on South African dates), and calls the Anthropic API with the `ANTHROPIC_API_KEY` secret. It returns 401 (not signed in), 413 (plan too large), 429 (daily limit reached) or 502 (Anthropic did not answer), and the app shows 404 if the function is not deployed. CORS only allows `https://andreaskatsouris.github.io`, so the AI brief will not work from `localhost` or any other host unless `ORIGIN` in the function is changed.
 
+**Push alerts.** `push-notify` sends the phone alerts. A database trigger (`notify_push`, on insert into `bookings`, `matches` and `booking_players`) posts the new row to it through `pg_net`, with a shared secret read from Vault (`push_webhook_secret`); with no secret set, the trigger does nothing and never blocks an insert. The function works out the message, skips the person who did it, de-duplicates through `push_log` (so an undo and redo does not alert twice), and sends Web Push (VAPID, aes128gcm, no npm packages) to every phone in `push_subscriptions` for the other league members. Dead subscriptions (404/410) are removed. A `GET` returns the VAPID public key, which the app uses to subscribe. Phones register through the `save_push_subscription` and `remove_push_subscription` RPCs; `sw.js` shows the alert and opens the app on tap. Tests: `deno test supabase/functions/push-notify/`.
+
 ### What is and is not in the repo
 
-All 14 migrations and the `tour-brief` function source (`supabase/functions/tour-brief/index.ts`) are in the repo, so the schema, RLS policies, RPCs, storage buckets and realtime publication can be rebuilt from here.
+All 15 migrations and both edge functions (`supabase/functions/tour-brief` and `supabase/functions/push-notify`) are in the repo, so the schema, RLS policies, RPCs, storage buckets and realtime publication can be rebuilt from here.
 
-Some things still live only in the Supabase dashboard and are not backed up by this repo. These are the `ANTHROPIC_API_KEY` secret, the auth settings (redirect URLs, email templates, which sign-in methods are on), and any edits made to the function in the dashboard after it was deployed. The function file was saved from a local copy, so if it was ever edited in the dashboard the deployed version may differ. To check, run `supabase functions download tour-brief` and compare.
+Some things still live only in the Supabase dashboard and are not backed up by this repo. These are the `ANTHROPIC_API_KEY`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` and `PUSH_WEBHOOK_SECRET` function secrets, the `push_webhook_secret` Vault secret, the auth settings (redirect URLs, email templates, which sign-in methods are on), and any edits made to the function in the dashboard after it was deployed. The function file was saved from a local copy, so if it was ever edited in the dashboard the deployed version may differ. To check, run `supabase functions download tour-brief` and compare.
 
 ### Setting up a new Supabase project
 
@@ -76,8 +82,9 @@ Some things still live only in the Supabase dashboard and are not backed up by t
 2. Apply the migrations: `supabase link --project-ref <ref>` then `supabase db push`. This creates the tables, RPCs, `board` and `avatars` buckets and the realtime publication.
 3. Change `ORIGIN` at the top of `supabase/functions/tour-brief/index.ts` to the new site's address.
 4. Deploy the edge function and set its secret: `supabase functions deploy tour-brief` and `supabase secrets set ANTHROPIC_API_KEY=...`.
-5. Add your site URLs to Authentication redirect URLs.
-6. Put the URL and key in `config.js`.
+5. For phone alerts: generate VAPID keys (`npx web-push generate-vapid-keys`) and a random secret (`openssl rand -hex 32`), then `supabase secrets set VAPID_PUBLIC_KEY=... VAPID_PRIVATE_KEY=... PUSH_WEBHOOK_SECRET=...`, deploy with `supabase functions deploy push-notify --no-verify-jwt`, and in the SQL editor run `select vault.create_secret('<the same secret>', 'push_webhook_secret');`. Change the function URL in `notify_push()` (migration `20261204090000_push_alerts.sql`) and `APP` in `push-notify/notify.ts` to the new project and site.
+6. Add your site URLs to Authentication redirect URLs.
+7. Put the URL and key in `config.js`.
 
 The key in `config.js` is the publishable key, which is meant to be public. Data is protected by row-level security, so every new table needs RLS enabled and policies written before it ships.
 
@@ -87,7 +94,7 @@ The live app is hosted on GitHub Pages, served from this repository. Pushing to 
 
 After deploying to a new address, add it to the Supabase redirect URLs, or magic links and password resets will fail.
 
-There is no service worker, so phones pick up a new version on the next load. Browsers may still cache `config.js` for a while after a change.
+The service worker (`sw.js`) only handles push alerts. It has no fetch handler and caches nothing, so phones still pick up a new version on the next load. Browsers may still cache `config.js` for a while after a change.
 
 ## Contributing
 
