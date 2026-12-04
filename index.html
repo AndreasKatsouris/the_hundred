@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-mg0bgby4NmgMRROeNRcSLIGM1EnxEMYzKDgBwTGkjWo=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YmgL6ILddSEAmCVBzbROQLa/reeXenMz9rDtrVdRWQI=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -184,7 +184,16 @@ button.lb:hover{background:var(--sand)}
 .sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .sgrid div{background:var(--cream);border:1px solid var(--line);border-radius:var(--r3);padding:10px;text-align:center}
 .sgrid b{display:block;font:600 1.3rem var(--mono)}.sgrid span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
-.acct{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:16px 0 0;color:var(--ink2);font-size:.9rem}
+.acct{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:16px 0 0;padding:8px 4px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;font:inherit;color:var(--ink)}.acct[hidden]{display:none}
+.acct .cpav{width:40px;height:40px;font-size:.85rem;border:0;margin:0;flex:none}.acct .at{flex:1;min-width:0}.acct b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.acct small{color:var(--muted);font-size:.8rem}
+.acct .go{flex:none;width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2}
+.lgh{display:flex;align-items:baseline;gap:8px}.lgh h2{flex:1;min-width:0;margin:0}.lgh small{flex:none;color:var(--muted);font-size:.85rem}
+.gol{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:4px 6px;margin:12px 0 4px}
+.gol button{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:44px;padding:6px 2px;background:none;border:0;border-radius:var(--r3);cursor:pointer;font:inherit;color:var(--ink);min-width:0}
+.gol button:hover{background:var(--sand)}.gol .cpav{width:44px;height:44px;font-size:.9rem;border:0;margin:0}
+.gol b{font-size:.85rem;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gol small{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-top:-4px}
+.linv{margin-top:12px}.linv .bact .btn:first-child{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px}.linv svg.wa{width:18px;height:18px;fill:currentColor}
+.icode{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px}.icode span{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}.icode b{font:600 1.15rem var(--mono);letter-spacing:3px}
 .row select{flex:1;min-width:0}
 input[type=time]{width:100%;min-height:44px;padding:10px 12px;background:var(--cream);border:1px solid var(--line2);border-radius:var(--r3);font-size:16px}
 .npins{display:flex;flex-direction:column;gap:12px}
@@ -509,7 +518,7 @@ body.cpg-on{overflow:hidden}body.cpg-on #toast{z-index:60}
 </section>
 <section id="pL" class="pane">
  <datalist id="cl"></datalist>
- <div class="acct"><span id="acct"></span><button class="btn" id="meBtn" data-gp="x">Profile and settings</button></div>
+ <button class="acct" id="meBtn" data-gp="x" hidden></button>
  <div id="pwa"></div>
  <div id="lMain">
   <div class="panel" id="lhead"></div>
@@ -771,6 +780,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.wit){shareWitness(d.wit)}
  else if(d.wo){S.wonly=!S.wonly;renderLeague()}
  else if(d.lopt){lopen=!lopen;renderBoardCtl()}
+ else if(d.lh){lhopen=!lhopen;$('lhead').innerHTML=leagueHead(curLeague());const t=$('lhm');if(t)t.focus()}
  else if(d.wc){confirmWitness()}
  else if(d.wx){witClose()}
  else if(d.wlog){witClose();openLog()}
@@ -1004,20 +1014,29 @@ function renderBoardCtl(){
  const note=fb&&S.lsort==='avg'?'Nobody has '+MINR+' rounds yet, so this is ranked by total points for now.':'';
  $('lnote').textContent=note;$('lnote').hidden=!note;
  $('lb').innerHTML=ind?indBoard():mpBoard()}
+/* League card: who is in it first, then one invite action; the code and copy link sit behind More. */
+const ICON_WA='<svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2-.2-.2-.5-.3z"/></svg>';
+let lhopen=false;
+function leagueHead(L){
+ const ord=members.slice().sort((a,b)=>(b.user_id===myId())-(a.user_id===myId())||(b.role==='owner')-(a.role==='owner'));
+ const gol=ord.map(m=>'<button data-gp="'+m.user_id+'" aria-label="'+esc(nameOf(m.user_id))+(m.role==='owner'?', league owner':'')+'. See their courses">'+cpAv(m.user_id)+'<b>'+esc(m.user_id===myId()?'You':shortName(m.user_id))+'</b>'+(m.role==='owner'?'<small>owner</small>':'')+'</button>').join('');
+ return '<div class="lgh"><h2>'+esc(L.name)+'</h2><small>'+plural(members.length,'golfer')+'</small></div>'+
+  (myLeagues.length>1?'<div class="scroll" id="lsel" role="group" aria-label="Your leagues">'+myLeagues.map(l=>'<button class="chip" data-sl="'+l.id+'" aria-pressed="'+(l.id===curL)+'">'+esc(l.name)+'</button>').join('')+'</div>':'')+
+  '<div class="gol" role="group" aria-label="Golfers">'+gol+'</div>'+
+  '<div class="linv"><div class="bact"><button class="btn" data-sh="1">'+ICON_WA+'Invite on WhatsApp</button><button class="btn bmt" id="lhm" data-lh="1" aria-expanded="'+lhopen+'" aria-controls="lhmn">More'+ICON_CHEV+'</button></div>'+
+  (lhopen?'<div class="bmenu" id="lhmn" style="margin-top:8px"><div class="icode"><span>Invite code</span><b>'+esc(L.invite_code)+'</b></div><button data-cp="1">Copy invite link</button></div>':'')+'</div>'}
 function renderLeague(){
  const has=myLeagues.length>0;
  $('lMain').style.display=has?'':'none';$('hMain').style.display=has?'':'none';$('hNone').style.display=has?'none':'';if(!has)$('lJoin').open=true;
  if(me&&document.activeElement!==$('hcp'))$('hcp').value=prof&&prof.handicap!=null?prof.handicap:'';
- $('acct').innerHTML=me?'Signed in as <b>'+esc(prof?prof.display_name:'')+'</b>':'';
- const mb=$('meBtn');mb.style.display=me?'':'none';if(me)mb.dataset.gp=myId();
+ const mb=$('meBtn');mb.hidden=!me;
+ if(me){mb.dataset.gp=myId();mb.setAttribute('aria-label','Your profile and settings, signed in as '+(prof?prof.display_name:''));mb.innerHTML=cpAv(myId())+'<span class="at"><b>'+esc(prof?prof.display_name:'')+'</b><small>Profile and settings</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'}
  $('pwa').innerHTML=pwaHtml();dhAll();
  if(!has)return;
  $('cmpanel').innerHTML=cotmHtml();
  const L=curLeague();if(!L)return;
- $('lhead').innerHTML='<h2>'+esc(L.name)+'</h2>'+(myLeagues.length>1?'<div class="scroll" id="lsel" role="group" aria-label="Your leagues">'+myLeagues.map(l=>'<button class="chip" data-sl="'+l.id+'" aria-pressed="'+(l.id===curL)+'">'+esc(l.name)+'</button>').join('')+'</div>':'')+
-  '<div class="lab" style="margin-top:8px">Invite code</div><div class="row wrap2"><span class="code">'+esc(L.invite_code)+'</span><button class="btn" data-cp="1">Copy link</button><button class="btn" data-sh="1">Share on WhatsApp</button></div>'+
-  '<div class="lab" style="margin-top:12px">Golfers ('+members.length+')</div><div class="scroll" id="mlist" style="padding-top:4px">'+members.map(m=>'<button class="chip" data-gp="'+m.user_id+'">'+esc(nameOf(m.user_id))+(m.role==='owner'?'<span class="n">owner</span>':'')+'</button>').join('')+'</div><p class="about" style="margin:4px 0 0">Tap a golfer to see the courses they have played.</p>';
- const lsel=$('lsel');if(lsel)edges(lsel);edges($('mlist'));
+ $('lhead').innerHTML=leagueHead(L);
+ const lsel=$('lsel');if(lsel)edges(lsel);
  const own=iOwn();$('rforW').style.display=own?'':'none';
  if(own){const cur=$('rfor').value||myId();$('rfor').innerHTML=members.map(m=>'<option value="'+m.user_id+'">'+esc(nameOf(m.user_id))+'</option>').join('');$('rfor').value=members.some(m=>m.user_id===cur)?cur:myId()}
  if(!$('rh').value&&document.activeElement!==$('rh'))fillHcp();
@@ -1589,7 +1608,8 @@ const CPI={ok:'<path d="M5 12l5 5L20 7"/>',bk:'<path d="M12 3v18M12 3l7 4-7 4"/>
 const cpIco=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+CPI[k]+'</svg>';
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const shortDay=iso=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||'');if(!m)return '';return (+m[3])+' '+MON[+m[2]-1]+(m[1]===todayStr().slice(0,4)?'':' '+m[1])};
-const shortName=id=>{const p=String(nameOf(id)).trim().split(/\s+/);return p.length>1&&p[0].length>2?p[0]+' '+p[p.length-1][0]:p.join(' ')};
+/* "Nico van Wyk" -> "Nico W". Nicknames such as "The Big Dog" stay whole, so they still read as a name. */
+const shortName=id=>{const p=String(nameOf(id)).trim().split(/\s+/);return p.length>1&&p[0].length>2&&!/^(the|mr|mrs|ms|dr|big|old|oom|tannie|uncle)$/i.test(p[0])?p[0]+' '+p[p.length-1][0]:p.join(' ')};
 const AVC=['var(--bok)','var(--amber-p)','var(--ink2)','var(--warn)','var(--good-t)'];
 const cpAv=id=>{let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))>>>0;const w=String(nameOf(id)).trim().split(/\s+/);
  return '<span class="cpav" style="background:'+AVC[h%AVC.length]+'" aria-hidden="true">'+esc(((w[0]||'?')[0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase())+'</span>'};
