@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Xg8kId/RtEXThXN0ABnq1TN9P77HRAxLDD1H66hzCww=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-na2wD3RHcTuLs9KYuizM4YKmqHOVVwDMDObcP6R2+3E=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -185,8 +185,9 @@ input[type=time]{width:100%;min-height:44px;padding:10px 12px;background:var(--c
 .badd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}.badd .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .badd svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2}
 #lbdel{position:relative;color:var(--bone);border-color:rgb(255 255 255 / .4);background:none}#lbx .lbr{display:flex;gap:8px;position:relative}
-.pgal{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;align-items:start}
-.pgal .npin{margin:0;padding:6px 6px 8px}
+.pgal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.pgal .npin{margin:0;padding:6px 6px 8px;min-width:0}
+.pgal figcaption>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pgal figcaption .ln.cap{font-style:italic;color:var(--ink2)}
 .pimg{display:block;width:100%;aspect-ratio:4/3;padding:0;border:0;background:var(--sand);border-radius:var(--r2,6px);overflow:hidden;cursor:pointer}
 .pimg img{width:100%;height:100%;object-fit:cover;display:block}
 .pimg.miss{display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--muted);cursor:default}
@@ -1394,9 +1395,9 @@ const daysAgo=d=>Math.round((new Date(todayStr()+'T12:00:00')-new Date(d+'T12:00
 const recentPast=()=>bookings.filter(b=>b.play_on<todayStr()&&daysAgo(b.play_on)<=14).sort((x,y)=>y.play_on.localeCompare(x.play_on));
 function photoPin(p){
  const url=purls[thumbOf(p)];
- const meta=[esc(nameOf(p.user_id)),p.play_on?dmy(p.play_on):dmy(String(p.created_at).slice(0,10))].join(' &middot; ');
+ const meta=[esc(shortName(p.user_id)),shortDay(p.play_on||String(p.created_at).slice(0,10))].join(' &middot; ');
  return '<figure class="npin ph">'+(url?'<button class="pimg" data-pv="'+p.id+'" aria-label="Open photo'+(p.course_name?' from '+esc(p.course_name):'')+'"><img src="'+esc(url)+'" alt="'+esc(p.caption||p.course_name||'Round photo')+'" loading="lazy"></button>':'<div class="pimg miss">Photo unavailable</div>')+
- '<figcaption>'+(p.course_name?'<div class="c">'+esc(p.course_name)+'</div>':'')+(p.caption?'<div class="ln">'+esc(p.caption)+'</div>':'')+'<div class="ln">'+meta+'</div></figcaption></figure>'}
+ '<figcaption>'+'<div class="c">'+esc(p.course_name||'Round photo')+'</div>'+'<div class="ln cap">'+(p.caption?esc(p.caption):'&nbsp;')+'</div>'+'<div class="ln">'+meta+'</div></figcaption></figure>'}
 function renderBoard(){
  const up=upcoming(),past=recentPast(),showR=bfilter!=='photos',showP=bfilter!=='rounds';
  chipRow($('bfilter'),[['all','All'],['rounds','Rounds',up.length+past.length],['photos','Photos',photos.length+(bmore?'+':'')]],bfilter,'data-bf');
