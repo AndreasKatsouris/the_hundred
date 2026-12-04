@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-P/3jGRKwxcbtxerJZmVRQlVE/whw1bt9njLr3zGGCSc=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-wLICWBbtymGFCIwWYpqcQjVD4Uhk3A/es4lKatoDtf8=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -101,12 +101,23 @@ input[aria-invalid=true]{border-color:var(--crit)}
 .lab{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
 .pgrid{display:grid;grid-template-columns:1fr 84px 84px;gap:8px;align-items:center;margin-top:6px}
 .pgrid .nmx{font-weight:500;overflow:hidden;text-overflow:ellipsis}
-.lb{display:grid;grid-template-columns:36px 1fr 52px 52px 44px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.lb.h{border-bottom:1px solid var(--line2);padding:4px 0}.lb.h span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.lb{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.lb:last-child{border-bottom:0}
 .lb .pos{width:28px;height:28px;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;font:600 .85rem var(--mono);background:var(--sand)}
 .lb .pos.lead{background:var(--amber)}
-.lb .who b{font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis}.lb .who small{color:var(--muted);font-size:.8rem}
-.lb .num{font-family:var(--mono);text-align:right}.lb .num.k{font-weight:600}
+.lb .who{min-width:0}.lb .who b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lb .who .nm{display:flex;align-items:baseline;gap:6px;min-width:0}
+.lb .who .nm small{flex:none;color:var(--muted);font-size:.75rem;font-family:var(--mono)}.lb .who>small{display:block;color:var(--muted);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb .you{flex:none;font-size:.68rem;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--ink2);border:1px solid var(--line2);border-radius:var(--r4);padding:1px 6px}
+.lb .kv{text-align:right;line-height:1.1}.lb .kv b{display:block;font:600 1.15rem var(--mono)}.lb .kv small{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.lb.wait .kv b{font-weight:400;color:var(--ink2)}.lb.wait .pos{visibility:hidden}
+.lbar{display:block;height:4px;width:88px;max-width:100%;margin:6px 0 2px;background:var(--sand);border-radius:2px;overflow:hidden}.lbar i{display:block;height:100%;background:var(--ink2)}
+#lboard{margin-top:4px}
+.lopt.btn{display:flex;width:100%;align-items:center;gap:8px;margin-top:10px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);padding:8px 0;font-weight:500;text-align:left}
+.lopt .ls{flex:1;min-width:0}.lopt .lo{display:inline-flex;align-items:center;gap:4px;color:var(--muted);font-size:.85rem}
+.lopt svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;transition:transform var(--t) var(--ease)}.lopt[aria-expanded=true] svg{transform:rotate(180deg)}
+.lopts{background:var(--bone);border:1px solid var(--line);border-radius:var(--r3);padding:12px 14px;margin-top:8px}.lopts[hidden]{display:none}
+.lopts .lab{margin:0 0 6px}.lopts .chips+.lab,.lopts .chips+div,.lopts #lsortW+div{margin-top:12px}.lopts #lsortW .lab{margin-top:12px}.lopts .about{margin:12px 0 0}.lopts .btn.link{padding-left:0;margin-top:4px}
+.lnote{margin:10px 0 0}.lsec{display:flex;align-items:baseline;gap:6px;font:600 .75rem var(--sans);letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:20px 0 2px}.lsec:first-child{margin-top:14px}.lsec span{font-weight:500}
 .rnd{padding:12px 0;border-bottom:1px solid var(--line)}.rnd .d{font-family:var(--mono);font-size:.85rem;color:var(--muted)}
 .rnd .c{font-weight:600}.rnd .ln{font-size:.9rem;color:var(--ink2)}
 details{margin:12px 0}details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:500}
@@ -156,7 +167,6 @@ button.lb:hover{background:var(--sand)}
 .sgrid div{background:var(--cream);border:1px solid var(--line);border-radius:var(--r3);padding:10px;text-align:center}
 .sgrid b{display:block;font:600 1.3rem var(--mono)}.sgrid span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
 .acct{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:16px 0 0;color:var(--ink2);font-size:.9rem}
-.lb.m{grid-template-columns:36px 1fr 44px 74px 28px}
 .row select{flex:1;min-width:0}
 input[type=time]{width:100%;min-height:44px;padding:10px 12px;background:var(--cream);border:1px solid var(--line2);border-radius:var(--r3);font-size:16px}
 .npins{display:flex;flex-direction:column;gap:14px;padding:8px 0}
@@ -222,7 +232,6 @@ input[type=text],input[type=number],input[type=date]{max-width:100%}
 #auth .btn.link{width:auto;margin-top:8px}
 .rnd.redit{background:var(--sand);border-radius:var(--r3);padding:12px}.rnd .rnd.redit{margin-top:8px;border-bottom:0;padding:12px}.gl{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px}.gl+.gl,.gact+.gl{border-top:1px solid var(--line)}.gm{min-width:0}.gx{flex:none;width:auto;padding-right:0}.gact{padding-bottom:6px}
 .rnd.redit input[type=text],.rnd.redit input[type=number],.rnd.redit input[type=date]{width:100%;min-height:44px;padding:10px 12px;background:var(--cream);border:1px solid var(--line2);border-radius:var(--r3);font-size:16px}
-.lbh{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .tbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.tbar .ts{font-size:.8rem}
 .pin i.tsel{outline:3px solid var(--amber);outline-offset:2px}
 #tour{--amberink:#86600f;position:fixed;inset:0;z-index:2000;background:var(--bone);overflow:auto;padding:14px 16px 40px}#tour[hidden]{display:none}
@@ -396,11 +405,9 @@ body.cpg-on{overflow:hidden}body.cpg-on #toast{z-index:60}
 [data-theme=masters] nav.nav button{color:rgb(255 255 255 / .85)}
 [data-theme=masters] nav.nav button[aria-current=page]{color:var(--my);border-top-color:var(--my)}
 [data-theme=masters] nav.nav .nb{background:var(--my);color:var(--mg)}
-[data-theme=masters] .lb.h{background:var(--mg);border-bottom:2px solid var(--my);padding:6px 8px;margin:0 -8px;border-radius:var(--r2) var(--r2) 0 0}
-[data-theme=masters] .lb.h span{color:#fff;font-weight:600}
 [data-theme=masters] .lb .pos,[data-theme=masters] .pr .pos{background:#fff;border:1px solid var(--line2);color:var(--mg)}
 [data-theme=masters] .lb .pos.lead,[data-theme=masters] .pr .pos.lead{background:var(--mg);border-color:var(--mg);color:var(--my)}
-[data-theme=masters] .lb .num.k{color:var(--mg)}
+[data-theme=masters] .lb .kv b{color:var(--mg)}[data-theme=masters] .lb.wait .kv b{color:var(--ink2)}[data-theme=masters] .lbar i{background:var(--mg)}
 [data-theme=masters] #toast{background:var(--mg);color:#fff}
 [data-theme=masters] #toast button{color:var(--my)}
 [data-theme=masters] .tag.top{background:var(--mg);color:var(--my)}
@@ -466,10 +473,16 @@ body.cpg-on{overflow:hidden}body.cpg-on #toast{z-index:60}
  <div id="pwa"></div>
  <div id="lMain">
   <div class="panel" id="lhead"></div>
-  <div class="panel"><div class="lbh"><h2>Leaderboard</h2><button class="btn" id="lrefresh" data-rf="1">Refresh</button></div>
-   <div class="scroll" id="lboard" role="group" aria-label="Leaderboard type"></div>
-   <div class="scroll" id="lseason" role="group" aria-label="Season" style="padding-top:0"></div>
-   <div class="scroll" id="lsort" role="group" aria-label="Rank by" style="padding-top:0"></div>
+  <div class="panel" id="lpanel"><h2>Leaderboard</h2>
+   <div class="chips" id="lboard" role="group" aria-label="Leaderboard type"></div><button class="btn lopt" id="lopt" data-lopt="1" aria-expanded="false" aria-controls="lopts"></button>
+   <div class="lopts" id="lopts" hidden>
+    <div class="lab">Season</div><div class="chips" id="lseason" role="group" aria-label="Season"></div>
+    <div id="lsortW"><div class="lab">Rank by</div><div class="chips" id="lsort" role="group" aria-label="Rank by"></div></div>
+    <div id="lwit"></div>
+    <p class="about" id="lrule"></p>
+    <button class="btn link" id="lrefresh" data-rf="1">Refresh now</button>
+   </div>
+   <p class="about lnote" id="lnote" hidden></p>
    <div id="lb"></div></div>
   <div class="panel"><h2>Rounds</h2><div id="hist"></div></div>
   <div class="panel"><h2>Matches</h2><div id="mhist"></div></div>
@@ -678,6 +691,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.close!==undefined){closeProfile()}
  else if(d.wit){shareWitness(d.wit)}
  else if(d.wo){S.wonly=!S.wonly;renderLeague()}
+ else if(d.lopt){lopen=!lopen;renderBoardCtl()}
  else if(d.wc){confirmWitness()}
  else if(d.wx){witClose()}
  else if(d.wlog){witClose();openLog()}
@@ -856,25 +870,35 @@ function rankInfo(uid,season){
  const s0=S.season,w0=S.wonly;S.season=season||String(new Date().getFullYear());S.wonly=false;let r;try{r=indRows('avg').rows}finally{S.season=s0;S.wonly=w0}if(!r.some(x=>x.n))return null;
  let pos=0,mine=null;r.forEach(x=>{if(x.q)pos++;if(x.id===uid&&x.q&&x.n)mine=pos});
  return {pos:mine,of:r.filter(x=>x.q&&x.n).length}}
+/* Leaderboard: one number per row (the one it is ranked by), the rest in a short line underneath.
+   Season, rank-by, witnessed and refresh live behind the Options toggle, whose label says what is picked. */
+const LK={avg:['Average','avg',x=>x.avg.toFixed(1)],tot:['Total points','pts',x=>x.tot],wins:['Wins','wins',x=>x.wins],best:['Best round','best',x=>x.best],low:['Lowest gross','gross',x=>x.low==null?'-':x.low]};
+const LSUB={avg:x=>x.avg.toFixed(1)+' avg',tot:x=>x.tot+' pts',wins:x=>plural(x.wins,'win'),best:x=>'best '+x.best,low:x=>'low '+(x.low==null?'-':x.low)};
+const ICON_CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+let lopen=false;
+const lsec=(t,n)=>'<h3 class="lsec">'+t+(n!=null?' <span>'+n+'</span>':'')+'</h3>';
+function lbName(id){const me=id===myId(),h=hcpOf(id);return '<span class="nm"><b>'+esc(shortName(id))+'</b>'+(me?'<span class="you">You</span>':'')+(h!=null?'<small>hcp '+h+'</small>':'')+'</span>'}
+function lbRow(x,pos,k,sub,cls){
+ return '<button class="lb'+(cls?' '+cls:'')+'" data-gp="'+x.id+'" aria-label="'+esc(nameOf(x.id))+(pos?', position '+pos:', not ranked yet')+', '+LK[k][2](x)+' '+LK[k][1]+'. View profile"><span class="pos'+(pos===1?' lead':'')+'" aria-hidden="true">'+(pos||'')+'</span><span class="who" aria-hidden="true">'+lbName(x.id)+sub+'</span><span class="kv" aria-hidden="true"><b>'+LK[k][2](x)+'</b><small>'+LK[k][1]+'</small></span></button>'}
 function indBoard(){
- const {rows,k,fb}=indRows(),k0=S.lsort;
- const wchip=witOn()?'<div class="row wrap2" style="margin:0 0 8px"><button class="chip" data-wo="1" aria-pressed="'+(S.wonly?'true':'false')+'">Witnessed only</button></div>':'';
- if(S.wonly&&!rows.some(x=>x.n))return wchip+'<div class="empty"><p>No witnessed rounds '+(S.season==='all'?'yet':'in '+S.season+' yet')+'. Tap Get it witnessed on one of your rounds below and send the link to someone who played with you.</p></div>';
- if(!rows.some(x=>x.n))return '<div class="empty"><p>No rounds '+(S.season==='all'?'yet':'in '+S.season+' yet')+'. Log the first one and the table fills in. Invite your group so there is someone to beat.</p><button class="btn primary" data-lr="1">Log a round</button></div>';
- let pos=0;
- const note=(S.wonly?'. Witnessed rounds only':'')+(k0==='avg'?(fb?'. Ranked by total points until someone has '+MINR+' rounds, then by average.':'. Ranked by average Stableford points. You need '+MINR+' rounds to be ranked.'):'');
- return wchip+'<p class="about" style="margin:0 0 8px">'+seasonLabel()+note+'</p><div class="lb h"><span>#</span><span>Golfer</span><span style="text-align:right">Avg</span><span style="text-align:right">Pts</span><span style="text-align:right">Wins</span></div>'+rows.map(x=>{
-  const p=x.q?++pos:null,need=MINR-x.n;
-  return '<button class="lb" data-gp="'+x.id+'" aria-label="View '+esc(nameOf(x.id))+' profile"><span class="pos'+(p===1&&x.n?' lead':'')+'">'+(p==null?'-':p)+'</span><span class="who"><b>'+esc(nameOf(x.id))+'</b><small>'+(x.q?x.n+' rd'+(x.n===1?'':'s')+' &middot; best '+x.best+' &middot; low '+(x.low==null?'-':x.low)+hcpTxt(x.id):x.n+' of '+MINR+' rounds &middot; '+need+' more to rank')+'</small></span><span class="num'+(k==='avg'?' k':'')+'">'+(x.n?x.avg.toFixed(1):'-')+'</span><span class="num'+(k==='tot'?' k':'')+'">'+x.tot+'</span><span class="num'+(k==='wins'?' k':'')+'">'+x.wins+'</span></button>'}).join('')}
-const whl=a=>a.w+'-'+a.h+'-'+a.l;
+ const {rows,k,fb}=indRows(),sn=S.season==='all'?'yet':'in '+S.season+' yet';
+ if(S.wonly&&!rows.some(x=>x.n))return '<div class="empty"><p>No witnessed rounds '+sn+'. Tap Get it witnessed on one of your rounds below and send the link to someone who played with you.</p></div>';
+ if(!rows.some(x=>x.n))return '<div class="empty"><p>No rounds '+sn+'. Log the first one and the table fills in. Invite your group so there is someone to beat.</p><button class="btn primary" data-lr="1">Log a round</button></div>';
+ const played=rows.filter(x=>x.n),ranked=played.filter(x=>x.q),wait=played.filter(x=>!x.q),lead=ranked[0];
+ const extra=['avg','tot','wins','best'].filter(q=>q!==k).slice(0,2);
+ let h=ranked.map((x,i)=>{
+  const gap=k==='avg'&&i>0&&x.id===myId()?' &middot; '+(lead.avg-x.avg).toFixed(1)+' off 1st':'';
+  return lbRow(x,i+1,k,'<small>'+plural(x.n,'round')+' &middot; '+extra.map(q=>LSUB[q](x)).join(' &middot; ')+gap+'</small>')}).join('');
+ if(wait.length)h=lsec('Ranked',ranked.length)+h+lsec('Not ranked yet',wait.length)+wait.map(x=>{const need=MINR-x.n;
+  return lbRow(x,null,k,'<span class="lbar" aria-hidden="true"><i style="width:'+Math.round(100*x.n/MINR)+'%"></i></span><small>'+x.n+' of '+MINR+' rounds &middot; '+need+' more to rank</small>','wait')}).join('');
+ return h}
+function mpRow(x,i,name,attr,me){return '<'+(attr?'button':'div')+' class="lb"'+attr+'><span class="pos'+(i===0&&x.pts?' lead':'')+'" aria-hidden="true">'+(i+1)+'</span><span class="who"><span class="nm"><b>'+name+'</b>'+(me?'<span class="you">You</span>':'')+'</span><small>'+x.w+' won &middot; '+x.h+' halved &middot; '+x.l+' lost</small></span><span class="kv"><b>'+x.pts+'</b><small>pts</small></span></'+(attr?'button':'div')+'>'}
 function mpBoard(){
- const rows=Object.entries(mstats()).map(([id,a])=>Object.assign({id},a)),pr=pairs();
- if(!rows.some(x=>x.n))return '<div class="empty"><p>No matches '+(S.season==='all'?'yet':'in '+S.season+' yet')+'. Win is 3 points each, halved is 1 point each.</p><button class="btn primary" data-open="mpanel">Log a match</button></div>';
+ const rows=Object.entries(mstats()).map(([id,a])=>Object.assign({id},a)).filter(x=>x.n),pr=pairs();
+ if(!rows.length)return '<div class="empty"><p>No matches '+(S.season==='all'?'yet':'in '+S.season+' yet')+'. Win is 3 points each, halved is 1 point each.</p><button class="btn primary" data-open="mpanel">Log a match</button></div>';
  const ord=(x,y)=>y.pts-x.pts||y.w-x.w||x.n-y.n;rows.sort(ord);pr.sort(ord);
- const hd='<div class="lb h m"><span>#</span><span>NAME</span><span style="text-align:right">Pts</span><span style="text-align:right">W-H-L</span><span style="text-align:right">P</span></div>';
- const line=(x,i,name,attr)=>'<'+(attr?'button':'div')+' class="lb m"'+attr+'><span class="pos'+(i===0&&x.pts?' lead':'')+'">'+(i+1)+'</span><span class="who"><b>'+name+'</b></span><span class="num k">'+x.pts+'</span><span class="num">'+whl(x)+'</span><span class="num">'+x.n+'</span></'+(attr?'button':'div')+'>';
- return '<p class="about" style="margin:0 0 8px">'+seasonLabel()+'. Win = 3 points each, halved = 1 each. Ranked by points, then wins.</p>'+hd.replace('NAME','Golfer')+rows.filter(x=>x.n).map((x,i)=>line(x,i,esc(nameOf(x.id)),' data-gp="'+x.id+'" aria-label="View '+esc(nameOf(x.id))+' profile"')).join('')+
-  (pr.length?'<div class="lab" style="margin:16px 0 4px">Best pairings</div>'+hd.replace('NAME','Pair')+pr.map((x,i)=>line(x,i,esc(x.ids.map(nameOf).join(' & ')),'')).join(''):'')}
+ const g=rows.map((x,i)=>mpRow(x,i,esc(shortName(x.id)),' data-gp="'+x.id+'" aria-label="View '+esc(nameOf(x.id))+' profile"',x.id===myId())).join('');
+ return (pr.length?lsec('Golfers',rows.length):'')+g+(pr.length?lsec('Best pairings',pr.length)+pr.map((x,i)=>mpRow(x,i,esc(x.ids.map(shortName).join(' & ')),'')).join(''):'')}
 function matchLine(m){const A=m.side_a.map(nameOf).join(' & '),B=m.side_b.map(nameOf).join(' & ');return m.result==='half'?A+' halved with '+B+' (1 pt each)':(m.result==='a'?A+' beat '+B:B+' beat '+A)+' (3 pts each)'}
 const sideNm=ids=>ids.filter(Boolean).map(nameOf).join(' & ');
 function updateMres(){
@@ -888,6 +912,20 @@ function renderMatchForm(){
   $('ma1').innerHTML=opt;$('mb1').innerHTML=opt;$('ma2').innerHTML=blank+opt;$('mb2').innerHTML=blank+opt;
   $('ma1').value=mine;$('mb1').value=other;f.dataset.sig=sig}
  updateMres()}
+function renderBoardCtl(){
+ const ind=S.board==='ind',ys=seasons();
+ chipRow($('lboard'),[['ind','Stableford'],['mp','Matchplay']],S.board,'data-lb');
+ chipRow($('lseason'),ys.map(y=>[y,y]).concat([['all','All time']]),S.season,'data-se');
+ $('lsortW').hidden=!ind;
+ if(ind)chipRow($('lsort'),Object.entries(LK).map(([q,v])=>[q,v[0]]),S.lsort,'data-ls');
+ $('lwit').innerHTML=ind&&witOn()?'<button class="chip" data-wo="1" aria-pressed="'+(S.wonly?'true':'false')+'">Witnessed rounds only</button>':'';
+ const fb=ind&&indRows().fb;
+ $('lrule').textContent=ind?(S.lsort==='avg'?'Ranked by average Stableford points once you have '+MINR+' rounds.':'Ranked by '+LK[S.lsort][0].toLowerCase()+'.')+' A win is the top score when two or more of you play the same course on the same day.':'Win is 3 points each for the winning side, halved is 1 point each. Ranked by points, then wins.';
+ const sum=(S.season==='all'?'All time':S.season)+(ind?' · by '+(fb?'total points':LK[S.lsort][0].toLowerCase())+(S.wonly?' · Witnessed':''):'');
+ const t=$('lopt');t.innerHTML='<span class="ls">'+esc(sum)+'</span><span class="lo">Options'+ICON_CHEV+'</span>';t.setAttribute('aria-expanded',lopen);$('lopts').hidden=!lopen;
+ const note=fb&&S.lsort==='avg'?'Nobody has '+MINR+' rounds yet, so this is ranked by total points for now.':'';
+ $('lnote').textContent=note;$('lnote').hidden=!note;
+ $('lb').innerHTML=ind?indBoard():mpBoard()}
 function renderLeague(){
  const has=myLeagues.length>0;
  $('lMain').style.display=has?'':'none';$('hMain').style.display=has?'':'none';$('hNone').style.display=has?'none':'';if(!has)$('lJoin').open=true;
@@ -908,11 +946,7 @@ function renderLeague(){
  const rc=[];rounds.forEach(r=>{if(!rc.includes(r.course_name))rc.push(r.course_name)});
  $('recent').innerHTML=rc.slice(0,4).map(c=>'<button class="chip" data-rc="'+esc(c)+'">'+esc(c)+'</button>').join('');edges($('recent'));
  const ys=seasons();if(S.season!=='all'&&!ys.includes(S.season))S.season=ys[0];
- chipRow($('lboard'),[['ind','Stableford'],['mp','Matchplay']],S.board,'data-lb');
- chipRow($('lseason'),ys.map(y=>[y,y]).concat([['all','All time']]),S.season,'data-se');
- $('lsort').style.display=S.board==='ind'?'':'none';
- if(S.board==='ind'){chipRow($('lsort'),[['avg','Average'],['tot','Total points'],['wins','Wins'],['best','Best round'],['low','Lowest gross']],S.lsort,'data-ls');$('lb').innerHTML=indBoard()}
- else $('lb').innerHTML=mpBoard();
+ renderBoardCtl();
  renderMatchForm();renderBookings();
  const rs=rounds.filter(r=>inSeason(r.played_on)),ms=matches.filter(m=>inSeason(m.played_on));
  $('hist').innerHTML=roundsHtml(rs,own);
