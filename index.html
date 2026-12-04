@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-28wSPzt0GMghgdSwfUf0BB8CceGreZJb9KhWggQmnAI=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rdyG/4VoSV4VkUpnsMcQPq2fH3XfkjIKSIWIXokLNgs=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -107,13 +107,18 @@ input[aria-invalid=true]{border-color:var(--crit)}
 .tct{display:flex;justify-content:space-between;align-items:center;gap:8px}.tct .btn.link{min-height:44px}.tcb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .pin i.clu{width:auto;min-width:42px;height:30px;padding:0 10px;border-radius:15px;background:var(--cream);color:var(--ink);font:700 12px var(--sans);box-shadow:4px -4px 0 -1px var(--cream),4px -4px 0 1px var(--ink)}
 .pin i.clu.oc{border-color:var(--bok);color:var(--bok);box-shadow:4px -4px 0 -1px var(--cream),4px -4px 0 1px var(--bok)}
-.pph{display:flex;gap:10px;align-items:flex-start;padding-right:14px}
-.prk{flex:0 0 30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 11px var(--mono);background:var(--gold);border:2px solid var(--ink);color:var(--ink)}
-.prk.t10{background:var(--ink);color:var(--gold)}.prk.pl{border:3px solid var(--bok);color:var(--bok)}.prk.oth{background:var(--bok);border-color:var(--bok)}
+.msheet{position:absolute;left:8px;right:8px;bottom:26px;z-index:800;background:var(--cream);border:1px solid var(--line2);border-radius:var(--r4);box-shadow:0 6px 22px rgb(0 0 0 / .2);padding:10px 10px 2px 12px}.msheet[hidden]{display:none}
+.mwrap.sel #mleg,.mwrap.sel .leaflet-control-zoom{display:none}
+.pin i.msel{transform:scale(1.3);box-shadow:0 0 0 3px var(--cream),0 3px 10px rgb(0 0 0 / .45)}
+.msx{width:44px;height:44px;flex:0 0 44px;margin:-6px -6px 0 -8px;background:none;border:none;cursor:pointer;font-size:1.5rem;line-height:1;color:var(--muted)}
+.pp .star{flex:0 0 44px;margin-top:-6px}
+.pph{display:flex;gap:10px;align-items:flex-start}.ppn{flex:1;min-width:0}.ppn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prk{flex:0 0 28px;height:28px;margin-top:2px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 11px var(--mono);background:var(--gold);border:2px solid var(--ink);color:var(--ink)}
+.prk.t10{background:var(--ink);color:var(--gold)}.prk.pl{border:3px solid var(--bok);color:var(--bok)}.prk.oth{background:var(--bok);border-color:var(--bok);color:var(--gold);font-size:14px}.prk.oth.pl{background:var(--gold);border-color:var(--bok);color:var(--bok)}
 .ppn b{display:block;font-size:1rem;line-height:1.25}.ppn .s{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}.ppok{color:var(--bok);font-weight:600}
-.ppa{display:flex;gap:8px;margin-top:12px}.pp .ppa .btn{flex:1 1 0;margin-top:0;padding-left:8px;padding-right:8px}
+.ppa{display:flex;gap:8px;margin-top:10px}.pp .ppa a.btn{display:flex;align-items:center;justify-content:center;padding:12px 8px;font-weight:500;margin-top:0}.pp .ppa .btn{flex:1 1 0;margin-top:0;padding-left:8px;padding-right:8px}
 .ppl{display:flex;justify-content:space-between;align-items:center}.pp .ppl .btn.link{display:inline-flex;align-items:center;width:auto;text-align:right}
-.ppm{border-top:1px solid var(--line);padding-top:4px}.ppm[hidden]{display:none}.ppm .vt{display:flex;gap:8px}.ppm p{margin:8px 0 0;color:var(--muted);font-size:.85rem}
+.ppq{color:var(--muted);font-size:.85rem}.ppm{border-top:1px solid var(--line);padding:4px 0 8px}.ppm[hidden]{display:none}.ppm .vt{display:flex;gap:8px}.ppm p{margin:8px 0 0;color:var(--muted);font-size:.85rem}
 .panel{background:var(--cream);border:1px solid var(--line);border-radius:var(--r4);padding:16px;margin:12px 0}
 .panel h2{font-size:1.4rem;margin-bottom:8px}
 .lab{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
@@ -562,7 +567,7 @@ body.cpg-on{overflow:hidden}body.cpg-on #toast{z-index:60}
  <div class="mhead" id="mhead"></div>
  <div id="tbar" hidden></div>
  <div id="mbanner"></div>
- <div class="mwrap"><div id="map" aria-label="Map of courses"></div><div class="legend" id="mleg" aria-label="Map key"></div></div>
+ <div class="mwrap"><div id="map" aria-label="Map of courses"></div><div class="legend" id="mleg" aria-label="Map key"></div><div id="msheet" class="msheet" role="region" aria-label="Selected course" hidden></div></div>
  <p class="about mnote" id="mnote"></p>
 </section>
 
@@ -741,28 +746,39 @@ function icon(c){const k=played.has(c.rank)?'pl':c.rank<=10?'top':'';return L.di
 /* Map: one list of points, grouped into tappable clusters below CLZ so pins never pile up. */
 const CLZ=11;let mpts=[],mfit=null;
 const ppMore='<button class="btn link" type="button" data-ppm="1" aria-expanded="false">More</button>';
-function ppTop(c){const pl=played.has(c.rank),on=TS.sel.includes(c.rank);
- return '<div class="pp"><div class="pph"><span class="prk'+(pl?' pl':c.rank<=10?' t10':'')+'">'+c.rank+'</span><div class="ppn"><b>'+esc(c.name)+'</b><span class="s">'+esc(c.town)+', '+c.province+(pl?' &middot; <span class="ppok">Played</span>':'')+'</span></div></div>'
+const ppX='<button class="msx" type="button" data-msx="1" aria-label="Close">&times;</button>';
+function ppTop(c){const pl=played.has(c.rank),on=TS.sel.includes(c.rank),f=fav.has(c.rank);
+ return '<div class="pp"><div class="pph"><span class="prk'+(pl?' pl':c.rank<=10?' t10':'')+'">'+c.rank+'</span><div class="ppn"><b>'+esc(c.name)+'</b><span class="s">'+esc(c.town)+', '+c.province+(pl?' &middot; <span class="ppok">Played</span>':'')+'</span></div><button class="star" type="button" data-f="'+c.rank+'" aria-pressed="'+f+'" aria-label="Wish list: '+esc(c.name)+'">'+STAR+'</button>'+ppX+'</div>'
  +'<div class="ppa"><button class="btn primary" type="button" data-cpg="'+c.rank+'">Course page</button><button class="btn" type="button" data-tadd="'+c.rank+'" aria-pressed="'+on+'">'+(on?'In your tour':'Add to tour')+'</button></div>'
  +'<div class="ppl"><a href="'+maps(c)+'" target="_blank" rel="noopener">Directions</a>'+ppMore+'</div>'
  +'<div class="ppm" hidden><button class="btn" type="button" data-p="'+c.rank+'" aria-pressed="'+pl+'">'+(pl?'Undo played':'Mark played')+'</button><button class="btn link" type="button" data-sg="'+c.rank+'">Suggest a correction</button></div></div>'}
 function mPts(){const o=S.show==='other';
  if(!o)return filtered().map(c=>({ll:[c.lat,c.lng],t:c.name,r:c.rank,icon:()=>icon(c),pop:()=>ppTop(c)}));
  return othFiltered().filter(x=>x.la!=null).map(x=>({ll:[x.la,x.ln],t:x.n,icon:()=>L.divIcon({className:'',html:'<div class="pin"><i class="'+(x.k in oplay?'pl':'oth')+'">&bull;</i></div>',iconSize:[44,44],iconAnchor:[22,22]}),pop:()=>ppOth(x)}))}
-function mMk(p){return L.marker(p.ll,{icon:p.icon(),title:p.t}).addTo(layer).bindPopup(p.pop(),{maxWidth:290,minWidth:250,autoPanPadding:[16,16]})}
+function mMk(p,ll){return L.marker(ll||p.ll,{icon:p.icon(),title:p.t,riseOnHover:true}).addTo(layer).on('click',()=>mSel(p.t,true))}
+/* Selected course: a card docked at the foot of the map, so the map and the pin stay in view. */
+let msel=null;
+function mSheet(){const el=$('msheet');if(!el)return;const p=msel&&mpts.find(x=>x.t===msel);if(!p)msel=null;
+ el.hidden=!p;el.parentNode.classList.toggle('sel',!!p);if(p)el.innerHTML=p.pop();
+ if(layer)layer.eachLayer(m=>{const i=m._icon&&m._icon.querySelector('i');if(i){i.classList.toggle('msel',!!p&&m.options.title===msel);if(m.options.title===msel)m.setZIndexOffset(1000);else if(!i.classList.contains('clu'))m.setZIndexOffset(0)}})}
+function mSel(t,pan){msel=t;mSheet();const p=t&&mpts.find(x=>x.t===t);if(!pan||!p||!map)return;
+ const el=$('msheet'),h=map.getSize().y,top=h-el.offsetHeight-26,pt=map.latLngToContainerPoint(p.ll);
+ if(pt.y>top-36||pt.y<40)map.panBy([0,pt.y-top/2],{animate:!reduce})}
+function mUnsel(){if(msel){msel=null;mSheet()}}
 function mClu(g){const z=map.getZoom(),b=L.latLngBounds(g.map(p=>p.ll)),c=b.getCenter(),o=S.show==='other';
  L.marker(c,{icon:L.divIcon({className:'',html:'<div class="pin"><i class="clu'+(o?' oc':'')+(!o&&g.some(p=>TS.sel.includes(p.r))?' tsel':'')+'">'+g.length+'</i></div>',iconSize:[44,44],iconAnchor:[22,22]}),title:g.length+' courses here. Tap to zoom in.',zIndexOffset:500}).addTo(layer)
   .on('click',()=>{const sz=map.getBoundsZoom(b,false,L.point(112,112));if(sz<z+1)map.setView(c,Math.min(z+2,CLZ),{animate:!reduce});else map.fitBounds(b,{padding:[56,56],maxZoom:Math.max(CLZ,14),animate:!reduce})})}
 function mPaint(){if(!map||!layer)return;
- const op=map._popup&&map.hasLayer(map._popup)&&map._popup._source?map._popup._source.options.title:null;
  layer.clearLayers();const P=mpts,z=map.getZoom(),mk={};
- if(z>=CLZ||P.length<2)P.forEach(p=>{mk[p.t]=mMk(p)});
- else{const px=P.map(p=>map.project(p.ll,z)),used=new Uint8Array(P.length);
-  for(let i=0;i<P.length;i++){if(used[i])continue;used[i]=1;const g=[P[i]];
-   for(let j=i+1;j<P.length;j++)if(!used[j]&&px[i].distanceTo(px[j])<34){used[j]=1;g.push(P[j])}
-   if(g.length===1)mk[P[i].t]=mMk(P[i]);else mClu(g)}}
- if(op&&mk[op])mk[op].openPopup();
- if(typeof tMark==='function')tMark()}
+ {const px=P.map(p=>map.project(p.ll,z)),used=new Uint8Array(P.length),near=z>=CLZ?26:34;
+  for(let i=0;i<P.length;i++){if(used[i])continue;used[i]=1;const g=[i];
+   for(let j=i+1;j<P.length;j++)if(!used[j]&&px[i].distanceTo(px[j])<near){used[j]=1;g.push(j)}
+   if(g.length===1)mk[P[i].t]=mMk(P[i]);
+   else if(z<CLZ)mClu(g.map(k=>P[k]));
+   else{/* same town, same spot: fan the pins out in a ring so each can be tapped */
+    const c=g.reduce((a,k)=>a.add(px[k]),L.point(0,0)).divideBy(g.length),r=Math.max(24,g.length*9);
+    g.forEach((k,n)=>{const a=2*Math.PI*n/g.length-Math.PI/2;mk[P[k].t]=mMk(P[k],map.unproject(c.add(L.point(Math.cos(a)*r,Math.sin(a)*r)),z))})}}}
+ if(typeof tMark==='function')tMark();mSheet()}
 function mFit(){if(!map||!mpts.length||!$('pM').classList.contains('on'))return;
  const k=[S.show,S.prov,S.q.trim(),S.show==='other'?osub:''].join('|');if(k===mfit)return;mfit=k;
  map.fitBounds(L.latLngBounds(mpts.map(p=>p.ll)),{paddingTopLeft:[12,40],paddingBottomRight:[12,12],maxZoom:10,animate:!reduce})}
@@ -787,7 +803,7 @@ function initMap(){
  const t=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
  t.on('tileerror',()=>{if(++tileErr===4)$('mbanner').innerHTML='<div class="banner err" role="alert">Some map tiles did not load. Check your signal. Pins still work.</div>'});
  t.on('tileload',()=>{if(tileErr>=4){tileErr=0;$('mbanner').innerHTML=''}});
- layer=L.layerGroup().addTo(map);map.on('zoomend',mPaint);drawMap()}
+ layer=L.layerGroup().addTo(map);map.on('zoomend',mPaint);map.on('click',mUnsel);drawMap()}
 function showTab(t){['C','M','L'].forEach(k=>{$('p'+k).classList.toggle('on',k===t);const b=$('t'+k);if(k===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  window.scrollTo(0,0);
  if(t==='M'){initMap();if(map)setTimeout(()=>{map.invalidateSize();drawMap()},60)}
@@ -2138,10 +2154,10 @@ render=function(){
  mHead();
 };
 function ppOth(o){const i=OTH.indexOf(o),pl=o.k in oplay,wi=owish.has(o.k);
- return '<div class="pp"><div class="pph"><span class="prk oth" aria-hidden="true"></span><div class="ppn"><b>'+esc(o.n)+'</b><span class="s">'+esc(o.p)+(o.ap?' &middot; approximate, town':'')+'</span></div></div>'
- +'<div class="ppa"><button class="btn" type="button" data-opl="'+i+'" aria-pressed="'+pl+'">'+(pl?'Played':'Mark played')+'</button><button class="btn" type="button" data-owl="'+i+'" aria-pressed="'+wi+'">'+(wi?'On wish list':'Wish list')+'</button></div>'
- +'<div class="ppl"><a href="'+othMaps(o)+'" target="_blank" rel="noopener">Directions</a>'+ppMore+'</div>'
- +'<div class="ppm" hidden><p>Should it be in the Top 100?</p>'+voteBtns(o)+'<button class="btn link" type="button" data-osg="'+i+'">Suggest edit</button></div></div>'}
+ return '<div class="pp"><div class="pph"><span class="prk oth'+(pl?' pl':'')+'" aria-hidden="true">&bull;</span><div class="ppn"><b>'+esc(o.n)+'</b><span class="s">'+esc(o.p)+(o.ap?' &middot; approximate, town':'')+'</span></div><button class="star" type="button" data-owl="'+i+'" aria-pressed="'+wi+'" aria-label="Wish list: '+esc(o.n)+'">'+STAR+'</button>'+ppX+'</div>'
+ +'<div class="ppa"><button class="btn'+(pl?'':' primary')+'" type="button" data-opl="'+i+'" aria-pressed="'+pl+'">'+(pl?'Played &#10003;':'Mark played')+'</button><a class="btn" href="'+othMaps(o)+'" target="_blank" rel="noopener">Directions</a></div>'
+ +'<div class="ppl"><span class="s ppq">Top 100 material?</span>'+ppMore+'</div>'
+ +'<div class="ppm" hidden>'+voteBtns(o)+'<button class="btn link" type="button" data-osg="'+i+'">Suggest edit</button></div></div>'}
 const drawFit=drawMap;
 drawMap=function(){const live=mapFocus&&map&&Date.now()<mapFocus.t;if(live)map.fitBounds=function(){return this};try{drawFit()}finally{if(live)delete map.fitBounds}if(live)map.setView(mapFocus.ll,12,{animate:false})};
 document.addEventListener('click',async e=>{
@@ -2529,7 +2545,9 @@ async function tourShare(){const t=tourText();try{if(navigator.share){await navi
  const mb=$('mbanner');if(mb&&!$('tbar')){const d=document.createElement('div');d.id='tbar';d.className='tbar';mb.parentNode.insertBefore(d,mb);tBar()}
  document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.ppm){const pp=b.closest('.pp'),m=pp&&pp.querySelector('.ppm');if(!m)return;m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden));b.textContent=m.hidden?'More':'Less';return}
+  if(b.dataset.msx){mUnsel();return}
   if(b.dataset.mclr){S.q='';$('q').value='';S.prov='';if(S.show==='other')osub='all';else S.show='all';render()}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&msel&&$('pM').classList.contains('on'))mUnsel()});
  document.addEventListener('input',e=>{const t=e.target;if(!$('tour')||$('tour').hidden||!$('tour').contains(t))return;
   if(t.id==='tname')TS.name=t.value;else if(t.id==='torig')TS.orig=+t.value;else if(t.id==='tpl')TS.pl=+t.value;else if(t.id==='trpd')TS.rpd=+t.value;else if(t.id==='tdur')TS.dur=+t.value;
   else if(t.dataset.tfee){TS.fee[t.dataset.tfee]=t.value;const sh=t.closest('.trow').querySelector('[data-tfs]');if(sh)sh.hidden=t.value===''}else if(t.dataset.tk){const v=parseFloat(t.value);if(isFinite(v)&&v>=0)TS[t.dataset.tk]=v}
