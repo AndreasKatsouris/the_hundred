@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rdyG/4VoSV4VkUpnsMcQPq2fH3XfkjIKSIWIXokLNgs=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-4Bd+ryGAuz/4PMwMn1ExUTcO3q/ZrrvVv/fi05NkZB0=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -23,8 +23,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:.1px}
 button,input,select,textarea{font:inherit;color:var(--ink)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
-header.top{padding:24px 0 12px}
-header.top h1{font-size:2rem;line-height:1.1}
 .sub{color:var(--muted);font-size:.9rem;margin-top:4px}
 .pane{display:none}.pane.on{display:block}
 .stick{position:sticky;top:0;z-index:5;background:var(--bone);padding:8px 0;border-bottom:1px solid var(--line)}
@@ -146,9 +144,9 @@ input[aria-invalid=true]{border-color:var(--crit)}
 details{margin:12px 0}details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:500}
 .about{color:var(--muted);font-size:.85rem}
 nav.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--cream);border-top:1px solid var(--line2);display:flex;padding-bottom:env(safe-area-inset-bottom)}
-nav.nav button{flex:1;min-height:var(--nav);background:none;border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.8rem;cursor:pointer;color:var(--ink2);border-top:3px solid transparent}
+nav.nav button{flex:1;min-width:0;min-height:var(--nav);background:none;border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:.75rem;cursor:pointer;color:var(--ink2);position:relative;z-index:1;transition:color .25s var(--ease),transform .15s var(--ease)}
 nav.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-nav.nav button[aria-current=page]{font-weight:600;color:var(--ink);border-top-color:var(--amber)}
+nav.nav button[aria-current=page]{font-weight:600;color:var(--ink)}
 nav.nav button[aria-current=page] svg{stroke-width:2}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 8px);z-index:30;background:var(--ink);color:var(--bone);border-radius:var(--r3);padding:4px 8px 4px 14px;display:none;align-items:center;justify-content:space-between;gap:8px;max-width:728px;margin:0 auto;min-height:48px}
 #toast.on{display:flex}#toast button{background:none;border:none;color:var(--amber);font-weight:600;min-height:44px;min-width:44px;cursor:pointer}
@@ -514,7 +512,7 @@ body.cpg-on{overflow:hidden}body.cpg-on #toast{z-index:60}
 --line:rgb(0 103 71 / .15);--line2:rgb(0 103 71 / .32);
 --amber:#ffd200;--amber-p:#f0c200;--gold:#ffd200;
 --good:#006747;--good-t:#006747;--warn:#b5471f;--crit:#b0122b}
-[data-theme=masters] header.top{background:var(--mg);color:#fff;border-bottom:4px solid var(--my);padding:18px 0 14px;margin-bottom:4px}
+[data-theme=masters] header.top{background:var(--mg);color:#fff;margin-bottom:4px}
 [data-theme=masters] header.top .sub{color:rgb(255 255 255 / .86)}
 [data-theme=masters] header.top .brandrow canvas{background:#fff;border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--my)}
 [data-theme=masters] .panel h2,[data-theme=masters] .panel>summary,[data-theme=masters] #sheet h2{color:var(--mg)}
@@ -529,7 +527,7 @@ body.cpg-on{overflow:hidden}body.cpg-on #toast{z-index:60}
 [data-theme=masters] .star[aria-pressed=true] svg{fill:var(--my);stroke:var(--mg)}
 [data-theme=masters] nav.nav{background:var(--mg);border-top:0}
 [data-theme=masters] nav.nav button{color:rgb(255 255 255 / .85)}
-[data-theme=masters] nav.nav button[aria-current=page]{color:var(--my);border-top-color:var(--my)}
+[data-theme=masters] nav.nav button[aria-current=page]{color:#fff}
 [data-theme=masters] nav.nav .nb{background:var(--my);color:var(--mg)}
 [data-theme=masters] .lb .pos,[data-theme=masters] .pr .pos{background:#fff;border:1px solid var(--line2);color:var(--mg)}
 [data-theme=masters] .lb .pos.lead,[data-theme=masters] .pr .pos.lead{background:var(--mg);border-color:var(--mg);color:var(--my)}
@@ -542,10 +540,79 @@ body.cpg-on{overflow:hidden}body.cpg-on #toast{z-index:60}
 [data-theme=masters] .tag.top{background:var(--mg);color:var(--my)}
 [data-theme=masters] .bdg.new{background:var(--my);color:var(--mg)}
 [data-theme=masters] #tour{--amberink:#6b5300}
+/* App bar: header + bottom tabs. Two styles, chosen in settings: Scorecard (default) and Dock (html[data-bar=dock]). */
+header.top{position:relative;z-index:15;background:var(--bone);padding-top:env(safe-area-inset-top)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;padding-bottom:12px}
+.hid0{min-width:0}
+header.top h1{font-size:2rem;line-height:1.1;cursor:pointer}
+header.top .brandrow canvas{width:40px;height:40px}
+header.top .sub{margin-top:2px}
+.hprog{flex:none;display:flex;flex-direction:column;align-items:flex-end;background:none;border:0;padding:4px 0 4px 8px;min-height:44px;cursor:pointer;color:inherit;text-align:right;transition:transform .15s var(--ease)}
+.hprog:active,.hmp:active{transform:scale(.94)}
+.hpn{white-space:nowrap}.hpn b{font:400 2rem/1 var(--serif);display:inline-block}.hp1{font:500 .8rem var(--mono);color:var(--muted);margin-left:2px}
+.hprog small{font:600 .66rem var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.hring{display:none}
+.hrule{height:4px;background:var(--line)}.hrule i{display:block;height:100%;width:0;background:var(--amber);border-radius:0 2px 2px 0;transition:width 1.1s var(--ease)}
+.bump{animation:hbump .5s var(--ease)}@keyframes hbump{40%{transform:scale(1.25)}}
+.spin{animation:hspin .9s cubic-bezier(.3,1.3,.5,1)}@keyframes hspin{to{transform:rotate(360deg)}}
+#hmini{position:fixed;left:0;right:0;top:0;z-index:16;background:color-mix(in srgb,var(--bone) 88%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);padding-top:env(safe-area-inset-top);box-shadow:0 8px 18px -14px rgb(0 0 0 / .5);transform:translateY(-110%);transition:transform .32s var(--ease);cursor:pointer}
+html.scd #hmini{transform:none}
+.hmr{display:flex;align-items:center;gap:10px;height:48px}.hmr canvas{width:28px;height:28px;flex:none}
+.hmr .hnm{font:400 1.3rem/1 var(--serif);flex:1}
+.hmp{background:none;border:0;min-height:44px;padding:0 0 0 8px;cursor:pointer;color:inherit;transition:transform .15s var(--ease)}.hmp b{font:400 1.3rem var(--serif)}.hmp span{font:500 .75rem var(--mono);color:var(--muted);margin-left:1px}
+#hmini .hrule{height:3px}
+.stick{transition:top .32s var(--ease)}html.scd .stick{top:calc(51px + env(safe-area-inset-top))}
+nav.nav::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:22px;background:linear-gradient(to top,var(--bone),color-mix(in srgb,var(--bone) 0%,transparent));pointer-events:none}
+.npill{position:absolute;left:0;top:var(--py,8px);width:var(--pw,60px);height:30px;border-radius:15px;background:color-mix(in srgb,var(--amber) 32%,transparent);transform:translateX(var(--px,-100px));z-index:0;pointer-events:none;opacity:0}
+nav.ready .npill{opacity:1;transition:transform .5s cubic-bezier(.34,1.45,.64,1),width .35s var(--ease),background .25s,opacity .2s}
+nav.nav button:active{transform:scale(.94)}
+nav.nav .nl{display:block;white-space:nowrap;max-height:1.4em;transition:max-height .3s var(--ease),opacity .2s}
+/* Masters, Scorecard */
+[data-theme=masters] header.top .hp1,[data-theme=masters] header.top .hprog small{color:rgb(255 255 255 / .78)}
+[data-theme=masters] .hrule{background:rgb(255 210 0 / .32)}[data-theme=masters] .hrule i{background:var(--my)}
+[data-theme=masters] #hmini{background:color-mix(in srgb,var(--mg) 92%,transparent);color:#fff}
+[data-theme=masters] .hmp span{color:rgb(255 255 255 / .78)}
+[data-theme=masters] #hmini canvas{background:#fff;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--my)}
+[data-theme=masters] .npill{background:var(--my)}
+[data-theme=masters] nav.nav button[aria-current=page] svg{color:var(--mg)}
+/* Dock */
+html[data-bar=dock] header.top{position:sticky;top:0;transition:transform .32s var(--ease),box-shadow .25s;border-bottom:1px solid var(--line)}
+html[data-bar=dock].scd header.top{box-shadow:0 8px 18px -14px rgb(0 0 0 / .5)}
+html[data-bar=dock].hdn header.top{transform:translateY(-105%)}
+html[data-bar=dock] .hrow{padding-top:10px;padding-bottom:10px}
+html[data-bar=dock] header.top h1{font-size:1.55rem}
+html[data-bar=dock] header.top .brandrow canvas{width:32px;height:32px}
+html[data-bar=dock] header.top .sub,html[data-bar=dock] header.top .hrule,html[data-bar=dock] #hmini{display:none}
+html[data-bar=dock] .hprog{position:relative;width:52px;height:52px;padding:0;align-items:center;justify-content:center}
+html[data-bar=dock] .hring{display:block;position:absolute;inset:0;width:100%;height:100%}
+.hring circle{fill:none;stroke:var(--line2);stroke-width:3.5}.hring .hrf{stroke:var(--amber);stroke-linecap:round;transform:rotate(-90deg);transform-origin:22px 22px;transition:stroke-dasharray 1.1s var(--ease)}
+html[data-bar=dock] .hpn b{font:700 1rem/1 var(--sans)}html[data-bar=dock] .hp1{display:none}
+html[data-bar=dock] .hprog small{font-size:.5rem;letter-spacing:.8px;margin-top:1px}
+html[data-bar=dock] .stick{top:var(--hD,0px)}html[data-bar=dock].hdn .stick{top:0}
+html[data-bar=dock] body{padding-bottom:calc(var(--nav) + 32px + env(safe-area-inset-bottom))}
+html[data-bar=dock] nav.nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;padding:5px;border:1px solid var(--line2);border-radius:28px;background:color-mix(in srgb,var(--cream) 78%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 12px 30px -10px rgb(0 0 0 / .45),0 2px 6px -2px rgb(0 0 0 / .2)}
+html[data-bar=dock] nav.nav::before{display:none}
+html[data-bar=dock] nav.nav button{min-height:54px;border-radius:23px;transition:color .25s var(--ease),transform .15s var(--ease),min-height .3s var(--ease),gap .3s var(--ease)}
+html[data-bar=dock] .npill{top:5px;bottom:5px;height:auto;border-radius:23px;background:var(--ink);box-shadow:0 4px 10px -4px rgb(0 0 0 / .5)}
+html[data-bar=dock] nav.nav button[aria-current=page]{color:var(--bone)}
+html[data-bar=dock].hdn nav.nav button{min-height:42px;gap:0}html[data-bar=dock].hdn nav.nav .nl{max-height:0;opacity:0}
+html[data-bar=dock] #toast{bottom:calc(var(--nav) + 26px + env(safe-area-inset-bottom))}
+[data-theme=masters][data-bar=dock] header.top{border-bottom:3px solid var(--my)}
+[data-theme=masters] .hring circle{stroke:rgb(255 255 255 / .25)}[data-theme=masters] .hring .hrf{stroke:var(--my)}
+[data-theme=masters][data-bar=dock] nav.nav{background:color-mix(in srgb,var(--mg) 86%,transparent);border-color:rgb(255 255 255 / .18)}
+[data-theme=masters][data-bar=dock] .npill{background:var(--my)}
+[data-theme=masters][data-bar=dock] nav.nav button[aria-current=page]{color:var(--mg)}
+/* Settings segmented control */
+.bseg{flex:none;display:flex;padding:3px;border-radius:22px;background:var(--sand);border:1px solid var(--line)}
+.bseg button{min-height:38px;padding:0 12px;border:0;border-radius:19px;background:none;font-size:.85rem;cursor:pointer;color:var(--ink2);transition:background .2s,color .2s}
+.bseg button[aria-checked=true]{background:var(--ink);color:var(--bone);font-weight:600}
+[data-theme=masters] .bseg button[aria-checked=true]{background:var(--mg);color:#fff}
+@media(prefers-reduced-motion:reduce){#hmini,header.top,.hrule i,.hring .hrf,nav.ready .npill,nav.nav button,nav.nav .nl,.stick{transition:none!important}.bump,.spin{animation:none!important}}
 </style></head><body class="gate">
 <div id="splash" role="img" aria-label="The Hundred is loading"><canvas id="sc"></canvas><p class="sn">The Hundred</p><div class="st" id="sp">0%</div><div class="sb"><i id="sbar"></i></div><div class="sk">Tap to skip</div></div>
-<header class="top"><div class="wrap"><h1 class="brandrow"><canvas id="mark" width="72" height="72" aria-hidden="true"></canvas><span>The Hundred</span></h1>
-<div class="sub">SA Top 100 golf courses &middot; Golf Digest 2026</div></div></header>
+<header class="top" id="hdr"><div class="wrap hrow"><div class="hid0"><h1 class="brandrow"><canvas id="mark" width="72" height="72" aria-hidden="true"></canvas><span class="hnm">The Hundred</span></h1>
+<div class="sub">SA Top 100 golf courses &middot; Golf Digest 2026</div></div><button class="hprog" id="hProg" type="button" aria-label="Your progress. Show the courses you have played"><svg class="hring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="hrf" id="hRing" cx="22" cy="22" r="19" pathLength="100" stroke-dasharray="0 100"/></svg><span class="hpn"><b id="hpN">0</b><span class="hp1">/100</span></span><small>played</small></button></div><div class="hrule" aria-hidden="true"><i id="hpBar"></i></div></header>
+<div id="hmini" aria-hidden="true"><div class="wrap hmr"><canvas id="mark2" width="56" height="56"></canvas><span class="hnm">The Hundred</span><button class="hmp" id="hmP" type="button" tabindex="-1"><b id="hmN">0</b><span>/100</span></button></div><div class="hrule"><i id="hmBar"></i></div></div>
 
 <main class="wrap">
 <section id="pC" class="pane on">
@@ -671,14 +738,14 @@ body.cpg-on{overflow:hidden}body.cpg-on #toast{z-index:60}
 <div id="cpg" role="dialog" aria-modal="true" aria-labelledby="cpgName" hidden></div>
 <div id="lbx" role="dialog" aria-modal="true" aria-label="Photo" hidden><button class="shbk" data-lbc="" aria-label="Close photo"></button><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure><div class="lbr"><button class="btn" id="lbclose" data-lbc="">Close</button><button class="btn" id="lbdel" data-pd="" hidden>Remove photo</button></div></div>
 <div id="wit" role="dialog" aria-modal="true" aria-labelledby="witT" hidden><button class="shbk" data-wx="1" aria-label="Close"></button><div class="shp"><div class="shh"><h2 id="witT"></h2></div><div id="witBody"></div></div></div>
-<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName" hidden><button class="shbk" data-close="" aria-label="Close profile"></button><div class="shp"><div class="shh"><h2 id="shName"></h2><button class="btn" id="shClose" data-close="">Close</button></div><div id="shBody"></div><div id="shMine" hidden><details class="pgr" id="pcEdit" data-pk="edit"><summary><span class="ls">Edit your player card</span><span class="lo">Photo, nickname, favourites<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="pgb"><label class="lab" for="pcfile" style="margin-top:12px">Photo</label><input id="pcfile" type="file" accept="image/*"><div id="pcpick" hidden><img id="pcimg" class="pcprev" alt="Preview of your portrait" width="160" height="160"><div class="row" style="margin-top:8px"><button class="btn" type="button" data-pcs="highlands" aria-pressed="true">Highlands</button><button class="btn" type="button" data-pcs="plain" aria-pressed="false">Plain photo</button></div></div><button class="btn link" id="pcrm" type="button" hidden>Remove photo</button><label class="lab" for="pcnick" style="margin-top:12px">Nickname</label><input id="pcnick" type="text" maxlength="24" autocomplete="off"><label class="lab" for="pcdrink" style="margin-top:12px">Favourite drink</label><input id="pcdrink" type="text" maxlength="40" autocomplete="off"><label class="lab" for="pcfav" style="margin-top:12px">Favourite course</label><input id="pcfav" type="text" maxlength="80" list="cl" autocomplete="off"><div class="fmsg" id="pcmsg" role="alert"></div><button class="btn primary" id="pcsave" type="button" style="margin-top:12px;width:100%">Save player card</button><p class="about" style="margin:8px 0 0">League mates can see your card. Your one-line bio is written by your mates, not by you. The Highlands look is made on your phone, the original photo is never uploaded.</p></div></details><details class="pgr" data-pk="set"><summary><span class="ls">Settings and account</span><span class="lo" id="setSum">Masters, alerts, handicap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="pgb"><div id="prefs"><div class="prow"><span class="pl" id="thmL"><b>Masters mode</b><small id="thmD">Augusta green, yellow and white. Saved on this phone.</small></span><button class="sw" id="thm" type="button" role="switch" aria-checked="false" aria-labelledby="thmL" aria-describedby="thmD"></button></div><div class="prow"><span class="pl" id="alL"><b id="alLab">Alerts on this phone</b><small id="alSub">Get a buzz when a mate pins a round, logs a match or joins your round.</small><span class="fmsg" id="almsg" role="alert"></span></span><button class="sw" id="alSw" type="button" role="switch" aria-checked="false" aria-labelledby="alLab" aria-describedby="alSub"></button></div></div><label class="lab" for="hcp" style="margin-top:12px">Your handicap index</label><div class="row"><input id="hcp" type="number" step="0.1" inputmode="decimal" placeholder="e.g. 14.2"><button class="btn" id="hsave">Save</button></div><div class="fmsg" id="hmsg" role="alert"></div><p class="about" style="margin:0">Optional. It shows next to your name and is saved with each round you log. League members can see it. Stableford points already account for it, so it does not change the rankings.</p><label class="lab" for="dn" style="margin-top:12px">Display name</label><div class="row"><input id="dn" type="text" maxlength="40" autocomplete="name"><button class="btn" id="dsave">Save</button></div><div class="fmsg" id="dmsg" role="alert"></div><div id="shLeague"></div><button class="btn" id="logout" style="margin-top:12px">Log out</button></div></details></div><p class="about pself" id="shFoot" hidden>Self-reported by the golfer.</p></div></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName" hidden><button class="shbk" data-close="" aria-label="Close profile"></button><div class="shp"><div class="shh"><h2 id="shName"></h2><button class="btn" id="shClose" data-close="">Close</button></div><div id="shBody"></div><div id="shMine" hidden><details class="pgr" id="pcEdit" data-pk="edit"><summary><span class="ls">Edit your player card</span><span class="lo">Photo, nickname, favourites<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="pgb"><label class="lab" for="pcfile" style="margin-top:12px">Photo</label><input id="pcfile" type="file" accept="image/*"><div id="pcpick" hidden><img id="pcimg" class="pcprev" alt="Preview of your portrait" width="160" height="160"><div class="row" style="margin-top:8px"><button class="btn" type="button" data-pcs="highlands" aria-pressed="true">Highlands</button><button class="btn" type="button" data-pcs="plain" aria-pressed="false">Plain photo</button></div></div><button class="btn link" id="pcrm" type="button" hidden>Remove photo</button><label class="lab" for="pcnick" style="margin-top:12px">Nickname</label><input id="pcnick" type="text" maxlength="24" autocomplete="off"><label class="lab" for="pcdrink" style="margin-top:12px">Favourite drink</label><input id="pcdrink" type="text" maxlength="40" autocomplete="off"><label class="lab" for="pcfav" style="margin-top:12px">Favourite course</label><input id="pcfav" type="text" maxlength="80" list="cl" autocomplete="off"><div class="fmsg" id="pcmsg" role="alert"></div><button class="btn primary" id="pcsave" type="button" style="margin-top:12px;width:100%">Save player card</button><p class="about" style="margin:8px 0 0">League mates can see your card. Your one-line bio is written by your mates, not by you. The Highlands look is made on your phone, the original photo is never uploaded.</p></div></details><details class="pgr" data-pk="set"><summary><span class="ls">Settings and account</span><span class="lo" id="setSum">Masters, alerts, handicap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="pgb"><div id="prefs"><div class="prow"><span class="pl" id="barL"><b>App bar style</b><small id="barD">Try both. Saved on this phone.</small></span><div class="bseg" role="radiogroup" aria-labelledby="barL"><button type="button" role="radio" data-bar="" aria-checked="true">Scorecard</button><button type="button" role="radio" data-bar="dock" aria-checked="false">Dock</button></div></div><div class="prow"><span class="pl" id="thmL"><b>Masters mode</b><small id="thmD">Augusta green, yellow and white. Saved on this phone.</small></span><button class="sw" id="thm" type="button" role="switch" aria-checked="false" aria-labelledby="thmL" aria-describedby="thmD"></button></div><div class="prow"><span class="pl" id="alL"><b id="alLab">Alerts on this phone</b><small id="alSub">Get a buzz when a mate pins a round, logs a match or joins your round.</small><span class="fmsg" id="almsg" role="alert"></span></span><button class="sw" id="alSw" type="button" role="switch" aria-checked="false" aria-labelledby="alLab" aria-describedby="alSub"></button></div></div><label class="lab" for="hcp" style="margin-top:12px">Your handicap index</label><div class="row"><input id="hcp" type="number" step="0.1" inputmode="decimal" placeholder="e.g. 14.2"><button class="btn" id="hsave">Save</button></div><div class="fmsg" id="hmsg" role="alert"></div><p class="about" style="margin:0">Optional. It shows next to your name and is saved with each round you log. League members can see it. Stableford points already account for it, so it does not change the rankings.</p><label class="lab" for="dn" style="margin-top:12px">Display name</label><div class="row"><input id="dn" type="text" maxlength="40" autocomplete="name"><button class="btn" id="dsave">Save</button></div><div class="fmsg" id="dmsg" role="alert"></div><div id="shLeague"></div><button class="btn" id="logout" style="margin-top:12px">Log out</button></div></details></div><p class="about pself" id="shFoot" hidden>Self-reported by the golfer.</p></div></div>
 <div id="sug" role="dialog" aria-modal="true" aria-labelledby="sugT" hidden><button class="shbk" data-sgx="1" aria-label="Close"></button><div class="shp"><div class="shh"><h2 id="sugT"></h2></div><div id="sugBody"></div></div></div>
 <div id="tour" role="dialog" aria-modal="true" aria-labelledby="tourh" hidden><div class="tnp"><div class="thead"><h2 id="tourh">Plan a tour</h2><button class="btn tcl" id="tclose" type="button" data-tclose="">Close</button></div><div class="tbar2"><button class="btn primary" type="button" data-tprint="1">Save as PDF</button><button class="btn" type="button" data-tshare="1">Share text</button><button class="btn" type="button" data-tai="1">Trip brief (AI)</button></div><details class="tedit" id="tedit"><summary id="tsum">Edit plan</summary><div id="tform"></div></details></div><div id="tdoc"></div></div><div id="toast" role="status"><span id="tmsg"></span><button id="tact"></button></div>
-<nav class="nav" aria-label="Sections">
-<button id="tC" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Courses</button>
-<button id="tM"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Map</button>
-<button id="tH"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1"/><path d="M12 5V3M8 10h8M8 14h5"/></svg>19th Hole</button>
-<button id="tL"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8"/></svg>League</button>
+<nav class="nav" aria-label="Sections"><span class="npill" aria-hidden="true"></span>
+<button id="tC" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="nl">Courses</span></button>
+<button id="tM"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="nl">Map</span></button>
+<button id="tH"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1"/><path d="M12 5V3M8 10h8M8 14h5"/></svg><span class="nl">19th Hole</span></button>
+<button id="tL"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8"/></svg><span class="nl">League</span></button>
 </nav>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
@@ -1498,6 +1565,41 @@ function markBSeen(){if(!curL||!me)return;const top=bookings.reduce((m,b)=>b.cre
 function navDot(){const t=$('tH');if(!t)return;let s=t.querySelector('.nb');if(!s){s=document.createElement('span');s.className='nb';s.setAttribute('aria-hidden','true');t.appendChild(s)}
  const n=$('pH').classList.contains('on')||!me?0:bookings.filter(x=>isNewB(x,dotAt())).length;s.textContent=n>9?'9+':n;s.hidden=!n;t.setAttribute('aria-label',n?'19th Hole, '+n+' new round'+(n===1?'':'s'):'19th Hole')}
 const _showTab=showTab;showTab=function(t){_showTab(t);const on=t==='H';$('pH').classList.toggle('on',on);if(on)$('tH').setAttribute('aria-current','page');else $('tH').removeAttribute('aria-current');if(on){renderBookings();markBSeen()}navDot()};
+/* App bar: live progress in the header, collapsing mini bar, sliding tab indicator, Scorecard/Dock style. */
+(function(){const R=document.documentElement,H=$('hdr'),N=document.querySelector('nav.nav'),BK='hundredBar',RM=matchMedia('(prefers-reduced-motion: reduce)');
+ let shown=-1,ly=scrollY,tk=false,m2=false;
+ function hProg(){const n=played.size;$('hpBar').style.width=n+'%';$('hmBar').style.width=n+'%';$('hRing').setAttribute('stroke-dasharray',n+' 100');
+  $('hProg').setAttribute('aria-label',n+' of 100 played. Show the courses you have played');$('hmN').textContent=n;
+  if(n===shown)return;const b=$('hpN'),from=Math.max(0,shown);shown=n;
+  if(RM.matches||from===n){b.textContent=n;return}
+  const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);b.textContent=Math.round(from+(n-from)*e);
+   if(k<1)requestAnimationFrame(f);else{b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}})(t0)}
+ const _render=render;render=function(){const r=_render.apply(this,arguments);hProg();return r};
+ function pill(){const b=N.querySelector('button[aria-current=page]');if(!b)return;const nr=N.getBoundingClientRect(),ox=nr.left+N.clientLeft,oy=nr.top+N.clientTop;
+  if(R.dataset.bar==='dock'){const br=b.getBoundingClientRect();N.style.setProperty('--px',(br.left-ox)+'px');N.style.setProperty('--pw',br.width+'px')}
+  else{const sr=b.querySelector('svg').getBoundingClientRect(),w=Math.min(64,b.offsetWidth-8);N.style.setProperty('--px',(sr.left-ox+sr.width/2-w/2)+'px');N.style.setProperty('--pw',w+'px');N.style.setProperty('--py',(sr.top-oy-3)+'px')}
+  if(!N.classList.contains('ready'))requestAnimationFrame(()=>requestAnimationFrame(()=>N.classList.add('ready')))}
+ const _st=showTab;showTab=function(t){_st(t);pill();onS()};
+ N.addEventListener('click',e=>{if(e.target.closest('button')&&navigator.vibrate)try{navigator.vibrate(8)}catch(_){}});
+ function meas(){R.style.setProperty('--hD',H.offsetHeight+'px')}
+ function onS(){tk=false;const y=Math.max(0,scrollY),d=y-ly,dock=R.dataset.bar==='dock',lim=dock?24:Math.max(40,H.offsetHeight-30);
+  if(y>lim){if(!R.classList.contains('scd')){R.classList.add('scd');if(!m2){const a=$('mark'),c=$('mark2');try{c.getContext('2d').drawImage(a,0,0,56,56);m2=true}catch(_){}}}}else if(y<lim-16||y<4)R.classList.remove('scd');
+  if(dock&&y>80){if(d>8){R.classList.add('hdn');ly=y}else if(d<-8){R.classList.remove('hdn');ly=y}}else{R.classList.remove('hdn');ly=y}}
+ addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});
+ addEventListener('resize',()=>{meas();pill()});
+ N.addEventListener('transitionend',e=>{if(e.target.tagName==='BUTTON'&&e.propertyName==='min-height')pill()});
+ function top(){scrollTo({top:0,behavior:RM.matches?'auto':'smooth'})}
+ function spin(){const c=$('mark');c.classList.remove('spin');void c.offsetWidth;c.classList.add('spin')}
+ H.querySelector('h1').addEventListener('click',()=>{spin();top()});
+ $('hmini').addEventListener('click',e=>{if(!e.target.closest('.hmp'))top()});
+ function goPlayed(){showTab('C');setTimeout(()=>{const c=document.querySelector('#fl1 [data-show=played]');if(c&&c.getAttribute('aria-pressed')!=='true')c.click();const f=$('fl1');if(f)f.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'})},30)}
+ $('hProg').addEventListener('click',goPlayed);$('hmP').addEventListener('click',goPlayed);
+ function applyBar(v){if(v)R.dataset.bar=v;else delete R.dataset.bar;document.querySelectorAll('[data-bar]').forEach(b=>{if(b.tagName==='BUTTON')b.setAttribute('aria-checked',String((b.dataset.bar||'')===(v||'')))});
+  R.classList.remove('hdn','scd');meas();N.classList.remove('ready');pill();onS()}
+ document.querySelectorAll('button[data-bar]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.bar;try{if(v)localStorage.setItem(BK,v);else localStorage.removeItem(BK)}catch(_){}applyBar(v);toast(v?'Dock style on.':'Scorecard style on.')}));
+ let cur='';try{cur=localStorage.getItem(BK)||''}catch(_){}applyBar(cur);hProg();
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{meas();pill()});setTimeout(()=>{meas();pill()},600)
+})();
 $('tH').onclick=()=>showTab('H');$('hgo').onclick=()=>showTab('L');
 const upcoming=()=>{const t=todayStr();return bookings.filter(b=>b.play_on>=t).sort((x,y)=>(x.play_on+x.tee_time).localeCompare(y.play_on+y.tee_time))};
 function editForm(b){
