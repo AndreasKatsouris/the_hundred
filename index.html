@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-4Bd+ryGAuz/4PMwMn1ExUTcO3q/ZrrvVv/fi05NkZB0=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-yHxM3v6UlVG6eS8C3gcphtMUCZGE5OXAIAIo9YcddA8=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -182,7 +182,7 @@ button.lb:hover{background:var(--sand)}
 #sheet[hidden],#wit[hidden]{display:none}
 #sheet .shbk,#wit .shbk{position:absolute;inset:0;background:rgb(26 24 18 / .45);border:0;padding:0;cursor:pointer}
 #sheet .shp,#wit .shp{position:relative;width:100%;max-width:560px;max-height:88dvh;overflow-y:auto;background:var(--bone);border-radius:var(--r4) var(--r4) 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--line2)}
-#sheet .shh,#wit .shh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}#sheet h2,#wit h2{font-size:1.7rem}
+#sheet .shh,#wit .shh{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:-16px;z-index:5;margin:-16px -16px 8px;padding:12px 16px 10px;background:var(--bone);border-bottom:1px solid var(--line)}#sheet h2,#wit h2{font-size:1.7rem}
 .wbd{display:inline-flex;align-items:center;gap:4px;margin:4px 0;padding:2px 10px;border-radius:var(--r4);border:1px solid;font-size:.8rem;font-weight:600;color:var(--ink)}.wbd.g{background:rgb(200 154 58 / .22);border-color:var(--amber-p)}.wbd.n{background:rgb(92 122 74 / .14);border-color:var(--good)}
 .sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .sgrid div{background:var(--cream);border:1px solid var(--line);border-radius:var(--r3);padding:10px;text-align:center}
@@ -284,7 +284,12 @@ input[type=text],input[type=number],input[type=date]{max-width:100%}
 .pfv{margin-top:4px;font-size:.85rem;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pquote{margin:0 0 14px;padding:10px 12px;background:var(--cream);border-left:3px solid var(--amber);border-radius:0 var(--r3) var(--r3) 0;font:400 1.1rem/1.3 var(--serif)}
 .pquote small{display:block;margin-top:4px;font:400 .78rem var(--sans,inherit);color:var(--muted)}
-.pact{display:flex;justify-content:center;width:100%;margin:0 0 14px}
+.pshare.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin:0 0 14px;padding:10px 16px;font-size:1.02rem;line-height:1.2}
+.pshare svg,.pcva svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pcv{margin:0 0 14px}#shCard{scroll-margin-top:76px}
+.pcvh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}.pcvh .lab{margin:0}.pcvh .btn{min-height:44px;padding:8px 4px}
+.pcv .cardimg{border:0;border-radius:var(--r4);box-shadow:0 1px 2px rgb(26 24 18 / .08),0 8px 24px rgb(26 24 18 / .10)}
+.pcva{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.pcva .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 10px;white-space:nowrap;line-height:1.2}.pcva .primary{grid-column:1/-1;min-height:52px;font-size:1.02rem}
 .pcard2{background:var(--cream);border:1px solid var(--line2);border-radius:var(--r4);padding:12px;margin:0 0 14px}
 .pcard2 .cprog{margin:0}
 .pcard2 .lab{margin:14px 0 8px}
@@ -928,7 +933,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.lv){leaveLeague()}
  else if(d.rr){regenerateCode()}
  else if(d.tadd){tourToggle(+d.tadd)}else if(d.tview){tourAddView()}else if(d.tplan){tourOpen()}else if(d.tclr){tourClear()}else if(d.tclose!==undefined){tourClose()}else if(d.trm){TS.sel=TS.sel.filter(x=>x!==+d.trm);tChanged();if(!TS.sel.length)tourClose();else{tForm();tDoc()}}else if(d.tprint){window.print()}else if(d.tshare){tourShare()}else if(d.tfs){tourFeeShare(+d.tfs)}else if(d.tai){tourAi()}
- else if(d.gc){makeCard()}else if(d.gb){makeCard('b')}
+ else if(d.gc){makeCard()}else if(d.gx){hideCard()}else if(d.gb){makeCard('b')}
  else if(d.gs){shareCard()}
  else if(d.gd){saveCard()}
  else if(d.gw){shareCardText()}
@@ -1518,7 +1523,7 @@ async function openProfile(uid){
  const by=beyondHtml(orr.error?null:(orr.data||[]),top),on=lastBeyond?lastBeyond.c.n:0;
  const t3=(v,l)=>'<div><b>'+v+'</b><span>'+l+'</span></div>';
  $('shBody').innerHTML=pcardHtml(uid,bios)+
-  (mine?'<div id="shCard"><button class="btn primary pact" data-gc="1">Share my Hundred card</button></div>':'')+
+  (mine?'<div id="shCard">'+cardBtn()+'</div>':'')+
   h2hHtml(uid)+
   '<div class="pcard2"><div class="cprog"><div class="cpt"><span><b>'+top+'</b> of 100 played</span><span class="nx">'+(nb?(nb.n-top)+' more to '+esc(nb.t):'The full Hundred. Done.')+'</span></div><div class="prog" role="progressbar" aria-label="Top 100 played" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+top+'"><i style="width:'+top+'%"></i></div></div>'+
   '<div class="lab">'+esc(seasonLabel())+'</div><div class="ptiles">'+t3(a.n,a.n===1?'round':'rounds')+t3(a.n?(a.tot/a.n).toFixed(1):'-','avg points')+t3(a.wins,a.wins===1?'win':'wins')+'</div></div>'+
@@ -1911,17 +1916,30 @@ function cardCanvas(){
  x.font='400 84px '+SER;x.fillText('The Hundred',84,170);
  x.font='500 28px '+SANS;x.fillStyle=muted;x.fillText('SA TOP 100 GOLF COURSES',86,214);
  const nm=(prof&&prof.display_name)||'Golfer',n=played.size;
- x.fillStyle=ink;x.font='400 64px '+SER;x.fillText(nm.length>22?nm.slice(0,21)+'.':nm,84,330);
- x.font='600 190px '+MONO;x.fillText(String(n),84,520);const tw=x.measureText(String(n)).width;
- x.font='400 56px '+SER;x.fillStyle=muted;x.fillText('of 100 played',84+tw+24,520);
- const ax=84,ay=600,aw=912,ah=640;
- x.fillStyle=sand;x.fillRect(ax,ay,aw,ah);
- const pr=(la,lo)=>[ax+40+(lo-16)/17.5*(aw-80),ay+40+(-22-la)/13*(ah-80)];
- D.forEach(d=>{const [px,py]=pr(d.lat,d.lng);x.beginPath();if(played.has(d.rank)){x.arc(px,py,13,0,7);x.fillStyle=good;x.fill();if(d.rank<=10){x.lineWidth=5;x.strokeStyle=amber;x.stroke()}}else{x.arc(px,py,7,0,7);x.lineWidth=2.5;x.strokeStyle=muted;x.stroke()}});
+ x.fillStyle=ink;x.font='400 64px '+SER;x.fillText(nm.length>22?nm.slice(0,21)+'.':nm,84,316);
+ x.font='600 176px '+MONO;x.fillText(String(n),80,486);const tw=x.measureText(String(n)).width;
+ x.font='400 56px '+SER;x.fillStyle=muted;x.fillText('of 100 played',84+tw+24,486);
+ /* progress bar with quarter ticks and the next milestone */
+ const bx=84,by=528,bw=912,bh=16;x.fillStyle=sand;x.fillRect(bx,by,bw,bh);x.fillStyle=good;x.fillRect(bx,by,bw*Math.min(n,100)/100,bh);
+ x.fillStyle=bone;[25,50,75].forEach(q=>x.fillRect(bx+bw*q/100-2,by,4,bh));
+ const nb=BADGES.find(b=>NEXTB.includes(b.id)&&n<b.n);x.font='500 28px '+SANS;x.fillStyle=muted;
+ x.fillText(nb?(nb.n-n)+' more to '+nb.t:'The full Hundred. Done.',bx,by+58);
+ x.textAlign='right';x.fillText('THE 100 IN RANK ORDER',bx+bw,by+58);x.textAlign='left';
+ /* the Hundred as a 10 x 10 grid, rank 1 top left: every course gets its own spot, nothing overlaps */
+ const gx=84,gy=656,pw=bw/10,ph=52,r=21;x.textAlign='center';x.font='600 19px '+MONO;
+ for(let i=0;i<100;i++){const rk=i+1,cx=gx+pw*(i%10)+pw/2,cy=gy+ph*Math.floor(i/10);const on=played.has(rk);
+  x.beginPath();x.arc(cx,cy,r,0,7);
+  if(on){x.fillStyle=good;x.fill();if(rk<=10){x.lineWidth=4;x.strokeStyle=amber;x.stroke()}x.fillStyle=bone}
+  else{x.lineWidth=2;x.strokeStyle=rk<=10?amber:muted;x.globalAlpha=rk<=10?.9:.45;x.stroke();x.globalAlpha=1;x.fillStyle=muted}
+  x.fillText(String(rk),cx,cy+7)}
+ x.textAlign='left';
+ /* footer band: league standing and milestones */
  const info=rankInfo(myId());let ln=[];
  if(info&&info.pos&&info.of>1)ln.push(ordinal(info.pos)+' of '+info.of+' in '+((curLeague()||{}).name||'my league'));
  const eb=earnedIds(played).length;if(eb)ln.push(eb+' milestone'+(eb===1?'':'s'));
- x.fillStyle=ink;x.font='500 34px '+SANS;x.fillText(ln.join('   |   ')||'Ticking them off one at a time',84,1296-12);
+ x.fillStyle=ink;x.fillRect(36,1206,W-72,H-36-1206);
+ x.fillStyle=bone;x.font='500 34px '+SANS;let ft=ln.join('  ·  ')||'Ticking them off one at a time';
+ while(x.measureText(ft).width>W-168&&ft.length>8)ft=ft.slice(0,-2);x.fillText(ft,84,1272);
  drawBadge(x,BADGES.filter(b=>b.cur(played)>=b.n));
  return c}
 let cardAv=null;
@@ -1944,6 +1962,8 @@ async function cardPortrait(){cardAv=null;
  if(!sb||!prof||!prof.avatar_path)return;
  try{const s=await sb.storage.from('avatars').createSignedUrl(prof.avatar_path,3600),u=s&&s.data&&s.data.signedUrl;if(!u)return;
   cardAv=await new Promise(ok=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>ok(im);im.onerror=()=>ok(null);setTimeout(()=>ok(null),5000);im.src=u})}catch(err){cardAv=null}}
+const cardBtn=()=>'<button class="btn primary pshare" data-gc="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share my Hundred card</span></button>';
+function hideCard(){const a=$('shCard');if(a)a.innerHTML=cardBtn()}
 const ordinal=n=>{const t=n%100,s=['th','st','nd','rd'];return n+(s[(t-20)%10]||s[t]||s[0])};
 async function makeCard(kind){cardKind=kind||'';
  const area=$('shCard');if(!area)return;area.innerHTML='<p class="about">Making your card...</p>';area.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
@@ -1953,7 +1973,7 @@ async function makeCard(kind){cardKind=kind||'';
   const c=cardKind==='b'?beyondCanvas():cardCanvas();cardBlob=await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/png'));
   if(cardUrl)URL.revokeObjectURL(cardUrl);cardUrl=URL.createObjectURL(cardBlob);
   const nb=lastBeyond?lastBeyond.c.n:0;cardText=cardKind==='b'?'I have played '+nb+' SA golf courses beyond the Top 100. See how far you can get on The Hundred: '+redirect():'I have played '+played.size+' of the SA Top 100 golf courses. Track yours on The Hundred: '+redirect();
-  area.innerHTML='<img class="cardimg" src="'+cardUrl+'" alt="'+(cardKind==='b'?'Your Beyond the Hundred card: '+nb+' off-list courses played':'Your Hundred card: '+played.size+' of 100 courses played')+'"><div class="row wrap2" style="margin-top:8px"><button class="btn primary" data-gs="1">Share image</button><button class="btn" data-gd="1">Save image</button><button class="btn" data-gw="1">WhatsApp text</button></div>'
+  area.innerHTML='<div class="pcv"><div class="pcvh"><span class="lab">'+(cardKind==='b'?'Your Beyond the Hundred card':'Your Hundred card')+'</span><button class="btn link" data-gx="1">Hide card</button></div><img class="cardimg" src="'+cardUrl+'" alt="'+(cardKind==='b'?'Your Beyond the Hundred card: '+nb+' off-list courses played':'Your Hundred card: '+played.size+' of 100 courses played')+'"><div class="pcva"><button class="btn primary" data-gs="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share image</button><button class="btn" data-gd="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Save image</button><button class="btn" data-gw="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>WhatsApp text</button></div></div>';area.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})
  }catch(e){area.innerHTML='<div class="banner err" role="alert">Could not make the card on this device. Try again.</div>'}}
 function saveCard(){if(!cardBlob)return;const a=document.createElement('a');a.href=cardUrl;a.download=cardKind==='b'?'my-beyond-card.png':'my-hundred-card.png';document.body.appendChild(a);a.click();a.remove()}
 async function shareCard(){
