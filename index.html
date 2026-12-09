@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-yHxM3v6UlVG6eS8C3gcphtMUCZGE5OXAIAIo9YcddA8=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-GahV8PY9lGx2WXEzOAKab05CfEGCGUd3HvKkex+y7EY=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -1108,9 +1108,9 @@ const seasonLabel=()=>S.season==='all'?'All time':'Season '+S.season;
 function seasons(){const x=new Set([String(new Date().getFullYear())]);rounds.forEach(r=>x.add(yr(r.played_on)));matches.forEach(m=>x.add(yr(m.played_on)));return [...x].sort().reverse()}
 function stats(wo){
  const st={},rs=rounds.filter(r=>inSeason(r.played_on)&&(!wo||r.witness_id));members.forEach(m=>st[m.user_id]={n:0,tot:0,best:0,wins:0,low:null});
- const g={};rs.forEach(r=>{const k=r.played_on+'|'+r.course_name.toLowerCase();(g[k]=g[k]||[]).push(r)});
+ const g={};rs.forEach(r=>{const k=rKey(r);(g[k]=g[k]||[]).push(r)});
  rs.forEach(r=>{const a=st[r.user_id];if(!a)return;a.n++;a.tot+=r.points;a.best=Math.max(a.best,r.points);if(a.low==null||r.gross<a.low)a.low=r.gross;
-  const grp=g[r.played_on+'|'+r.course_name.toLowerCase()],top=Math.max.apply(null,grp.map(x=>x.points));if(grp.length>1&&r.points===top&&top>0)a.wins++});
+  const grp=g[rKey(r)],top=Math.max.apply(null,grp.map(x=>x.points));if(grp.length>1&&r.points===top&&top>0)a.wins++});
  return st}
 function tally(a,side,res){a.n++;if(res==='half'){a.h++;a.pts+=1}else if(res===side){a.w++;a.pts+=3}else a.l++}
 function mstats(){
@@ -1250,7 +1250,7 @@ function roundsHtml(rs,own){
   return moWrap('r',m,i,plural(n,'round')+(best?' &middot; best '+best.points+' '+esc(first(best.user_id)):''),m.items.map(g=>roundCard(g,own)).join(''))}).join('')}
 function roundCard(g,own){
  const multi=g.rs.length>1,top=g.rs[0].points;
- return '<article class="rg"><div class="rgh"><div class="rgt"><div class="rgd">'+esc(dayLbl(g.d))+'</div><h3 class="rgc">'+esc(g.c)+'</h3></div><button class="btn ib" data-rcs="'+g.rs[0].id+'" aria-label="Share result card for '+esc(g.c)+', '+esc(dmy(g.d))+'">'+ICON_SH+'</button></div>'+
+ return '<article class="rg"><div class="rgh"><div class="rgt"><div class="rgd">'+esc(dayLbl(g.d))+(g.two?' &middot; Round '+g.n:'')+'</div><h3 class="rgc">'+esc(g.c)+'</h3></div><button class="btn ib" data-rcs="'+g.rs[0].id+'" aria-label="Share result card for '+esc(g.c)+', '+esc(dmy(g.d))+'">'+ICON_SH+'</button></div>'+
   g.rs.map(r=>roundRow(r,1+g.rs.filter(x=>x.points>r.points).length,multi,top,own)).join('')+'</article>'}
 function roundRow(r,pos,multi,top,own){
  if(redit===r.id)return '<div class="rnd redit">'+editRoundForm(r)+'</div>';
@@ -1323,10 +1323,10 @@ function matchBody(m){return (x,k)=>{
 async function rcFonts(){try{if(document.fonts&&document.fonts.load){await Promise.race([Promise.all([document.fonts.load('400 64px "Instrument Serif"'),document.fonts.load('600 40px "JetBrains Mono"'),document.fonts.load('500 30px Geist')]),new Promise(r=>setTimeout(r,1500))])}}catch(e){}}
 async function openResultCard(kind,id){
  const L=curLeague(),ln=L?L.name:'';let o,alt;
- if(kind==='r'){const r0=rounds.find(r=>r.id===id);if(!r0)return;const g=roundGroups(rounds.filter(r=>r.played_on===r0.played_on&&(r.course_name||'').trim().toLowerCase()===(r0.course_name||'').trim().toLowerCase()))[0];
+ if(kind==='r'){const r0=rounds.find(r=>r.id===id);if(!r0)return;const g=roundGroups(rounds.filter(r=>rKey(r)===rKey(r0)))[0],rn=g.two?' (round '+g.n+')':'';
   const yr0=String(g.d).slice(0,4);
-  o={league:ln,label:g.rs.length>1?'ROUND RESULT':'ROUND',course:g.c,date:longDate(g.d)||dmy(g.d),body:roundBody(g.rs),table:seasonTop(yr0,'r'),tableLabel:ln+' '+yr0+' table, avg pts'};
-  rcText=g.c+', '+dmy(g.d)+': '+g.rs.map(r=>nameOf(r.user_id)+' '+r.points+' pts').join(', ')+'.';rcName='round-'+g.d+'.png';
+  o={league:ln,label:(g.two?'ROUND '+g.n:'ROUND')+(g.rs.length>1?' RESULT':''),course:g.c,date:longDate(g.d)||dmy(g.d),body:roundBody(g.rs),table:seasonTop(yr0,'r'),tableLabel:ln+' '+yr0+' table, avg pts'};
+  rcText=g.c+', '+dmy(g.d)+rn+': '+g.rs.map(r=>nameOf(r.user_id)+' '+r.points+' pts').join(', ')+'.';rcName='round-'+g.d+(g.two?'-'+g.n:'')+'.png';
   alt='Result card for '+g.c+' on '+dmy(g.d)+': '+g.rs.map(r=>nameOf(r.user_id)+' '+r.points+' points, '+r.gross+' gross').join('; ')}
  else{const m=matches.find(q=>q.id===id);if(!m)return;const yr0=String(m.played_on).slice(0,4);
   o={league:ln,label:'MATCHPLAY',course:m.course_name||'Match',date:longDate(m.played_on)||dmy(m.played_on),body:matchBody(m),table:seasonTop(yr0,'m'),tableLabel:ln+' '+yr0+' matchplay, pts'};
@@ -1346,8 +1346,15 @@ async function shareResult(){
  saveResult();toast('Card saved. Attach it in WhatsApp.')}
 
 /* Round edit */
-let redit=null,rdraft=null,lconf=null;
-function roundGroups(rs){const g=[],ix={};rs.forEach(r=>{const k=r.played_on+'|'+(r.course_name||'').trim().toLowerCase();if(ix[k]==null){ix[k]=g.length;g.push({d:r.played_on,c:r.course_name,rs:[]})}g[ix[k]].rs.push(r)});g.forEach(x=>x.rs.sort((a,b)=>b.points-a.points||a.gross-b.gross));return g}
+let redit=null,rdraft=null,lconf=null,dupOk='';
+/* Two rounds on one day at one course (36 holes): each player's 1st logged round there that day is round 1, their 2nd is round 2, and so on. */
+var rkA=null,rkC={},rkM={};
+const rBase=r=>r.played_on+'|'+(r.course_name||'').trim().toLowerCase();
+function rkBuild(){if(rkA===rounds)return;rkA=rounds;rkC={};rkM={};const n={};rounds.slice().sort((a,b)=>String(a.created_at||'').localeCompare(String(b.created_at||''))).forEach(x=>{const b=rBase(x),u=b+'|'+x.user_id;n[u]=(n[u]||0)+1;rkC[x.id]=n[u];rkM[b]=Math.max(rkM[b]||1,n[u])})}
+function rSlot(r){rkBuild();return rkC[r.id]||1}
+function rKey(r){return rBase(r)+'|'+rSlot(r)}
+const rMulti=r=>{rkBuild();return (rkM[rBase(r)]||1)>1};
+function roundGroups(rs){const g=[],ix={};rs.forEach(r=>{const k=rKey(r);if(ix[k]==null){ix[k]=g.length;g.push({d:r.played_on,c:r.course_name,n:rSlot(r),two:rMulti(r),rs:[]})}g[ix[k]].rs.push(r)});g.forEach(x=>x.rs.sort((a,b)=>b.points-a.points||a.gross-b.gross));return g.map((x,i)=>[x,i]).sort((p,q)=>String(q[0].d).localeCompare(String(p[0].d))||q[0].n-p[0].n||p[1]-q[1]).map(p=>p[0])}
 function editRoundForm(r){
  const d=rdraft||{},v=k=>esc(d[k]==null?'':d[k]);
  return '<div class="lab">Editing '+esc(nameOf(r.user_id))+'</div>'+
@@ -1365,7 +1372,8 @@ async function saveRoundEdit(id){
  if(!d.played_on)return msg('Pick the date you played.');
  const m=chkVal(d.gross,'g')||chkVal(d.points,'s')||chkVal(d.handicap,'h');if(m)return msg(m);
  if(d.gross===''||d.points==='')return msg('Enter both gross strokes and Stableford points.');
- if(rounds.some(x=>x.id!==id&&x.user_id===r.user_id&&x.played_on===d.played_on&&x.course_name.toLowerCase()===name.toLowerCase()))return msg(nameOf(r.user_id)+' already has a round at that course on that date.');
+ const sig='e|'+id+'|'+d.played_on+'|'+name.toLowerCase();
+ if(dupOk!==sig&&rounds.some(x=>x.id!==id&&x.user_id===r.user_id&&x.played_on===d.played_on&&x.course_name.toLowerCase()===name.toLowerCase())){dupOk=sig;return msg(nameOf(r.user_id)+' already has a round at that course on that date. If they played twice that day, tap Save changes again.')}
  const c=D.find(x=>x.name.toLowerCase()===name.toLowerCase());
  const upd={played_on:d.played_on,course_rank:c?c.rank:null,course_name:c?c.name:name,gross:+d.gross,points:+d.points,handicap:d.handicap===''?null:+d.handicap};
  const b=document.querySelector('[data-res]');if(b)b.disabled=true;
@@ -1399,12 +1407,14 @@ $('saveR').onclick=async()=>{
  const uid=iOwn()?($('rfor').value||myId()):myId(),date=$('rd').value;
  if(!date){setMsg('smsg','Pick the date you played.');return}
  const c=D.find(x=>x.name.toLowerCase()===name.toLowerCase());
- if(rounds.some(r=>r.user_id===uid&&r.played_on===date&&r.course_name.toLowerCase()===name.toLowerCase())){setMsg('smsg',nameOf(uid)+' already has a round at that course on that date. Delete the old one first if it was a mistake.');return}
+ const sig='r|'+uid+'|'+date+'|'+name.toLowerCase()+'|'+g.value+'|'+s.value,prev=rounds.filter(r=>r.user_id===uid&&r.played_on===date&&r.course_name.toLowerCase()===name.toLowerCase());
+ if(prev.length&&dupOk!==sig){dupOk=sig;const same=prev.some(r=>r.gross===+g.value&&r.points===+s.value);setMsg('smsg',nameOf(uid)+' already has '+(same?'a round with this exact score':prev.length>1?prev.length+' rounds':'a round')+' at that course on that date. If this is another round from the same day, tap Save round again.');return}
  const btn=$('saveR');btn.disabled=true;const s0=s.value;
  const row={league_id:curL,user_id:uid,played_on:date,course_rank:c?c.rank:null,course_name:c?c.name:name,gross:+g.value,points:+s.value,created_by:myId()};if(hh.value!=='')row.handicap=+hh.value;
  const res=await sb.from('rounds').insert(row);
  btn.disabled=false;
  if(res.error){setMsg('smsg',errMsg(res.error));return}
+ dupOk='';
  let extra='',bg='';const before=new Set(played);
  if(c&&uid===myId()&&!played.has(c.rank)){const pr=await sb.from('played').upsert({user_id:myId(),course_rank:c.rank,played_on:date},{onConflict:'user_id,course_rank',ignoreDuplicates:true});if(!pr.error){played.add(c.rank);playedOn[c.rank]=date;extra=' and '+c.name+' ticked as played';bg=badgeGain(before,played)}}
  if(!c&&uid===myId()){const t=await tickOtherByName(name,date);if(t)extra=' and '+t+' ticked as played'}
@@ -1430,11 +1440,12 @@ $('saveM').onclick=async()=>{
  if(new Set(a.concat(b)).size!==a.length+b.length)return setMsg('mmsg','A golfer cannot be on both sides, or picked twice.');
  if(!S.mres)return setMsg('mmsg','Choose the result: which side won, or halved.');
  const key=x=>x.slice().sort().join('|');
- if(matches.some(m=>m.played_on===date&&((key(m.side_a)===key(a)&&key(m.side_b)===key(b))||(key(m.side_a)===key(b)&&key(m.side_b)===key(a)))))return setMsg('mmsg','That match is already logged for this date. Delete the old one first if it was a mistake.');
+ const sig='m|'+date+'|'+key(a)+'/'+key(b)+'|'+S.mres,prev=matches.filter(m=>m.played_on===date&&((key(m.side_a)===key(a)&&key(m.side_b)===key(b))||(key(m.side_a)===key(b)&&key(m.side_b)===key(a))));
+ if(prev.length&&dupOk!==sig){dupOk=sig;return setMsg('mmsg','These golfers already have '+(prev.length>1?prev.length+' matches':'a match')+' logged for this date. If they played again that day, tap Save match again.')}
  const row={league_id:curL,played_on:date,side_a:a,side_b:b,result:S.mres,created_by:myId()},cn=$('mc').value.trim();if(cn)row.course_name=cn;
  $('saveM').disabled=true;const res=await sb.from('matches').insert(row);$('saveM').disabled=false;
  if(res.error)return setMsg('mmsg',errMsg(res.error));
- setMsg('mmsg','');S.mres='';$('mc').value='';$('mpanel').open=false;await loadLeague();renderLeague();toast('Match saved.')};
+ dupOk='';setMsg('mmsg','');S.mres='';$('mc').value='';$('mpanel').open=false;await loadLeague();renderLeague();toast('Match saved.')};
 async function deleteMatch(id){
  const m=matches.find(x=>x.id===id);if(!m)return;
  const res=await sb.from('matches').delete().eq('id',id);
@@ -1896,7 +1907,7 @@ function h2hHtml(uid){
  matches.filter(m=>inSeason(m.played_on)).forEach(m=>{
   const mine=m.side_a.includes(mid)?'a':m.side_b.includes(mid)?'b':null,th=m.side_a.includes(uid)?'a':m.side_b.includes(uid)?'b':null;
   if(!mine||!th||mine===th)return;if(m.result==='half')h++;else if(m.result===mine)w++;else l++});
- const by={};rounds.filter(r=>inSeason(r.played_on)).forEach(r=>{const k=r.played_on+'|'+r.course_name.toLowerCase();(by[k]=by[k]||{})[r.user_id]=r});
+ const by={};rounds.filter(r=>inSeason(r.played_on)).forEach(r=>{const k=rKey(r);(by[k]=by[k]||{})[r.user_id]=r});
  let rw=0,rt=0,rl=0;Object.values(by).forEach(g=>{const a=g[mid],b=g[uid];if(!a||!b)return;if(a.points>b.points)rw++;else if(a.points<b.points)rl++;else rt++});
  const st=stats(),a=st[mid]||{n:0,tot:0},b=st[uid]||{n:0,tot:0},nm=esc(nameOf(uid));
  const avg=x=>x.n?(x.tot/x.n).toFixed(1):'-';
