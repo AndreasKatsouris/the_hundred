@@ -69,6 +69,23 @@ Deno.test("join: owner and players told, joiner excluded; roster at pin time ski
   eq(await build(fakeDb(t), "booking_players", { booking_id: "bk", user_id: B, joined_at: "2026-12-04T09:00:00Z" }), null);
 });
 
+Deno.test("reaction on a round: only the player is told, own round skipped", async () => {
+  const t = { ...base(), rounds: [{ id: "r1", league_id: L, user_id: A, course_name: "Blair Atholl", points: 37 }] };
+  const p = await build(fakeDb(t), "reactions", { round_id: "r1", match_id: null, user_id: B, emoji: "fire" });
+  eq(p!.only, [A]); eq(p!.actor, B); eq(p!.key, "x:r1:b");
+  eq(p!.msg.title, "Andy reacted 🔥");
+  eq(p!.msg.body, "Andy reacted 🔥 to your 37 pts at Blair Atholl.");
+  eq(await build(fakeDb(t), "reactions", { round_id: "r1", match_id: null, user_id: A, emoji: "fire" }), null);
+  eq(await build(fakeDb(t), "reactions", { round_id: "r1", match_id: null, user_id: B, emoji: "nope" }), null);
+});
+
+Deno.test("reaction on a match: the players minus the reactor", async () => {
+  const t = { ...base(), matches: [{ id: "m1", league_id: L, course_name: null, side_a: [A, C], side_b: [B, "zz"], result: "a" }] };
+  const p = await build(fakeDb(t), "reactions", { round_id: null, match_id: "m1", user_id: B, emoji: "haha" });
+  eq(p!.only, [A, C, "zz"]);
+  eq(p!.msg.body, "Andy reacted 😂 to your match.");
+});
+
 Deno.test("dedupe: first claim wins", async () => {
   const db = fakeDb(base());
   eq(await claim(db, "m:x"), true);
