@@ -1,6 +1,7 @@
 // Supabase Edge Function: push-notify.
 // Called by the notify_push() database trigger (pg_net) after a round is pinned (bookings),
-// a match is logged (matches) or someone joins a pinned round (booking_players).
+// a match is logged (matches), someone joins a pinned round (booking_players) or someone
+// reacts to a round or match (reactions: only the player(s) on it are told).
 // Sends a phone push to the other league members who switched alerts on.
 //
 // Deploy with JWT verification OFF (the database calls it, authenticated by a shared secret):

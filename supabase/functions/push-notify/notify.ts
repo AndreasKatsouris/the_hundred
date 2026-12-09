@@ -13,6 +13,7 @@ const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const day = (d: string) => { const t = new Date(d + "T12:00:00Z"); return `${DOW[t.getUTCDay()]} ${t.getUTCDate()} ${MON[t.getUTCMonth()]}`; };
 const hhmm = (t: string) => String(t || "").slice(0, 5);
+export const EMOJI: Record<string, string> = { fire: "🔥", clap: "👏", flag: "⛳", haha: "😂", ouch: "😬", beer: "🍺" };
 const join = (names: string[]) => names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " & " + names[names.length - 1];
 
 export function sameSecret(a: string, b: string): boolean {
@@ -74,6 +75,29 @@ export async function build(db: Db, table: string, r: Rec): Promise<{ league: st
     return {
       league: b.league_id, actor: p.user_id, only: players, key: `j:${b.id}:${p.user_id}`,
       msg: { title: "Your round is filling up", body: `${n[p.user_id]} joined ${b.course_name}, ${day(b.play_on)}. ${left ? left + " spot" + (left === 1 ? "" : "s") + " left." : "The round is full."}`, url: APP + "?b=" + b.id, tag: "b-" + b.id },
+    };
+  }
+  if (table === "reactions") {
+    const x = r as { round_id: string | null; match_id: string | null; user_id: string; emoji: string };
+    const e = EMOJI[x.emoji];
+    if (!e) return null;
+    const n = await names(db, [x.user_id]);
+    const who = n[x.user_id] ?? "A mate";
+    if (x.round_id) {
+      const { data: rd } = await db.from("rounds").select("id, league_id, user_id, course_name, points").eq("id", x.round_id).maybeSingle();
+      if (!rd || rd.user_id === x.user_id) return null;
+      return {
+        league: rd.league_id, actor: x.user_id, only: [rd.user_id], key: `x:${rd.id}:${x.user_id}`,
+        msg: { title: `${who} reacted ${e}`, body: `${who} reacted ${e} to your ${rd.points} pts at ${rd.course_name}.`, url: APP + "?lg=" + rd.league_id + "&tab=L", tag: "x-" + rd.id },
+      };
+    }
+    const { data: m } = await db.from("matches").select("id, league_id, course_name, side_a, side_b, result").eq("id", x.match_id).maybeSingle();
+    if (!m) return null;
+    const players = [...m.side_a, ...m.side_b].filter((u: string) => u !== x.user_id);
+    if (!players.length) return null;
+    return {
+      league: m.league_id, actor: x.user_id, only: players, key: `x:${m.id}:${x.user_id}`,
+      msg: { title: `${who} reacted ${e}`, body: `${who} reacted ${e} to your match${m.course_name ? " at " + m.course_name : ""}.`, url: APP + "?lg=" + m.league_id + "&tab=L", tag: "x-" + m.id },
     };
   }
   return null;
