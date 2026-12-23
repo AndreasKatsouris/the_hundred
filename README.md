@@ -24,6 +24,8 @@ It is a static web app (one `index.html`, no build step) backed by Supabase for 
 
 **Tour planner.** Pick up to 12 courses on the map. The planner builds a route with travel days, spare days, tee times and a per-player cost estimate from member-reported green fees. The result can be saved as PDF or shared as text, and the "Trip brief (AI)" button calls the `tour-brief` edge function for a written itinerary.
 
+**Coin case.** Players collect the yardage coins sold at Top 100 clubs. Each coin is a row in `coins` with optional photos of both sides in the private `coins` storage bucket, visible to league mates. The case opens from a player's profile, a course page has a button to add its coin, and logging a round at a Top 100 course asks for it. Clubs without a coin can be marked so they do not count as missing. The screens stay hidden until the `coins` table exists.
+
 **Phone alerts.** Each member can switch on push alerts per phone under Profile and settings, Settings and account. League mates then get a notification when someone pins a round on the 19th Hole, logs a match, or joins a round they are in. Tapping it opens the round or the League tab. On iPhone this only works from the Home Screen app (iOS 16.4 or later); in Safari the switch explains that.
 
 **Smaller touches.** Course of the month (the same for everyone, worked out from the calendar month), an add-to-home-screen nudge after the first logged round, and long-form date helpers under date inputs.
@@ -72,14 +74,14 @@ By default this talks to the live Supabase project in `config.js`, so anything y
 
 ### What is and is not in the repo
 
-All 15 migrations and both edge functions (`supabase/functions/tour-brief` and `supabase/functions/push-notify`) are in the repo, so the schema, RLS policies, RPCs, storage buckets and realtime publication can be rebuilt from here.
+All 17 migrations and both edge functions (`supabase/functions/tour-brief` and `supabase/functions/push-notify`) are in the repo, so the schema, RLS policies, RPCs, storage buckets and realtime publication can be rebuilt from here.
 
 Some things still live only in the Supabase dashboard and are not backed up by this repo. These are the `ANTHROPIC_API_KEY`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` and `PUSH_WEBHOOK_SECRET` function secrets, the `push_webhook_secret` Vault secret, the auth settings (redirect URLs, email templates, which sign-in methods are on), and any edits made to the function in the dashboard after it was deployed. The function file was saved from a local copy, so if it was ever edited in the dashboard the deployed version may differ. To check, run `supabase functions download tour-brief` and compare.
 
 ### Setting up a new Supabase project
 
 1. Create a project and note its URL and publishable key.
-2. Apply the migrations: `supabase link --project-ref <ref>` then `supabase db push`. This creates the tables, RPCs, `board` and `avatars` buckets and the realtime publication.
+2. Apply the migrations: `supabase link --project-ref <ref>` then `supabase db push`. This creates the tables, RPCs, `board`, `avatars` and `coins` buckets and the realtime publication.
 3. Change `ORIGIN` at the top of `supabase/functions/tour-brief/index.ts` to the new site's address.
 4. Deploy the edge function and set its secret: `supabase functions deploy tour-brief` and `supabase secrets set ANTHROPIC_API_KEY=...`.
 5. For phone alerts: generate VAPID keys (`npx web-push generate-vapid-keys`) and a random secret (`openssl rand -hex 32`), then `supabase secrets set VAPID_PUBLIC_KEY=... VAPID_PRIVATE_KEY=... PUSH_WEBHOOK_SECRET=...`, deploy with `supabase functions deploy push-notify --no-verify-jwt`, and in the SQL editor run `select vault.create_secret('<the same secret>', 'push_webhook_secret');`. Change the function URL in `notify_push()` (migration `20261204090000_push_alerts.sql`) and `APP` in `push-notify/notify.ts` to the new project and site.

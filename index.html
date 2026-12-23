@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-A9CBcvUy1jsQabXS6lG5lxscUFiGWhVvCQhZZtRsIXo=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Un590c+86+qyQ0/POZzApPQzfA3hd6pUI24lg6tU9Q4=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -363,6 +363,49 @@ body.tourOpen #map{visibility:hidden}body.tourOpen #toast{z-index:2100}
 
 .pp .btn.link{display:block;border-width:0;padding:12px 0;margin-top:0;min-height:44px;text-align:left}
 .card .btn.link{padding-left:0;padding-right:0;margin-left:0;border-width:0}
+
+/* Coin case */
+#coin{position:fixed;inset:0;z-index:46;background:var(--bone);overflow-y:auto;overscroll-behavior:contain;padding-top:env(safe-area-inset-top)}
+#coin[hidden]{display:none}
+body.cn-on{overflow:hidden}body.cn-on #toast{z-index:60}body.cn-on #wit{z-index:48}
+.cnw{max-width:560px;min-height:100%;margin:0 auto;padding:6px 16px 0;display:flex;flex-direction:column}
+#cnBody{flex:1;display:flex;flex-direction:column}
+.cntb .btn{padding:8px 0;text-decoration:none;color:var(--ink2)}
+#coin h2{font-size:2rem;line-height:1.1}.cnsub,.cnm{margin:2px 0 0;color:var(--muted);font-size:.88rem}
+.cnbox{margin:12px 0 0}
+.cnh{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin-top:10px}.cnh h3{font-size:1.45rem}.cnh .cnm{margin:0}.cnh .btn{padding:8px 0}
+.cng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+.cnc{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.82rem;line-height:1.25;font-weight:500;text-align:center;overflow-wrap:anywhere}
+.cnc small{font-weight:400;font-size:.75rem;color:var(--muted);margin-top:-4px}
+.cnd{position:relative;display:flex;align-items:center;justify-content:center;width:84px;aspect-ratio:1;border-radius:50%;overflow:hidden;flex:none;background:var(--sand);box-shadow:0 2px 5px rgb(0 0 0 / .28)}
+.cnd img{width:100%;height:100%;object-fit:cover;display:block}
+.cnd b{font:400 1.7rem/1 var(--serif)}
+.cnd.np{background:var(--cream);border:5px solid var(--amber);color:var(--ink)}
+.cnd.slot{box-shadow:inset 0 2px 4px rgb(0 0 0 / .14);color:var(--muted)}
+.cnd.add{background:none;border:2px dashed var(--amber-p);box-shadow:none;color:var(--ink)}
+.cnd.add svg{width:34%;height:34%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.cnemp{margin:18px 0}
+.cnft{position:sticky;bottom:0;margin:auto -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bone);border-top:1px solid var(--line)}.cnft .btn{width:100%}.cng+.cnft{margin-top:auto}.cng{margin-bottom:16px}.cng+.cnh{margin-top:-4px}
+.cn2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 4px 8px}.cn2.one{grid-template-columns:minmax(0,220px);justify-content:center}
+.cnf{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:.85rem;color:var(--muted);text-align:center}.cnf .cnd{width:100%;max-width:200px;box-shadow:0 5px 14px rgb(0 0 0 / .28)}.cnf .cnd.add{box-shadow:none}.cnf .cnd.slot{box-shadow:inset 0 3px 7px rgb(0 0 0 / .14)}.cnf .cnd b{font-size:3.4rem}.cnf>.cnpk{width:100%;display:flex;justify-content:center}
+.cnf .cnd.add svg{width:22%;height:22%}
+.cnpk{position:relative;cursor:pointer}.cnpk input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer;font-size:16px}
+.cnpk:focus-within{outline:2px solid var(--ink);outline-offset:2px;border-radius:var(--r3)}.cnf>.cnpk:focus-within{border-radius:50%}
+.btn.cnpk,.btn.cnwide{display:flex;align-items:center;justify-content:center;text-align:center}
+.cnwide{width:100%;margin-top:8px;min-height:48px}
+.cnbt{display:flex;gap:8px;margin-top:8px}.cnbt .btn{flex:1 1 0;padding:8px 6px;font-size:.9rem}
+.cnr{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.cnr b{font-weight:600}.cnr span:last-child{color:var(--muted);font-size:.88rem;text-align:right}
+.cnl{padding:11px 0;border-bottom:1px solid var(--line)}.cnr.cnl .w{color:var(--ink);font-weight:600}
+.cnrm{text-align:center;margin:14px 0 24px}.cnrm .btn{color:var(--crit)}
+.cncr{margin:14px 0 10px}.cnv{width:min(100%,340px);margin:0 auto 14px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px var(--amber);touch-action:none}.cnv canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+#cnz{width:100%;min-height:44px;accent-color:var(--ink)}
+.cntile{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:0 0 14px;padding:10px 12px;background:var(--cream);border:1px solid var(--line2);border-radius:var(--r4);text-align:left;cursor:pointer}
+.cpb .cntile{margin:8px 0 0;border-color:var(--line)}
+.cntile>svg{width:18px;height:18px;flex:none;margin-left:auto;fill:none;stroke:var(--muted);stroke-width:2;transform:rotate(-90deg)}
+.cnst{display:flex;flex:none}.cnst .cnd{width:42px}.cnst .cnd+.cnd{margin-left:-14px}.cnst .cnd b{font-size:1rem}.cnst .cnd.np{border-width:3px}.cnst .cnd.add svg{width:50%;height:50%}
+.cntx b{display:block;font:400 1.2rem/1.2 var(--serif)}.cntx small{color:var(--muted);font-size:.82rem}
+.cnask{display:flex;flex-direction:column;align-items:center;gap:10px;margin:14px 0 16px;font-weight:600}.cnd.big{width:112px}
+[data-theme=masters] #coin h2{color:var(--mg)}[data-theme=masters] .cnd.add{border-color:var(--mg);color:var(--mg)}
 
 /* Course page */
 #cpg{position:fixed;inset:0;z-index:45;background:var(--bone);overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
@@ -758,6 +801,7 @@ html[data-bar=dock] #toast{bottom:calc(var(--nav) + 26px + env(safe-area-inset-b
  <div style="display:flex;justify-content:center;flex-wrap:wrap"><button type="button" class="btn link" id="aLink" data-am="link" style="display:none">Email me a sign-in link instead</button><button type="button" class="btn link" id="aPwd" data-am="in">Use a password instead</button><button type="button" class="btn link" id="aForgot" data-am="forgot" style="display:none">Forgot your password?</button><button type="button" class="btn link" id="aBack" data-am="in" style="display:none">Back to log in</button></div>
 </div></div>
 <div id="cpg" role="dialog" aria-modal="true" aria-labelledby="cpgName" hidden></div>
+<div id="coin" role="dialog" aria-modal="true" aria-labelledby="cnT" hidden></div>
 <div id="lbx" role="dialog" aria-modal="true" aria-label="Photo" hidden><button class="shbk" data-lbc="" aria-label="Close photo"></button><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure><div class="lbr"><button class="btn" id="lbclose" data-lbc="">Close</button><button class="btn" id="lbdel" data-pd="" hidden>Remove photo</button></div></div>
 <div id="wit" role="dialog" aria-modal="true" aria-labelledby="witT" hidden><button class="shbk" data-wx="1" aria-label="Close"></button><div class="shp"><div class="shh"><h2 id="witT"></h2></div><div id="witBody"></div></div></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName" hidden><button class="shbk" data-close="" aria-label="Close profile"></button><div class="shp"><div class="shh"><h2 id="shName"></h2><button class="btn" id="shClose" data-close="">Close</button></div><div id="shBody"></div><div id="shMine" hidden><details class="pgr" id="pcEdit" data-pk="edit"><summary><span class="ls">Edit your player card</span><span class="lo">Photo, nickname, favourites<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="pgb"><label class="lab" for="pcfile" style="margin-top:12px">Photo</label><input id="pcfile" type="file" accept="image/*"><div id="pcpick" hidden><img id="pcimg" class="pcprev" alt="Preview of your portrait" width="160" height="160"><div class="row" style="margin-top:8px"><button class="btn" type="button" data-pcs="highlands" aria-pressed="true">Highlands</button><button class="btn" type="button" data-pcs="plain" aria-pressed="false">Plain photo</button></div></div><button class="btn link" id="pcrm" type="button" hidden>Remove photo</button><label class="lab" for="pcnick" style="margin-top:12px">Nickname</label><input id="pcnick" type="text" maxlength="24" autocomplete="off"><label class="lab" for="pcdrink" style="margin-top:12px">Favourite drink</label><input id="pcdrink" type="text" maxlength="40" autocomplete="off"><label class="lab" for="pcfav" style="margin-top:12px">Favourite course</label><input id="pcfav" type="text" maxlength="80" list="cl" autocomplete="off"><div class="fmsg" id="pcmsg" role="alert"></div><button class="btn primary" id="pcsave" type="button" style="margin-top:12px;width:100%">Save player card</button><p class="about" style="margin:8px 0 0">League mates can see your card. Your one-line bio is written by your mates, not by you. The Highlands look is made on your phone, the original photo is never uploaded.</p></div></details><details class="pgr" data-pk="set"><summary><span class="ls">Settings and account</span><span class="lo" id="setSum">Masters, app bar, alerts, handicap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="pgb"><div id="prefs"><div class="prow"><span class="pl" id="barL"><b>App bar style</b><small id="barD">Try both. Saved on this phone.</small></span><div class="bseg" role="radiogroup" aria-labelledby="barL"><button type="button" role="radio" data-bar="" aria-checked="true">Scorecard</button><button type="button" role="radio" data-bar="dock" aria-checked="false">Dock</button></div></div><div class="prow"><span class="pl" id="thmL"><b>Masters mode</b><small id="thmD">Augusta green, yellow and white. Saved on this phone.</small></span><button class="sw" id="thm" type="button" role="switch" aria-checked="false" aria-labelledby="thmL" aria-describedby="thmD"></button></div><div class="prow"><span class="pl" id="alL"><b id="alLab">Alerts on this phone</b><small id="alSub">Get a buzz when a mate pins a round, logs a match or joins your round.</small><span class="fmsg" id="almsg" role="alert"></span></span><button class="sw" id="alSw" type="button" role="switch" aria-checked="false" aria-labelledby="alLab" aria-describedby="alSub"></button></div></div><label class="lab" for="hcp" style="margin-top:12px">Your handicap index</label><div class="row"><input id="hcp" type="number" step="0.1" inputmode="decimal" placeholder="e.g. 14.2"><button class="btn" id="hsave">Save</button></div><div class="fmsg" id="hmsg" role="alert"></div><p class="about" style="margin:0">Optional. It shows next to your name and is saved with each round you log. League members can see it. Stableford points already account for it, so it does not change the rankings.</p><label class="lab" for="dn" style="margin-top:12px">Display name</label><div class="row"><input id="dn" type="text" maxlength="40" autocomplete="name"><button class="btn" id="dsave">Save</button></div><div class="fmsg" id="dmsg" role="alert"></div><div id="shLeague"></div><button class="btn" id="logout" style="margin-top:12px">Log out</button></div></details></div><p class="about pself" id="shFoot" hidden>Self-reported by the golfer.</p></div></div>
@@ -1091,7 +1135,7 @@ async function authSubmit(){
   return authInfo(t.includes('confirm')?'Confirm your email first. Tap the link we sent you, then log in.':'Email or password is not right. Try again or reset your password.','err')}
  await enter(r.data.user)}
 
-function resetData(){unsubRT();lconf=null;redit=null;rdraft=null;played=new Set();fav=new Set();playedOn={};prof=null;myLeagues=[];curL=null;members=[];profs={};rounds=[];matches=[];bookings=[];bplayers=[];photos=[];reacts=[];rxOK=false;render();renderLeague()}
+function resetData(){unsubRT();lconf=null;redit=null;rdraft=null;played=new Set();fav=new Set();playedOn={};prof=null;myLeagues=[];curL=null;members=[];profs={};rounds=[];matches=[];bookings=[];bplayers=[];photos=[];reacts=[];rxOK=false;coins=new Map();cnOK=false;cnUrls={};if(cn)cnHide();render();renderLeague()}
 async function enter(user){
  me=user;
  let p=await sb.from('profiles').select('*').eq('id',me.id).maybeSingle();
@@ -1102,7 +1146,8 @@ async function enter(user){
  showAuth(false);document.body.classList.remove('gate');
  linkSent=false;$('aCode').value='';render();renderLeague();await consumePendingJoin();await openPendingBooking();await openPendingLeague();await handlePendingWitness();syncAlerts()}
 async function loadMine(){
- const [pl,wl,ms]=await Promise.all([sb.from('played').select('course_rank,played_on').eq('user_id',me.id),sb.from('wishlist').select('course_rank').eq('user_id',me.id),sb.from('league_members').select('league_id,role').eq('user_id',me.id)]);
+ const [pl,wl,ms,co]=await Promise.all([sb.from('played').select('course_rank,played_on').eq('user_id',me.id),sb.from('wishlist').select('course_rank').eq('user_id',me.id),sb.from('league_members').select('league_id,role').eq('user_id',me.id),sb.from('coins').select('*').eq('user_id',me.id)]);
+ cnOK=!co.error;coins=cnMap(co.data); // no coins table yet: the coin case stays hidden
  played=new Set((pl.data||[]).map(r=>r.course_rank));playedOn={};(pl.data||[]).forEach(r=>{if(r.played_on)playedOn[r.course_rank]=r.played_on});
  fav=new Set((wl.data||[]).map(r=>r.course_rank));
  const ids=(ms.data||[]).map(r=>r.league_id);
@@ -1375,7 +1420,8 @@ async function openResultCard(kind,id){
   rcText=matchLine(m)+(m.course_name?' at '+m.course_name:'')+', '+dmy(m.played_on)+'.';rcName='match-'+m.played_on+'.png';alt='Match card: '+matchLine(m)}
  if(L)rcText+=' '+L.name+' on The Hundred. Join us: '+inviteLink(L);
  witOpen('Share result','<p class="about" id="rcwait">Making the card...</p>');
- await rcFonts();
+ await rcFonts();await rcShow(o,alt)}
+async function rcShow(o,alt){
  try{const c=resultCanvas(o);rcBlob=await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/png'));
   if(rcUrl)URL.revokeObjectURL(rcUrl);rcUrl=URL.createObjectURL(rcBlob);if($('wit').hidden||!$('rcwait'))return;
   $('witBody').innerHTML='<img class="cardimg" src="'+rcUrl+'" alt="'+esc(alt)+'"><div class="row wrap2" style="margin-top:12px"><button class="btn primary" data-xs="1">Share image</button><button class="btn" data-xd="1">Save image</button><button class="btn" data-xw="1">WhatsApp text</button></div>';
@@ -1463,7 +1509,8 @@ $('saveR').onclick=async()=>{
  setMsg('smsg','');setMsg('cmsg','');$('rcc').value='';g.value='';s.value='';$('rpanel').open=false;
  await loadLeague();renderLeague();fillHcp();render();
  const saved={user_id:uid,played_on:date,course_name:c?c.name:name,points:+s0};
- toast('Round saved'+extra+'.'+(bg?' Milestone unlocked: '+bg+'.':''),'Share recap',()=>shareRecap(saved))};
+ const line='Round saved'+extra+'.'+(bg?' Milestone unlocked: '+bg+'.':''),say=()=>toast(line,'Share recap',()=>shareRecap(saved));
+ if(c&&uid===myId()&&cnOK&&!coins.has(c.rank))cnPrompt(c.rank,date,line,say);else say()};
 async function deleteRound(id){
  const r=rounds.find(x=>x.id===id);if(!r)return;
  const res=await sb.from('rounds').delete().eq('id',id);
@@ -1580,15 +1627,15 @@ async function openProfile(uid){
   h2hHtml(uid)+
   '<div class="pcard2"><div class="cprog"><div class="cpt"><span><b>'+top+'</b> of 100 played</span><span class="nx">'+(nb?(nb.n-top)+' more to '+esc(nb.t):'The full Hundred. Done.')+'</span></div><div class="prog" role="progressbar" aria-label="Top 100 played" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+top+'"><i style="width:'+top+'%"></i></div></div>'+
   '<div class="lab">'+esc(seasonLabel())+'</div><div class="ptiles">'+t3(a.n,a.n===1?'round':'rounds')+t3(a.n?(a.tot/a.n).toFixed(1):'-','avg points')+t3(a.wins,a.wins===1?'win':'wins')+'</div></div>'+
-  '<div class="pgl">'+
+  '<div id="cnTile"></div><div class="pgl">'+
   pGrp('stats','All season stats',a.n?'Best '+a.best+' pts':'No rounds yet','<div class="sgrid">'+t3(a.tot,'points')+t3(a.best,'best round')+t3(a.low==null?'-':a.low,'low gross')+t3(mp.pts,'match pts')+t3(mp.n,'matches')+t3(hcpOf(uid)==null?'-':hcpOf(uid),'handicap')+'</div>')+
   pGrp('courses','Courses played',top+' of 100',top?'<table class="ltable">'+rows.map(x=>{const c=D[x.course_rank-1];return '<tr><td class="r">'+c.rank+'</td><td class="nm"><b>'+esc(c.name)+'</b><span class="s">'+esc(c.town)+', '+c.province+(x.played_on?' &middot; '+dmy(x.played_on):'')+'</span></td></tr>'}).join('')+'</table>':'<p class="about" style="margin:0">No courses ticked yet.</p>')+
   pGrp('miles','Milestones',earned+' of '+BADGES.length+' earned',badgesHtml(set))+
   (by?pGrp('beyond','Beyond the Hundred',on+' played',by+(mine?'<button class="btn" data-gb="1" style="width:100%;margin-top:12px">Share my Beyond the Hundred card</button>':'')):'')+
   pcBioHtml(uid,bios)+'</div>';
- $('shMine').hidden=!mine;$('shFoot').hidden=false;pcardFill()}
+ $('shMine').hidden=!mine;$('shFoot').hidden=false;pcardFill();cnTileFill(uid,rows.map(x=>x.course_rank))}
 function closeProfile(){lconf=null;$('sheet').hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeProfile()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden&&!cn)closeProfile()});
 
 $('aForm').addEventListener('submit',e=>{e.preventDefault();authSubmit()});
 $('aPass').addEventListener('input',()=>{const n=$('aPass').value.length;$('aHint').textContent=n>=8&&!passMsg()?'Good. That password works.':'At least 8 characters ('+Math.min(n,8)+'/8). Avoid your name or email.';$('aPass').removeAttribute('aria-invalid')});
@@ -1860,8 +1907,8 @@ function cpgOpen(rank){const c=D[rank-1];if(!c)return;
 function cpgClose(fromPop){if(!cpgRank)return;cpgRank=0;$('cpg').hidden=true;$('cpg').innerHTML='';document.body.classList.remove('cpg-on');
  if(!fromPop&&history.state&&history.state.cpg){try{history.back()}catch(e){}}
  if(cpgFocus&&cpgFocus.focus&&document.contains(cpgFocus))cpgFocus.focus({preventScroll:true})}
-window.addEventListener('popstate',()=>{if(cpgRank)cpgClose(true)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cpgRank&&$('lbx').hidden)cpgClose()});
+window.addEventListener('popstate',()=>{if(cn)cnPop();else if(cpgRank)cpgClose(true)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cpgRank&&!cn&&$('lbx').hidden)cpgClose()});
 async function cpgLoad(rank){const seq=++cpgSeq;if(!sb||!me){cpgPaint();return}
  const ids=members.map(m=>m.user_id);
  const jobs=[curL?sb.from('board_photos').select('*').eq('league_id',curL).eq('course_rank',rank).order('created_at',{ascending:false}).limit(12):null,
@@ -1897,7 +1944,7 @@ function cpgPaint(){const rank=cpgRank,c=D[rank-1];if(!c)return;const n=esc(c.na
   '<div class="cpa"><button class="btn'+(pl?' done':'')+'" data-p="'+rank+'" aria-pressed="'+pl+'">'+cpIco('ok')+(pl?'Played'+(playedOn[rank]?'<small>'+shortDay(playedOn[rank])+'</small>':''):'Mark played')+'</button>'+
   (L?'<button class="btn" data-cpgbk="'+rank+'">'+cpIco('bk')+'Plan a round</button>':'')+
   '<button class="btn" data-cpgmap="'+rank+'">'+cpIco('map')+'Map</button>'+
-  '<a class="btn" target="_blank" rel="noopener" href="'+maps(c)+'" aria-label="Directions to '+n+' (opens Google Maps)">'+cpIco('dir')+'Directions</a></div>';
+  '<a class="btn" target="_blank" rel="noopener" href="'+maps(c)+'" aria-label="Directions to '+n+' (opens Google Maps)">'+cpIco('dir')+'Directions</a></div>'+cnRowBtn(rank);
  if(L){const rs=rounds.filter(r=>r.course_rank===rank),best=rs.reduce((b,r)=>!b||r.points>b.points?r:b,null);
   const who=cpgPlayers?cpgPlayers.map(p=>p.user_id):null,nm=members.length;
   h+='<section class="cps"><p class="lbl">'+esc(L.name)+'</p><div class="cplg">';
@@ -1928,6 +1975,170 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(cpgRank&&(d.f||d.p))setTimeout(()=>{if(cpgRank)cpgPaint()},400)});
 function closePhoto(){$('lbx').hidden=true;$('lbimg').removeAttribute('src');if(lbFocus&&lbFocus.focus)lbFocus.focus()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lbx').hidden)closePhoto()});
+
+/* Coin case: yardage coins collected at Top 100 clubs. One row per player per course in `coins`.
+   #coin is one full-screen dialog with two views, the case (rank 0) and a single coin. Each view is a browser
+   history entry holding {coin:{uid,rank,d}}, so the phone's back button steps coin -> case -> where you came from. */
+let coins=new Map(),cnOK=false,cn=null,cnRows=new Map(),cnPl=[],cnPlOn={},cnWho=null,cnAll=false,cnMore=false,cnThen=null,cnFocus=null,cnSeq=0,cnCrop=null,cnUrls={},cnUrlsAt=0,cnBusy=false,cnAsk=null,cnDel=false,tileRows=null,tilePl=[];
+const cnMap=rows=>new Map((rows||[]).filter(r=>D[r.course_rank-1]).map(r=>[r.course_rank,r]));
+const cnHas=(m,r)=>{const x=m.get(r);return !!x&&!x.no_coin};
+/* Last added first, so a coin you just added is on top even when the round was years ago. */
+const cnOwned=m=>[...m.values()].filter(r=>!r.no_coin).sort((a,b)=>String(b.created_at||'').localeCompare(String(a.created_at||''))||a.course_rank-b.course_rank);
+const cnToGet=(m,pl)=>pl.filter(r=>!m.has(r)).sort((a,b)=>a-b);
+const cnMine=()=>!!cn&&cn.uid===myId();
+const cnPlus='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>';
+function cnDisc(rank,row,side){const p=row&&(side==='b'?row.back_path:row.front_path),u=p&&cnUrls[p];
+ return u?'<span class="cnd"><img src="'+esc(u)+'" alt=""></span>':'<span class="cnd np" aria-hidden="true"><b>'+rank+'</b></span>'}
+async function cnSign(paths){if(Date.now()-cnUrlsAt>36e5*.75){cnUrls={};cnUrlsAt=Date.now()}
+ const need=[...new Set(paths.filter(p=>p&&!cnUrls[p]))];if(!need.length)return;
+ try{const s=await sb.storage.from('coins').createSignedUrls(need,3600);(s.data||[]).forEach(x=>{if(x.signedUrl)cnUrls[x.path]=x.signedUrl})}catch(e){}}
+
+/* Way in from a profile: the newest coins and the count. */
+function cnTile(uid,m,pl){const mine=uid===myId(),own=cnOwned(m),tg=cnToGet(m,pl).length;if(!own.length&&!mine)return '';
+ const sub=own.length?own.length+(own.length===1?' coin':' coins')+(tg?' &middot; '+tg+' still to get':''):tg?tg+' still to get':'Collect one at every club you play';
+ return '<button class="cntile" data-cncase="'+uid+'">'+(own.length?'<span class="cnst">'+own.slice(0,3).map(r=>cnDisc(r.course_rank,r)).join('')+'</span>':'<span class="cnst"><span class="cnd add">'+cnPlus+'</span></span>')+'<span class="cntx"><b>Coin case</b><small>'+sub+'</small></span>'+CHV+'</button>'}
+async function cnTileFill(uid,pl){const el=$('cnTile');if(!el||!cnOK)return;tilePl=pl;tileRows=null;
+ if(uid===myId())tileRows=coins;else{const r=await sb.from('coins').select('*').eq('user_id',uid);if(r.error)return;tileRows=cnMap(r.data)}
+ await cnSign(cnOwned(tileRows).slice(0,3).map(r=>r.front_path));if(uid===pUid&&$('cnTile'))$('cnTile').innerHTML=cnTile(uid,tileRows,pl)}
+/* Way in from a course page. */
+function cnRowBtn(rank){if(!cnOK)return '';const r=coins.get(rank),has=cnHas(coins,rank);
+ return '<button class="cntile" data-cnc="'+rank+'"><span class="cnst">'+(has?cnDisc(rank,r):'<span class="cnd add">'+(r?'':cnPlus)+'</span>')+'</span><span class="cntx"><b>'+(has?'Coin collected':r?'No coin at this club':'Add the coin')+'</b><small>'+(has?(r.collected_on?shortDay(r.collected_on):'In your coin case'):r?'You marked it as not sold here':'Did you pick up the yardage coin?')+'</small></span>'+CHV+'</button>'}
+
+function cnOpen(uid,rank){if(!cnOK||!me)return;const d=cn?cn.d+1:1;if(!cn){cnFocus=document.activeElement;cnAll=false;cnMore=false}
+ const v={uid,rank:rank||0,d};try{history.pushState({coin:v},'')}catch(e){}cnShow(v)}
+function cnShow(v){const same=cn&&cn.uid===v.uid&&!cn.rank===!v.rank&&cnRows.size;cn=v;cnCrop=null;cnDel=false;cnWho=null;
+ if(v.uid===myId()){cnRows=coins;cnPl=[...played];cnPlOn=playedOn}else if(!same){cnRows=new Map();cnPl=[]}
+ $('coin').hidden=false;document.body.classList.add('cn-on');$('coin').scrollTop=0;cnPaint();const x=$('cnX');if(x)x.focus({preventScroll:true});cnLoad()}
+function cnHide(){if(!cn)return;cn=null;cnCrop=null;$('coin').hidden=true;$('coin').innerHTML='';document.body.classList.remove('cn-on');
+ if(cpgRank)cpgPaint();if(!$('sheet').hidden&&$('cnTile')&&pUid===myId()){tilePl=[...played];$('cnTile').innerHTML=cnTile(pUid,coins,tilePl)}
+ const f=cnFocus&&document.contains(cnFocus)?cnFocus:!$('cpg').hidden?$('cpgX'):!$('sheet').hidden?$('shClose'):null;if(f)f.focus({preventScroll:true})}
+function cnBack(){if(cn)try{history.back()}catch(e){cnHide()}}
+/* Leave the coin screens altogether, then run fn. */
+function cnExit(fn){if(!cn)return fn&&fn();cnThen=fn||null;try{history.go(-cn.d)}catch(e){cnHide();if(fn)fn()}}
+function cnPop(){const s=history.state&&history.state.coin,f=cnThen;cnThen=null;if(s&&!f)return cnShow(s);cnHide();if(f)f()}
+
+async function cnLoad(){const seq=++cnSeq,v=cn,ids=members.map(m=>m.user_id);
+ const ok=()=>seq===cnSeq&&cn===v;
+ if(!cnMine()){const [a,b]=await Promise.all([sb.from('coins').select('*').eq('user_id',v.uid),sb.from('played').select('course_rank,played_on').eq('user_id',v.uid)]);if(!ok())return;
+  if(a.error||b.error){$('cnBody').innerHTML='<div class="banner err" role="alert">Could not load these coins. Check your signal and try again.</div>';return}
+  cnRows=cnMap(a.data);cnPl=(b.data||[]).map(x=>x.course_rank)}
+ if(!v.rank){await cnSign([...cnRows.values()].map(r=>r.front_path));if(ok())cnPaint();return}
+ const r=cnRows.get(v.rank);
+ const [w,p]=await Promise.all([ids.length?sb.from('coins').select('user_id,no_coin').eq('course_rank',v.rank).in('user_id',ids):null,ids.length?sb.from('played').select('user_id').eq('course_rank',v.rank).in('user_id',ids):null,r?cnSign([r.front_path,r.back_path]):null]);
+ if(!ok())return;if(w&&p&&!w.error&&!p.error)cnWho={c:w.data||[],p:(p.data||[]).map(x=>x.user_id)};
+ if(!cnCrop)cnPaint()}
+
+function cnPaint(){if(!cn)return;const c=cn.rank&&D[cn.rank-1],mine=cnMine(),who=mine?'':esc(first(cn.uid))+"'s ";
+ const keep=document.activeElement&&document.activeElement.id==='cnX';
+ $('coin').innerHTML='<div class="cnw"><div class="cntb"><button class="btn link" id="cnX" data-cnx="1">&larr; '+(cn.rank&&cn.d>1?'Coin case':'Back')+'</button></div><h2 id="cnT">'+(c?esc(c.name):mine?'Coin case':who+'coin case')+'</h2>'+
+  (c?'<p class="cnsub">No. '+c.rank+' &middot; '+esc(c.town)+', '+esc(c.province)+'</p>':'')+'<div id="cnBody">'+(cnCrop?cnCropHtml():c?cnCoinHtml(c):cnCaseHtml())+'</div></div>';
+ if(keep)$('cnX').focus({preventScroll:true});if(cnCrop)cnDraw()}
+function cnCell(rank,add){const r=cnRows.get(rank),has=cnHas(cnRows,rank),pl=cnPl.includes(rank),n=esc(D[rank-1].name),st=has?'':r?'No coin sold':pl?'Played, no coin yet':'';
+ const disc=has?cnDisc(rank,r):pl&&!r?'<span class="cnd add">'+(cnMine()?cnPlus:'')+'</span>':'<span class="cnd slot" aria-hidden="true"><b>'+rank+'</b></span>';
+ return '<button class="cnc" data-cnc="'+rank+'">'+disc+'<span>'+n+'</span>'+(st&&!add?'<small>'+st+'</small>':st?'<span class="vh">, '+st+'</span>':'')+'</button>'}
+function cnCaseHtml(){const own=cnOwned(cnRows),tg=cnToGet(cnRows,cnPl),mine=cnMine(),np=new Set(cnPl.concat(own.map(r=>r.course_rank))).size,tot=own.length+tg.length;
+ let h='<div class="pcard2 cnbox"><div class="cprog"><div class="cpt"><span><b>'+own.length+'</b> '+(own.length===1?'coin':'coins')+' from '+np+' played</span><span class="nx">'+(tg.length?tg.length+' still to get':tot?'Every coin so far':'')+'</span></div><div class="prog" role="progressbar" aria-label="Coins collected from courses played" aria-valuemin="0" aria-valuemax="'+Math.max(1,tot)+'" aria-valuenow="'+own.length+'"><i style="width:'+(tot?own.length/tot*100:0)+'%"></i></div></div></div>';
+ if(cnAll)return h+'<div class="cnh"><h3>All 100</h3></div><div class="cng">'+D.map(c=>cnCell(c.rank)).join('')+'</div>'+cnFoot();
+ if(tg.length)h+='<div class="cnh"><h3>Played, no coin yet</h3>'+(tg.length>3?'<button class="btn link" data-cnmore="1" aria-expanded="'+cnMore+'">'+(cnMore?'Show fewer':'See all '+tg.length)+'</button>':'')+'</div><div class="cng">'+(cnMore?tg:tg.slice(0,3)).map(r=>cnCell(r,1)).join('')+'</div>';
+ if(own.length)h+='<div class="cnh"><h3>'+(mine?'Your coins':'Collected')+'</h3>'+(own.length>1?'<span class="cnm">Newest first</span>':'')+'</div><div class="cng">'+own.map(r=>cnCell(r.course_rank)).join('')+'</div>';
+ else h+='<p class="about cnemp">'+(!mine?'No coins here yet.':tg.length?'Already have some of these? Tap a course to add its coin.':'Tick a Top 100 course as played, or log a round there, and its coin goes here.')+'</p>';
+ return h+cnFoot()}
+const cnFoot=()=>'<div class="cnft"><button class="btn" data-cnall="1">'+(cnAll?'Show played courses only':'Show all 100 slots')+'</button></div>';
+const cnPick=(rank,side,txt,cls)=>'<label class="btn cnpk '+(cls||'')+'"><input type="file" accept="image/*" data-cnf="'+rank+'|'+side+'">'+txt+'</label>';
+function cnCoinHtml(c){const k=c.rank,r=cnRows.get(k),has=cnHas(cnRows,k),mine=cnMine();let h='';
+ if(has){const own=cnOwned(cnRows),no=own.length-own.indexOf(r);
+  const face=(s,l)=>{const p=s==='b'?r.back_path:r.front_path;
+   if(p)return '<div class="cnf">'+(cnUrls[p]?'<span class="cnd"><img src="'+esc(cnUrls[p])+'" alt="'+esc(c.name)+' coin, '+l.toLowerCase()+'"></span>':'<span class="cnd np"><b>'+k+'</b></span>')+'<span>'+l+'</span></div>';
+   return mine?'<div class="cnf"><label class="cnpk"><input type="file" accept="image/*" data-cnf="'+k+'|'+s+'" aria-label="Add a photo: '+l.toLowerCase()+'"><span class="cnd add">'+cnPlus+'</span></label><span>'+(s==='b'?'Add the yardages':'Add the front')+'</span></div>':s==='f'?'<div class="cnf"><span class="cnd np"><b>'+k+'</b></span><span>No photo yet</span></div>':''};
+  h+='<div class="cn2">'+face('f','Front')+face('b','Yardages')+'</div><div class="pcard2 cnbox"><div class="cnr"><b>Coin collected</b><span>'+(r.collected_on?shortDay(r.collected_on):'')+'</span></div><p class="cnm">'+(mine?'Your ':esc(first(cn.uid))+"'s ")+ordinal(no)+' coin</p></div>';
+  h+=mine?'<button class="btn primary cnwide" data-cnshare="'+k+'">Share this coin</button><div class="cnbt">'+(r.front_path?cnPick(k,'f','Change front'):'')+(r.back_path?cnPick(k,'b','Change back'):'')+'<button class="btn" data-cngo="'+k+'">Open course</button></div>':'<button class="btn cnwide" data-cngo="'+k+'">Open course</button>'}
+ else if(!mine)h+='<div class="cn2 one"><div class="cnf"><span class="cnd slot"><b>'+k+'</b></span><span>'+(r?'No coin sold at this club':cnPl.includes(k)?'Played, no coin yet':'Not played yet')+'</span></div></div><button class="btn cnwide" data-cngo="'+k+'">Open course</button>';
+ else if(r)h+='<div class="cn2 one"><div class="cnf"><span class="cnd slot"><b>'+k+'</b></span><span>You marked this club as having no coin</span></div></div><button class="btn cnwide" data-cndel="'+k+'">They do have a coin</button><button class="btn cnwide" data-cngo="'+k+'">Open course</button>';
+ else h+='<div class="cn2 one"><div class="cnf"><label class="cnpk"><input type="file" accept="image/*" data-cnf="'+k+'|f" aria-label="Add a photo of the coin"><span class="cnd add">'+cnPlus+'</span></label><span>'+(played.has(k)?'Played, no coin yet':'Adding the coin also ticks this course as played')+'</span></div></div>'+
+  cnPick(k,'f','Add a photo of the coin','primary cnwide')+'<button class="btn cnwide" data-cngot="'+k+'">I have it, photo later</button><div class="cnbt"><button class="btn link" data-cnnone="'+k+'">This club has no coin</button><button class="btn link" data-cngo="'+k+'">Open course</button></div>';
+ if(cnWho&&members.length>1){const st=id=>{const x=cnWho.c.find(q=>q.user_id===id);return x&&!x.no_coin?0:x?2:cnWho.p.includes(id)?1:3},L=['Coin collected','Played, no coin yet','No coin sold here','Not played yet'];
+  const ms=members.map(m=>[m.user_id,st(m.user_id)]).sort((a,b)=>a[1]-b[1]),on=ms.filter(x=>x[1]<3),off=ms.length-on.length;
+  h+='<section class="cps"><p class="lbl">Who has it in your league</p>'+on.map(x=>'<div class="cnr cnl"><span>'+esc(x[0]===myId()?'You':shortName(x[0]))+'</span><span'+(x[1]===1?' class="w"':'')+'>'+L[x[1]]+'</span></div>').join('')+(off?'<div class="cnr cnl"><span>'+(on.length?off+(off===1?' other':' others'):'All '+off+' members')+'</span><span>Not played yet</span></div>':'')+'</section>'}
+ if(has&&mine)h+='<div class="cnrm"><button class="btn link" data-cndel="'+k+'">'+(cnDel?'Tap again to remove this coin and its photos':'Remove this coin')+'</button></div>';
+ return h}
+
+/* Crop: drag, pinch or slide until the coin fills the circle. Saved as a 640px square. */
+async function cnFile(input){const f=input.files&&input.files[0],[k,side]=input.dataset.cnf.split('|');input.value='';if(!f)return;
+ const ask=cnAsk;
+ let bm;try{bm=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){try{bm=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)})}catch(e2){toast('That photo could not be read. Try another.');return}}
+ if(ask){cnAsk=null;witClose()}
+ if(!cn||cn.rank!==+k||!cnMine())cnOpen(myId(),+k);
+ cnCrop={k:+k,side,bm,w:bm.width||bm.naturalWidth,h:bm.height||bm.naturalHeight,z:1,x:0,y:0,on:ask?ask.on:null};
+ cnPaint();$('coin').scrollTop=0;$('cnz').focus({preventScroll:true})}
+function cnCropHtml(){return '<p class="about cncr">Drag and zoom until the coin fills the circle.</p><div class="cnv"><canvas id="cncv" width="640" height="640" role="img" aria-label="Photo being cropped to a circle"></canvas></div><label class="lab" for="cnz">Zoom</label><input id="cnz" type="range" min="1" max="5" step="0.02" value="'+cnCrop.z+'"><button class="btn primary cnwide" id="cnSave" data-cnsave="1">Save coin</button><button class="btn cnwide" data-cncancel="1">Cancel</button><div class="fmsg" id="cnmsg" role="alert"></div>'}
+function cnDraw(){const q=cnCrop,c=$('cncv');if(!q||!c)return;const n=640,s=n/Math.min(q.w,q.h)*q.z,w=q.w*s,h=q.h*s,mx=(w-n)/2,my=(h-n)/2;
+ q.x=Math.max(-mx,Math.min(mx,q.x));q.y=Math.max(-my,Math.min(my,q.y));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,n,n);x.drawImage(q.bm,n/2-w/2+q.x,n/2-h/2+q.y,w,h)}
+function cnZoom(z){const q=cnCrop;if(!q)return;z=Math.max(1,Math.min(5,z));q.x*=z/q.z;q.y*=z/q.z;q.z=z;cnDraw()}
+const cnPts=new Map();
+document.addEventListener('pointerdown',e=>{if(e.target.id!=='cncv')return;try{e.target.setPointerCapture(e.pointerId)}catch(x){}cnPts.set(e.pointerId,[e.clientX,e.clientY])});
+document.addEventListener('pointermove',e=>{const p=cnPts.get(e.pointerId);if(!p||!cnCrop||!$('cncv'))return;const f=640/$('cncv').clientWidth,o=[...cnPts].find(x=>x[0]!==e.pointerId),q=[e.clientX,e.clientY];
+ if(o){const d=a=>Math.hypot(a[0]-o[1][0],a[1]-o[1][1]);if(d(p)>0){cnZoom(cnCrop.z*d(q)/d(p));$('cnz').value=cnCrop.z}}
+ const m=o?2:1;cnCrop.x+=(q[0]-p[0])*f/m;cnCrop.y+=(q[1]-p[1])*f/m;cnPts.set(e.pointerId,q);cnDraw()});
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>cnPts.delete(e.pointerId)));
+document.addEventListener('input',e=>{if(e.target.id==='cnz')cnZoom(+e.target.value)});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.cnf)cnFile(e.target)});
+
+/* Write my row for a course, and tick the course as played if it was not. */
+async function cnWrite(k,vals){const old=coins.get(k),row=Object.assign({user_id:myId(),course_rank:k},vals);
+ const r=old?await sb.from('coins').update(vals).eq('user_id',myId()).eq('course_rank',k):await sb.from('coins').insert(row);
+ if(r.error)return r.error;
+ coins.set(k,Object.assign({collected_on:null,no_coin:false,front_path:null,back_path:null,created_at:new Date().toISOString()},old,row));return null}
+async function cnTick(k,on){if(played.has(k))return '';const before=new Set(played),r=await sb.from('played').upsert({user_id:myId(),course_rank:k,played_on:on||null},{onConflict:'user_id,course_rank',ignoreDuplicates:true});
+ if(r.error)return ' Could not tick the course as played, so do that on its page.';played.add(k);if(on)playedOn[k]=on;render();const g=badgeGain(before,played);return ' '+D[k-1].name+' ticked as played.'+(g?' Milestone unlocked: '+g+'.':'')}
+const cnTold=k=>{const n=cnOwned(coins).length;return 'Coin added: '+D[k-1].name+'. That is '+n+'.'};
+function cnFresh(){if(!cn)return;cnRows=coins;cnPl=[...played];cnDel=false;cnPaint();cnLoad()}
+async function cnSave(){const q=cnCrop;if(!q||cnBusy||!me)return;cnBusy=true;$('cnSave').disabled=true;setMsg('cnmsg','');$('cnSave').textContent='Saving...';
+ const fail=m=>{cnBusy=false;const b=$('cnSave');if(b){b.disabled=false;b.textContent='Save coin'}if($('cnmsg'))setMsg('cnmsg',m);else toast(m)};
+ try{const blob=await new Promise((ok,no)=>$('cncv').toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.86)),path=myId()+'/'+q.k+'-'+q.side+'-'+rand()+'.jpg',col=q.side==='b'?'back_path':'front_path';
+  const up=await sb.storage.from('coins').upload(path,blob,{contentType:'image/jpeg'});if(up.error)return fail(errMsg(up.error));
+  const had=coins.get(q.k),isNew=!cnHas(coins,q.k),oldP=had&&had[col],v={[col]:path};if(isNew){v.no_coin=false;v.collected_on=q.on||playedOn[q.k]||null}
+  const er=await cnWrite(q.k,v);if(er){await sb.storage.from('coins').remove([path]);return fail(errMsg(er))}
+  if(oldP)sb.storage.from('coins').remove([oldP]).then(()=>{},()=>{});
+  const more=isNew?await cnTick(q.k,q.on):'';cnBusy=false;if(cnCrop===q)cnCrop=null;toast(isNew?cnTold(q.k)+more:'Photo saved.');cnFresh()}
+ catch(e){fail('Could not save that photo. Check your signal and try again.')}}
+async function cnGot(k,on){if(cnBusy)return;cnBusy=true;const er=await cnWrite(k,{no_coin:false,collected_on:on||playedOn[k]||null}),more=er?'':await cnTick(k,on);cnBusy=false;
+ if(er){toast(errMsg(er));return}toast(cnTold(k)+more);cnFresh();if(cpgRank&&!cn)cpgPaint()}
+async function cnNone(k){if(cnBusy)return;cnBusy=true;const er=await cnWrite(k,{no_coin:true,collected_on:null,front_path:null,back_path:null});cnBusy=false;
+ if(er){toast(errMsg(er));return}toast(D[k-1].name+' marked as having no coin.','Undo',()=>cnRemove(k));cnFresh()}
+async function cnRemove(k){if(cnBusy)return;cnBusy=true;const o=coins.get(k),r=await sb.from('coins').delete().eq('user_id',myId()).eq('course_rank',k);cnBusy=false;
+ if(r.error){toast(errMsg(r.error));return}const ps=o?[o.front_path,o.back_path].filter(Boolean):[];if(ps.length)sb.storage.from('coins').remove(ps).then(()=>{},()=>{});
+ coins.delete(k);if(o&&!o.no_coin)toast('Coin removed.');cnFresh()}
+
+/* After a round at a Top 100 course: ask for the coin. The usual "Round saved" toast follows once the question is closed. */
+function cnPrompt(k,on,line,after){cnAsk={k,on,after};
+ witOpen('Did you get the coin?','<p class="about">'+esc(line)+'</p><div class="cnask"><span class="cnd add big">'+cnPlus+'</span><b>'+esc(D[k-1].name)+'</b></div>'+cnPick(k,'f','Yes, add a photo','primary cnwide')+'<button class="btn cnwide" data-cnagot="1">Yes, photo later</button><button class="btn cnwide" data-wx="1">Not this time</button><button class="btn link cnwide" data-cnanone="1">This club has no coin</button>')}
+
+async function cnShare(k){const r=coins.get(k),c=D[k-1];if(!r)return;const own=cnOwned(coins),no=own.length-own.indexOf(r),L=curLeague();
+ witOpen('Share this coin','<p class="about" id="rcwait">Making the card...</p>');await rcFonts();
+ const img=p=>!p||!cnUrls[p]?null:new Promise(ok=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>ok(im);im.onerror=()=>ok(null);setTimeout(()=>ok(null),6000);im.src=cnUrls[p]});
+ const f=await img(r.front_path),b=await img(r.back_path);
+ rcText='Coin '+no+' in my case: '+c.name+', No. '+k+' in the SA Top 100. '+(L?'Join us: '+inviteLink(L):redirect());rcName='coin-'+k+'.png';
+ await rcShow({league:prof?prof.display_name:'',label:'COIN '+no,course:c.name,date:'No. '+k+(r.collected_on?'  ·  '+longDate(r.collected_on):''),body:(x,q)=>{
+  const disc=(im,cx,cy,rd)=>{x.save();x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=36;x.shadowOffsetY=14;x.beginPath();x.arc(cx,cy,rd,0,7);x.fillStyle=q.amber;x.fill();x.restore();x.save();x.beginPath();x.arc(cx,cy,rd-(im?0:16),0,7);x.clip();
+   if(im)x.drawImage(im,cx-rd,cy-rd,rd*2,rd*2);else{x.fillStyle=q.sand;x.fillRect(cx-rd,cy-rd,rd*2,rd*2);x.fillStyle=q.ink;x.textAlign='center';x.font='400 '+Math.round(rd*.9)+'px '+q.SER;x.fillText(String(k),cx,cy+rd*.3);x.textAlign='left'}x.restore()};
+  const av=q.bottom-q.y,cy=q.y+av/2;if(b){const rd=Math.min(218,av/2-20);disc(f,q.L+rd+4,cy,rd);disc(b,q.R-rd-4,cy,rd)}else disc(f,q.L+q.CW/2,cy,Math.min(300,av/2-20))}},
+  'Coin card for '+c.name+', coin '+no+' in the case')}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.cncase)cnOpen(d.cncase,0);
+ else if(d.cnc)cnOpen(cn?cn.uid:myId(),+d.cnc);
+ else if(d.cnx)cnBack();
+ else if(d.cnall){cnAll=!cnAll;cnPaint();$('coin').scrollTop=0;const x=$('cnX');if(x)x.focus({preventScroll:true})}
+ else if(d.cnmore){cnMore=!cnMore;cnPaint();const x=document.querySelector('[data-cnmore]');if(x)x.focus({preventScroll:true})}
+ else if(d.cncancel){cnCrop=null;cnPaint();$('cnX').focus({preventScroll:true})}
+ else if(d.cnsave)cnSave();
+ else if(d.cngot)cnGot(+d.cngot);
+ else if(d.cnnone)cnNone(+d.cnnone);
+ else if(d.cndel){const k=+d.cndel;if(cnHas(coins,k)&&!cnDel){cnDel=true;cnPaint();document.querySelector('.cnrm button').focus({preventScroll:true})}else cnRemove(k)}
+ else if(d.cnshare)cnShare(+d.cnshare);
+ else if(d.cngo){const k=+d.cngo;cnExit(()=>{if(cpgRank===k)return;if(!$('sheet').hidden)closeProfile();cpgOpen(k)})}
+ else if(d.cnagot||d.cnanone){const a=cnAsk;cnAsk=null;witClose();if(a)(d.cnagot?cnGot(a.k,a.on):cnNone(a.k))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cn&&$('wit').hidden){if(cnCrop){cnCrop=null;cnPaint()}else cnBack()}},true);
 
 /* Extras: milestones, head to head, Hundred card, course of the month, install nudge */
 const BADGES=[
@@ -2397,7 +2608,7 @@ function witOpen(title,html){
  if($('wit').hidden)witFocus=document.activeElement;
  $('witT').textContent=title;$('witBody').innerHTML=html;$('wit').hidden=false;
  const f=$('witBody').querySelector('button');if(f)f.focus()}
-function witClose(){$('wit').hidden=true;if(witSeen)dropW();witSeen=null;if(witFocus&&witFocus.focus)witFocus.focus()}
+function witClose(){$('wit').hidden=true;const ca=cnAsk;cnAsk=null;if(ca)ca.after();if(witSeen)dropW();witSeen=null;if(witFocus&&witFocus.focus)witFocus.focus()}
 function witNext(){
  return '<p class="about">Played recently? Log your own round and ask someone from your group to witness it back.</p><div class="row wrap2">'+
   (myLeagues.length?'<button class="btn primary" data-wlog="1">Log my round</button>':'<button class="btn primary" data-wlg="1">Join or create a league</button>')+
