@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Un590c+86+qyQ0/POZzApPQzfA3hd6pUI24lg6tU9Q4=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-ZA"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-cmJmfvSXrHzYX5yxmgwHSFlbO+5EtHi+naNgcvNFve8=' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://uqyseljsxwdeikmoapxu.supabase.co https://unpkg.com; connect-src 'self' https://uqyseljsxwdeikmoapxu.supabase.co wss://uqyseljsxwdeikmoapxu.supabase.co; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -405,6 +405,7 @@ body.cn-on{overflow:hidden}body.cn-on #toast{z-index:60}body.cn-on #wit{z-index:
 .cnst{display:flex;flex:none}.cnst .cnd{width:42px}.cnst .cnd+.cnd{margin-left:-14px}.cnst .cnd b{font-size:1rem}.cnst .cnd.np{border-width:3px}.cnst .cnd.add svg{width:50%;height:50%}
 .cntx b{display:block;font:400 1.2rem/1.2 var(--serif)}.cntx small{color:var(--muted);font-size:.82rem}
 .cnask{display:flex;flex-direction:column;align-items:center;gap:10px;margin:14px 0 16px;font-weight:600}.cnd.big{width:112px}
+.cnst.cnnew .cnd{width:76px}.cnst.cnnew .cnd+.cnd{margin-left:-16px}.cnst.cnnew .cnd.add{background:var(--bone)}.cnst.cnnew .cnd.np{border-width:6px}.cnnt{text-align:center;font-size:.95rem;margin:0 0 12px}.cnwide+.cnnt{font-size:.85rem;margin:12px 0 0}
 [data-theme=masters] #coin h2{color:var(--mg)}[data-theme=masters] .cnd.add{border-color:var(--mg);color:var(--mg)}
 
 /* Course page */
@@ -1137,14 +1138,14 @@ async function authSubmit(){
 
 function resetData(){unsubRT();lconf=null;redit=null;rdraft=null;played=new Set();fav=new Set();playedOn={};prof=null;myLeagues=[];curL=null;members=[];profs={};rounds=[];matches=[];bookings=[];bplayers=[];photos=[];reacts=[];rxOK=false;coins=new Map();cnOK=false;cnUrls={};if(cn)cnHide();render();renderLeague()}
 async function enter(user){
- me=user;
+ const viaLink=!!(pendingJ||pendingB||pendingLg||pendingW);me=user;
  let p=await sb.from('profiles').select('*').eq('id',me.id).maybeSingle();
  if(!p.data){const nm=((me.user_metadata&&me.user_metadata.display_name)||(me.email||'Golfer').split('@')[0]).slice(0,40);
   const ins=await sb.from('profiles').insert({id:me.id,display_name:nm}).select().maybeSingle();p={data:ins.data||{id:me.id,display_name:nm}}}
  prof=p.data;
  await loadMine();await loadEdits();
  showAuth(false);document.body.classList.remove('gate');
- linkSent=false;$('aCode').value='';render();renderLeague();await consumePendingJoin();await openPendingBooking();await openPendingLeague();await handlePendingWitness();syncAlerts()}
+ linkSent=false;$('aCode').value='';render();renderLeague();await consumePendingJoin();await openPendingBooking();await openPendingLeague();await handlePendingWitness();syncAlerts();cnNews(viaLink)}
 async function loadMine(){
  const [pl,wl,ms,co]=await Promise.all([sb.from('played').select('course_rank,played_on').eq('user_id',me.id),sb.from('wishlist').select('course_rank').eq('user_id',me.id),sb.from('league_members').select('league_id,role').eq('user_id',me.id),sb.from('coins').select('*').eq('user_id',me.id)]);
  cnOK=!co.error;coins=cnMap(co.data); // no coins table yet: the coin case stays hidden
@@ -2113,6 +2114,17 @@ async function cnRemove(k){if(cnBusy)return;cnBusy=true;const o=coins.get(k),r=a
 function cnPrompt(k,on,line,after){cnAsk={k,on,after};
  witOpen('Did you get the coin?','<p class="about">'+esc(line)+'</p><div class="cnask"><span class="cnd add big">'+cnPlus+'</span><b>'+esc(D[k-1].name)+'</b></div>'+cnPick(k,'f','Yes, add a photo','primary cnwide')+'<button class="btn cnwide" data-cnagot="1">Yes, photo later</button><button class="btn cnwide" data-wx="1">Not this time</button><button class="btn link cnwide" data-cnanone="1">This club has no coin</button>')}
 
+/* Once per player: tell them the coin case exists and take them there. Seen is kept on the phone and on the account, so a second phone
+   stays quiet too. It waits for the next open if a shared link brought them here, or if they have no league and no courses yet. */
+const cnSeenK=()=>'hundredSeenCoins:'+myId();
+function cnSeen(){try{localStorage.setItem(cnSeenK(),'1')}catch(e){}
+ if(!(me.user_metadata&&me.user_metadata.seen_coins)){me.user_metadata=Object.assign({},me.user_metadata,{seen_coins:true});try{sb.auth.updateUser({data:{seen_coins:true}}).then(()=>{},()=>{})}catch(e){}}}
+function cnNews(viaLink){if(!cnOK||!me||viaLink||!$('wit').hidden||!(played.size||myLeagues.length))return;
+ let s=!!(me.user_metadata&&me.user_metadata.seen_coins);try{s=s||!!localStorage.getItem(cnSeenK())}catch(e){}if(s)return;
+ if(coins.size)return cnSeen();
+ cnAsk={after:cnSeen};const n=played.size;
+ witOpen('New: your coin case','<div class="cnask"><span class="cnst cnnew"><span class="cnd np"></span><span class="cnd np"></span><span class="cnd add">'+cnPlus+'</span></span></div><p class="about cnnt">Keep the yardage coins you collect at Top 100 clubs, and see which ones your mates have.'+(n?' You have played '+n+(n===1?' course, so that is your first coin to add.':' courses, so there are up to '+n+' coins to add.'):'')+'</p><button class="btn primary cnwide" data-cnnews="1">Open my coin case</button><button class="btn cnwide" data-wx="1">Not now</button><p class="about cnnt">It is always on your profile.</p>')}
+
 async function cnShare(k){const r=coins.get(k),c=D[k-1];if(!r)return;const own=cnOwned(coins),no=own.length-own.indexOf(r),L=curLeague();
  witOpen('Share this coin','<p class="about" id="rcwait">Making the card...</p>');await rcFonts();
  const img=p=>!p||!cnUrls[p]?null:new Promise(ok=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>ok(im);im.onerror=()=>ok(null);setTimeout(()=>ok(null),6000);im.src=cnUrls[p]});
@@ -2137,6 +2149,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.cndel){const k=+d.cndel;if(cnHas(coins,k)&&!cnDel){cnDel=true;cnPaint();document.querySelector('.cnrm button').focus({preventScroll:true})}else cnRemove(k)}
  else if(d.cnshare)cnShare(+d.cnshare);
  else if(d.cngo){const k=+d.cngo;cnExit(()=>{if(cpgRank===k)return;if(!$('sheet').hidden)closeProfile();cpgOpen(k)})}
+ else if(d.cnnews){witClose();cnOpen(myId(),0)}
  else if(d.cnagot||d.cnanone){const a=cnAsk;cnAsk=null;witClose();if(a)(d.cnagot?cnGot(a.k,a.on):cnNone(a.k))}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cn&&$('wit').hidden){if(cnCrop){cnCrop=null;cnPaint()}else cnBack()}},true);
 
